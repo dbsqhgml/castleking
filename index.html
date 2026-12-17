@@ -190,6 +190,61 @@
   .more-row button:hover { background: var(--ink); color: #fff; }
   .asof { text-align: center; margin-top: 22px; font-size: 12.5px; color: var(--muted); }
 
+  /* Property detail */
+  body.detail-on .hero, body.detail-on main > section:not(#detail) { display: none; }
+  .detail { padding: 0 0 90px; background: #f6f3ee; }
+  .dhero { height: 300px; background: var(--ink) center / cover no-repeat; position: relative; }
+  .dhero::after { content: ""; position: absolute; inset: 0; background: rgba(16, 26, 48, .45); }
+  .dpanel { position: relative; margin-top: -110px; background: #fff; padding: 44px 48px 50px; box-shadow: 0 10px 40px rgba(27, 42, 71, .1); }
+  .dtop { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; padding-bottom: 22px; border-bottom: 1.5px solid var(--ink); }
+  .dtop h2 { font-size: 40px; letter-spacing: .08em; font-weight: 400; }
+  .dtop h2 em { font-style: normal; color: var(--gold); }
+  .dagent { text-align: right; line-height: 1.5; }
+  .dagent .pill { display: inline-block; font-size: 11px; letter-spacing: .08em; background: var(--gold); color: #fff; padding: 3px 12px; border-radius: 3px; margin-right: 8px; }
+  .dagent strong { font-size: 16px; }
+  .dagent span { display: block; font-size: 12px; color: var(--muted); }
+  .dagent .tel { font-size: 26px; font-weight: 500; letter-spacing: -.01em; }
+  .dgrid { display: grid; grid-template-columns: 46% 1fr; gap: 48px; margin-top: 30px; align-items: start; }
+  .dmain { aspect-ratio: 4 / 3; background: #f3f1ed; position: relative; overflow: hidden; }
+  .dmain img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .dmain.plan img { object-fit: contain; padding: 18px; background: #fff; }
+  .dmain.plan { border: 1px solid var(--line); background: #fff; }
+  .dmain.empty { background: var(--beige); }
+  .dmain.empty::after { content: "사진 준비 중"; position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font-size: 14px; letter-spacing: .1em; }
+  .dthumbs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+  .dthumbs button { padding: 0; border: 2px solid transparent; background: #f3f1ed; aspect-ratio: 4 / 3; cursor: pointer; position: relative; overflow: hidden; }
+  .dthumbs button.on { border-color: var(--gold); }
+  .dthumbs img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .dthumbs button.plan img { object-fit: contain; padding: 8px; background: #fff; }
+  .dnote { margin-top: 14px; font-size: 12.5px; color: var(--muted); line-height: 1.6; }
+  .dinfo h3 { font-size: 30px; line-height: 1.3; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+  .dinfo .tags { display: flex; gap: 6px; align-items: center; margin-top: 18px; flex-wrap: wrap; }
+  .dinfo .tags .hot { font-size: 13px; font-weight: 700; background: #c8102e; color: #fff; padding: 4px 12px; border-radius: 3px; }
+  .dinfo .no { display: inline-block; margin-top: 10px; font-size: 12px; background: #2b2f38; color: #fff; padding: 3px 10px; border-radius: 3px; }
+  .dinfo .dprice { margin: 18px 0 8px; padding-bottom: 20px; border-bottom: 1px solid var(--line); font-size: 40px; font-weight: 700; color: #9a6a1f; letter-spacing: -.03em; line-height: 1.2; }
+  .dinfo .dprice small, .dinfo .dprice span { font-size: 15px; font-weight: 400; color: var(--ink-soft); margin: 0 4px; }
+  .dspec { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 14px; }
+  .dspec div { padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .dspec div.w2 { grid-column: span 2; }
+  .dspec dt { font-size: 12px; font-weight: 700; margin-bottom: 3px; }
+  .dspec dd { font-size: 14px; color: var(--ink-soft); }
+  .dinfo h4 { font-size: 13px; font-weight: 700; margin: 22px 0 8px; }
+  .dinfo ul li { font-size: 14px; color: var(--ink-soft); padding: 3px 0 3px 20px; position: relative; }
+  .dinfo ul li::before { content: "✔"; position: absolute; left: 0; color: var(--gold); font-size: 12px; top: 5px; }
+  .dinfo .asof2 { margin-top: 20px; font-size: 12.5px; color: var(--muted); }
+  .dcontact { margin-top: 28px; background: #fff; padding: 30px 48px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; box-shadow: 0 10px 40px rgba(27, 42, 71, .06); }
+  .dcontact .who { display: flex; align-items: center; gap: 18px; }
+  .dcontact .who svg { width: 54px; height: 46px; flex: none; }
+  .dcontact .who small { display: block; font-size: 12px; color: var(--gold); letter-spacing: .14em; }
+  .dcontact .who b { font-size: 22px; letter-spacing: -.02em; }
+  .dcontact .who p { font-size: 13px; color: var(--ink-soft); }
+  .dcontact .cta-row { margin-top: 0; }
+  .dmore { margin-top: 60px; }
+  .dmore h3 { font-size: 22px; margin-bottom: 22px; }
+  .dmore h3 span { font-size: 14px; font-weight: 400; color: var(--muted); margin-left: 8px; }
+  .backbtn { display: inline-block; font-size: 14px; font-weight: 500; letter-spacing: .06em; color: var(--ink); border: 1px solid var(--ink); border-radius: 99px; padding: 12px 34px; transition: background .2s, color .2s; }
+  .backbtn:hover { background: var(--ink); color: #fff; }
+
   /* Fields */
   .fields { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); margin-top: 64px; }
   .field { padding: 38px 28px 40px 0; border-bottom: 1px solid var(--line); }
@@ -266,6 +321,17 @@
     .split + .split { margin-top: 72px; }
     .sig .float { right: 0; width: 78%; }
     .grid { grid-template-columns: 1fr 1fr; gap: 18px; }
+    .dhero { height: 200px; }
+    .dpanel { margin-top: -80px; padding: 28px 22px 34px; }
+    .dtop { flex-direction: column; align-items: flex-start; }
+    .dtop h2 { font-size: 28px; }
+    .dagent { text-align: left; }
+    .dgrid { grid-template-columns: 1fr; gap: 28px; }
+    .dthumbs { grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .dinfo h3 { font-size: 24px; }
+    .dinfo .dprice { font-size: 32px; }
+    .dspec { grid-template-columns: 1fr 1fr; }
+    .dcontact { padding: 24px 22px; }
     .tabs { gap: 4px 20px; margin: 30px 0 26px; }
     .tabs button { font-size: 14.5px; }
     .fields { grid-template-columns: 1fr 1fr; }
@@ -474,6 +540,45 @@
       </div>
     </div>
   </section>
+  <!-- 매물 상세 -->
+  <section class="detail" id="detail" hidden>
+    <div class="dhero" id="dHero"></div>
+    <div class="wrap">
+      <div class="dpanel">
+        <div class="dtop">
+          <h2>PROPERTY <em>DETAIL</em></h2>
+          <div class="dagent">
+            <a class="pill" href="#listings">LIST OF PROPERTIES</a><strong>캐슬킹부동산</strong>
+            <span>청량리 캐슬킹부동산 공인중개사사무소 · 대표 윤보희</span>
+            <a class="tel" href="tel:010-2660-8120">010-2660-8120</a>
+          </div>
+        </div>
+        <div class="dgrid">
+          <div>
+            <div class="dmain" id="dMainBox"><img id="dMain" alt=""></div>
+            <div class="dthumbs" id="dThumbs"></div>
+            <p class="dnote" id="dNote"></p>
+          </div>
+          <div class="dinfo" id="dInfo"></div>
+        </div>
+      </div>
+      <div class="dcontact">
+        <div class="who">
+          <svg viewBox="0 0 52 44" aria-hidden="true"><path d="M3 12l9 9 6-8 8-11 8 11 6 8 9-9-4 22H7z" fill="#b08d4c"/><rect x="7" y="37" width="38" height="5" fill="#b08d4c"/></svg>
+          <div><small>CONTACT</small><b>청량리 캐슬킹부동산</b><p>롯데캐슬 SKY-L65 아파트 단지 내 1층 C동 117호 · 010-2660-8120 / 010-2617-8120</p></div>
+        </div>
+        <div class="cta-row">
+          <a href="tel:010-2660-8120" class="btn">전화 상담하기</a>
+          <a href="sms:010-2660-8120" class="btn ghost" id="dSms">문자로 문의하기</a>
+        </div>
+      </div>
+      <div class="dmore" id="dMoreWrap">
+        <h3>같은 단지의 다른 매물<span id="dMoreCount"></span></h3>
+        <div class="grid" id="dMore"></div>
+      </div>
+      <div class="more-row"><a class="backbtn" href="#listings">목록으로 돌아가기</a></div>
+    </div>
+  </section>
 </main>
 
 <footer>
@@ -609,7 +714,7 @@ var slides = [
       + '<div><dt>전용면적</dt><dd>' + it.exPy + '평</dd></div>'
       + (it.rooms ? '<div><dt>방 / 욕실</dt><dd>' + it.rooms + '개 / ' + it.baths + '개</dd></div>' : '')
       + '<div><dt>층 / 방향</dt><dd>' + esc(it.floor.split(' / ')[0]) + (it.dir ? ' · ' + esc(it.dir) : '') + '</dd></div>';
-    return '<a class="item" href="tel:010-2660-8120" title="전화로 문의하기">' + ph + '<div class="body"><h4>' + esc(title) + '</h4><dl>' + rows + '</dl></div>'
+    return '<a class="item" href="#/item/' + it.id + '">' + ph + '<div class="body"><h4>' + esc(title) + '</h4><dl>' + rows + '</dl></div>'
       + '<div class="foot2"><span class="badge ' + cls + '">' + it.deal + '</span><div class="price">' + price(it) + '</div></div></a>';
   }
   /* '전체' 탭은 단지가 골고루 보이도록 단지별로 번갈아 섞는다 */
@@ -639,6 +744,60 @@ var slides = [
   if (window.LISTINGS_ASOF) document.getElementById('asof').textContent = '※ ' + window.LISTINGS_ASOF.replace(/-/g, '.') + ' 기준 매물이며, 거래 완료 · 조건 변경 시 실제와 다를 수 있습니다. 정확한 내용은 전화로 문의해 주세요.';
   if (!L.length) document.getElementById('listings').style.display = 'none';
   draw();
+
+  /* ---------- 매물 상세 화면 (#/item/번호) ---------- */
+  var detail = document.getElementById('detail'), lastY = 0, baseTitle = document.title;
+  function titleOf(it) { return (it.dong ? '[' + it.dong + '] ' : '') + it.name + ' ' + it.py + '평'; }
+  function showDetail(it) {
+    var imgs = it.photos.map(function (p) { return { src: p, plan: false }; });
+    if (it.plan) imgs.push({ src: it.plan, plan: true });
+    var main = document.getElementById('dMain'), box = document.getElementById('dMainBox'), th = document.getElementById('dThumbs');
+    function pick(i) {
+      main.src = imgs[i].src; main.alt = titleOf(it) + (imgs[i].plan ? ' 평면도' : ' 실내 사진');
+      box.className = 'dmain' + (imgs[i].plan ? ' plan' : '');
+      [].forEach.call(th.children, function (b, k) { b.classList.toggle('on', k === i); });
+    }
+    box.style.display = ''; main.style.display = imgs.length ? '' : 'none';
+    if (!imgs.length) { box.className = 'dmain empty'; main.removeAttribute('src'); }
+    th.innerHTML = imgs.length > 1 ? imgs.map(function (g, i) { return '<button class="' + (g.plan ? 'plan' : '') + '" data-i="' + i + '" aria-label="사진 ' + (i + 1) + '"><img loading="lazy" src="' + g.src + '" alt=""></button>'; }).join('') : '';
+    th.onclick = function (e) { var b = e.target.closest('button'); if (b) pick(+b.dataset.i); };
+    if (imgs.length) pick(0);
+    document.getElementById('dHero').style.backgroundImage = it.photos.length ? 'url("' + it.photos[0] + '")' : '';
+    document.getElementById('dNote').textContent = !it.photos.length ? '' : it.exact
+      ? ''
+      : '※ 실내 사진은 같은 단지(가능한 경우 같은 동 · 비슷한 층)의 세대를 촬영한 참고 사진으로, 해당 매물과 마감 · 조망 · 구조가 다를 수 있습니다.';
+    var cls = it.deal === '전세' ? 'jeonse' : it.deal === '월세' ? 'rent' : 'sale', f = it.floor.split(' / ');
+    var spec = [['매물종류', it.kind], ['단지', it.name, 1], ['해당동 / 해당층', (it.dong ? it.dong + ' / ' : '') + f[0]], ['총층', f[1].replace('총 ', '')],
+      [it.areaLabel + '면적', it.sqm + '㎡ (' + it.py + '평)'], ['전용면적', it.exPy + '평'],
+      ['방', it.rooms ? it.rooms + '개' : '-'], ['욕실', it.baths ? it.baths + '개' : '-'], ['방향', it.dir || '-'], ['거래', it.deal + (it.urgent ? ' (급매)' : '')]];
+    document.getElementById('dInfo').innerHTML = '<h3>' + esc(titleOf(it)) + '</h3>'
+      + '<div class="tags"><span class="badge ' + cls + '">' + it.deal + '</span>' + (it.urgent ? '<span class="hot">급매</span>' : '') + '</div>'
+      + '<span class="no">매물번호 : ' + it.id + '</span>'
+      + '<div class="dprice">' + price(it) + '</div>'
+      + '<dl class="dspec">' + spec.map(function (r) { return '<div' + (r[2] ? ' class="w2"' : '') + '><dt>' + r[0] + '</dt><dd>' + esc(r[1]) + '</dd></div>'; }).join('') + '</dl>'
+      + (it.info.length ? '<h4>단지 정보</h4><ul>' + it.info.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '')
+      + '<p class="asof2">※ ' + (window.LISTINGS_ASOF || '').replace(/-/g, '.') + ' 기준 매물이며, 거래 완료 · 조건 변경 시 실제와 다를 수 있습니다. 입주일 · 옵션 · 관리비 등 자세한 내용은 전화로 문의해 주세요.</p>';
+    document.getElementById('dSms').href = 'sms:010-2660-8120?body=' + encodeURIComponent('[매물번호 ' + it.id + '] ' + titleOf(it) + ' 문의드립니다.');
+    var others = L.filter(function (x) { return x.tab === it.tab && x.id !== it.id; });
+    document.getElementById('dMoreWrap').style.display = others.length ? '' : 'none';
+    document.getElementById('dMoreCount').textContent = '총 ' + others.length + '건';
+    document.getElementById('dMore').innerHTML = others.slice(0, 6).map(card).join('');
+    document.title = titleOf(it) + ' ' + it.deal + ' | 캐슬킹부동산';
+  }
+  function route() {
+    var m = location.hash.match(/^#\/item\/(\d+)/), it = m && L.filter(function (x) { return x.id === +m[1]; })[0];
+    if (it) {
+      if (!document.body.classList.contains('detail-on')) lastY = window.scrollY;
+      showDetail(it); detail.hidden = false; document.body.classList.add('detail-on'); window.scrollTo(0, 0);
+    } else if (document.body.classList.contains('detail-on')) {
+      document.body.classList.remove('detail-on'); detail.hidden = true; document.title = baseTitle;
+      var t = location.hash.length > 1 && location.hash !== '#listings' && document.getElementById(location.hash.slice(1));
+      if (t) t.scrollIntoView(); else window.scrollTo(0, lastY);
+      window.dispatchEvent(new Event('resize'));
+    }
+  }
+  window.addEventListener('hashchange', route);
+  route();
 })();
 
 /* 스크롤 등장 + 메뉴 */

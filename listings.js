@@ -16,7 +16,18 @@ window.LISTINGS = [
   "baths": 2,
   "floor": "중층 / 총 65층",
   "dir": "남서향",
-  "img": "images/listings/plan-6ef15c70ca.jpg",
+  "id": 9785,
+  "kind": "아파트",
+  "info": [
+   "청량리역 지하 직결 (도보 1분)",
+   "1호선 · 수인분당선 · 경의중앙선 · 경춘선 · KTX",
+   "버스 환승센터 약 60개 노선",
+   "롯데백화점 · 마트 · 시네마 도보 5분"
+  ],
+  "plan": "images/listings/plan-ec7e4d7b56.jpg",
+  "photos": [],
+  "exact": false,
+  "img": "images/listings/plan-ec7e4d7b56.jpg",
   "imgKind": "plan"
  },
  {
@@ -34,7 +45,18 @@ window.LISTINGS = [
   "baths": 2,
   "floor": "중층 / 총 65층",
   "dir": "남동향",
-  "img": "images/listings/plan-6ef15c70ca.jpg",
+  "id": 3054,
+  "kind": "아파트",
+  "info": [
+   "청량리역 지하 직결 (도보 1분)",
+   "1호선 · 수인분당선 · 경의중앙선 · 경춘선 · KTX",
+   "버스 환승센터 약 60개 노선",
+   "롯데백화점 · 마트 · 시네마 도보 5분"
+  ],
+  "plan": "images/listings/plan-ec7e4d7b56.jpg",
+  "photos": [],
+  "exact": false,
+  "img": "images/listings/plan-ec7e4d7b56.jpg",
   "imgKind": "plan"
  },
  {
@@ -52,7 +74,18 @@ window.LISTINGS = [
   "baths": 2,
   "floor": "고층 / 총 65층",
   "dir": "남서향",
-  "img": "images/listings/plan-6ef15c70ca.jpg",
+  "id": 5380,
+  "kind": "아파트",
+  "info": [
+   "청량리역 지하 직결 (도보 1분)",
+   "1호선 · 수인분당선 · 경의중앙선 · 경춘선 · KTX",
+   "버스 환승센터 약 60개 노선",
+   "롯데백화점 · 마트 · 시네마 도보 5분"
+  ],
+  "plan": "images/listings/plan-ec7e4d7b56.jpg",
+  "photos": [],
+  "exact": false,
+  "img": "images/listings/plan-ec7e4d7b56.jpg",
   "imgKind": "plan"
  },
  {
@@ -70,7 +103,18 @@ window.LISTINGS = [
   "baths": 2,
   "floor": "중층 / 총 65층",
   "dir": "남서향",
-  "img": "images/listings/plan-6ef15c70ca.jpg",
+  "id": 1585,
+  "kind": "아파트",
+  "info": [
+   "청량리역 지하 직결 (도보 1분)",
+   "1호선 · 수인분당선 · 경의중앙선 · 경춘선 · KTX",
+   "버스 환승센터 약 60개 노선",
+   "롯데백화점 · 마트 · 시네마 도보 5분"
+  ],
+  "plan": "images/listings/plan-ec7e4d7b56.jpg",
+  "photos": [],
+  "exact": false,
+  "img": "images/listings/plan-ec7e4d7b56.jpg",
   "imgKind": "plan"
  },
  {
@@ -88,7 +132,18 @@ window.LISTINGS = [
   "baths": 2,
   "floor": "중층 / 총 65층",
   "dir": "남서향",
-  "img": "images/listings/plan-6ef15c70ca.jpg",
+  "id": 1184,
+  "kind": "아파트",
+  "info": [
+   "청량리역 지하 직결 (도보 1분)",
+   "1호선 · 수인분당선 · 경의중앙선 · 경춘선 · KTX",
+   "버스 환승센터 약 60개 노선",
+   "롯데백화점 · 마트 · 시네마 도보 5분"
+  ],
+  "plan": "images/listings/plan-ec7e4d7b56.jpg",
+  "photos": [],
+  "exact": false,
+  "img": "images/listings/plan-ec7e4d7b56.jpg",
   "imgKind": "plan"
  },
  {
@@ -106,6 +161,17 @@ window.LISTINGS = [
   "baths": 2,
   "floor": "저층 / 총 65층",
   "dir": "남동향",
+  "id": 5832,
+  "kind": "아파트",
+  "info": [
+   "청량리역 지하 직결 (도보 1분)",
+   "1호선 · 수인분당선 · 경의중앙선 · 경춘선 · KTX",
+   "버스 환승센터 약 60개 노선",
+   "롯데백화점 · 마트 · 시네마 도보 5분"
+  ],
+  "plan": null,
+  "photos": [],
+  "exact": false,
   "img": null,
   "imgKind": null
  },
@@ -124,6 +190,17 @@ window.LISTINGS = [
   "baths": 2,
   "floor": "저층 / 총 65층",
   "dir": "남동향",
+  "id": 4110,
+  "kind": "아파트",
+  "info": [
+   "청량리역 지하 직결 (도보 1분)",
+   "1호선 · 수인분당선 · 경의중앙선 · 경춘선 · KTX",
+   "버스 환승센터 약 60개 노선",
+   "롯데백화점 · 마트 · 시네마 도보 5분"
+  ],
+  "plan": null,
+  "photos": [],
+  "exact": false,
   "img": null,
   "imgKind": null
  },
@@ -142,7 +219,18 @@ window.LISTINGS = [
   "baths": 2,
   "floor": "중층 / 총 65층",
   "dir": "남서향",
-  "img": "images/listings/plan-6ef15c70ca.jpg",
+  "id": 6242,
+  "kind": "아파트",
+  "info": [
+   "청량리역 지하 직결 (도보 1분)",
+   "1호선 · 수인분당선 · 경의중앙선 · 경춘선 · KTX",
+   "버스 환승센터 약 60개 노선",
+   "롯데백화점 · 마트 · 시네마 도보 5분"
+  ],
+  "plan": "images/listings/plan-ec7e4d7b56.jpg",
+  "photos": [],
+  "exact": false,
+  "img": "images/listings/plan-ec7e4d7b56.jpg",
   "imgKind": "plan"
  },
  {
@@ -160,7 +248,18 @@ window.LISTINGS = [
   "baths": 2,
   "floor": "고층 / 총 65층",
   "dir": "동향",
-  "img": "images/listings/plan-6ef15c70ca.jpg",
+  "id": 5881,
+  "kind": "아파트",
+  "info": [
+   "청량리역 지하 직결 (도보 1분)",
+   "1호선 · 수인분당선 · 경의중앙선 · 경춘선 · KTX",
+   "버스 환승센터 약 60개 노선",
+   "롯데백화점 · 마트 · 시네마 도보 5분"
+  ],
+  "plan": "images/listings/plan-ec7e4d7b56.jpg",
+  "photos": [],
+  "exact": false,
+  "img": "images/listings/plan-ec7e4d7b56.jpg",
   "imgKind": "plan"
  },
  {
@@ -178,7 +277,18 @@ window.LISTINGS = [
   "baths": 2,
   "floor": "고층 / 총 65층",
   "dir": "남동향",
-  "img": "images/listings/plan-6ef15c70ca.jpg",
+  "id": 9449,
+  "kind": "아파트",
+  "info": [
+   "청량리역 지하 직결 (도보 1분)",
+   "1호선 · 수인분당선 · 경의중앙선 · 경춘선 · KTX",
+   "버스 환승센터 약 60개 노선",
+   "롯데백화점 · 마트 · 시네마 도보 5분"
+  ],
+  "plan": "images/listings/plan-ec7e4d7b56.jpg",
+  "photos": [],
+  "exact": false,
+  "img": "images/listings/plan-ec7e4d7b56.jpg",
   "imgKind": "plan"
  },
  {
@@ -196,7 +306,18 @@ window.LISTINGS = [
   "baths": 2,
   "floor": "저층 / 총 65층",
   "dir": "남동향",
-  "img": "images/listings/plan-7c99bcb5ff.jpg",
+  "id": 1591,
+  "kind": "아파트",
+  "info": [
+   "청량리역 지하 직결 (도보 1분)",
+   "1호선 · 수인분당선 · 경의중앙선 · 경춘선 · KTX",
+   "버스 환승센터 약 60개 노선",
+   "롯데백화점 · 마트 · 시네마 도보 5분"
+  ],
+  "plan": "images/listings/plan-de23788d4b.jpg",
+  "photos": [],
+  "exact": false,
+  "img": "images/listings/plan-de23788d4b.jpg",
   "imgKind": "plan"
  },
  {
@@ -214,7 +335,18 @@ window.LISTINGS = [
   "baths": 2,
   "floor": "저층 / 총 65층",
   "dir": "남동향",
-  "img": "images/listings/plan-7c99bcb5ff.jpg",
+  "id": 8669,
+  "kind": "아파트",
+  "info": [
+   "청량리역 지하 직결 (도보 1분)",
+   "1호선 · 수인분당선 · 경의중앙선 · 경춘선 · KTX",
+   "버스 환승센터 약 60개 노선",
+   "롯데백화점 · 마트 · 시네마 도보 5분"
+  ],
+  "plan": "images/listings/plan-de23788d4b.jpg",
+  "photos": [],
+  "exact": false,
+  "img": "images/listings/plan-de23788d4b.jpg",
   "imgKind": "plan"
  },
  {
@@ -232,7 +364,18 @@ window.LISTINGS = [
   "baths": 2,
   "floor": "중층 / 총 65층",
   "dir": "남동향",
-  "img": "images/listings/plan-7c99bcb5ff.jpg",
+  "id": 6124,
+  "kind": "아파트",
+  "info": [
+   "청량리역 지하 직결 (도보 1분)",
+   "1호선 · 수인분당선 · 경의중앙선 · 경춘선 · KTX",
+   "버스 환승센터 약 60개 노선",
+   "롯데백화점 · 마트 · 시네마 도보 5분"
+  ],
+  "plan": "images/listings/plan-de23788d4b.jpg",
+  "photos": [],
+  "exact": false,
+  "img": "images/listings/plan-de23788d4b.jpg",
   "imgKind": "plan"
  },
  {
@@ -250,7 +393,18 @@ window.LISTINGS = [
   "baths": 3,
   "floor": "65층 / 총 65층",
   "dir": "남향",
-  "img": "images/listings/plan-9d81f4be8c.jpg",
+  "id": 6562,
+  "kind": "아파트",
+  "info": [
+   "청량리역 지하 직결 (도보 1분)",
+   "1호선 · 수인분당선 · 경의중앙선 · 경춘선 · KTX",
+   "버스 환승센터 약 60개 노선",
+   "롯데백화점 · 마트 · 시네마 도보 5분"
+  ],
+  "plan": "images/listings/plan-1987f4835a.jpg",
+  "photos": [],
+  "exact": false,
+  "img": "images/listings/plan-1987f4835a.jpg",
   "imgKind": "plan"
  },
  {
@@ -268,7 +422,18 @@ window.LISTINGS = [
   "baths": 2,
   "floor": "고층 / 총 65층",
   "dir": "서향",
-  "img": "images/listings/plan-6ef15c70ca.jpg",
+  "id": 6271,
+  "kind": "아파트",
+  "info": [
+   "청량리역 지하 직결 (도보 1분)",
+   "1호선 · 수인분당선 · 경의중앙선 · 경춘선 · KTX",
+   "버스 환승센터 약 60개 노선",
+   "롯데백화점 · 마트 · 시네마 도보 5분"
+  ],
+  "plan": "images/listings/plan-ec7e4d7b56.jpg",
+  "photos": [],
+  "exact": false,
+  "img": "images/listings/plan-ec7e4d7b56.jpg",
   "imgKind": "plan"
  },
  {
@@ -286,7 +451,18 @@ window.LISTINGS = [
   "baths": 2,
   "floor": "중층 / 총 65층",
   "dir": "남서향",
-  "img": "images/listings/plan-6ef15c70ca.jpg",
+  "id": 6721,
+  "kind": "아파트",
+  "info": [
+   "청량리역 지하 직결 (도보 1분)",
+   "1호선 · 수인분당선 · 경의중앙선 · 경춘선 · KTX",
+   "버스 환승센터 약 60개 노선",
+   "롯데백화점 · 마트 · 시네마 도보 5분"
+  ],
+  "plan": "images/listings/plan-ec7e4d7b56.jpg",
+  "photos": [],
+  "exact": false,
+  "img": "images/listings/plan-ec7e4d7b56.jpg",
   "imgKind": "plan"
  },
  {
@@ -304,7 +480,18 @@ window.LISTINGS = [
   "baths": 2,
   "floor": "고층 / 총 65층",
   "dir": "남동향",
-  "img": "images/listings/plan-6ef15c70ca.jpg",
+  "id": 5656,
+  "kind": "아파트",
+  "info": [
+   "청량리역 지하 직결 (도보 1분)",
+   "1호선 · 수인분당선 · 경의중앙선 · 경춘선 · KTX",
+   "버스 환승센터 약 60개 노선",
+   "롯데백화점 · 마트 · 시네마 도보 5분"
+  ],
+  "plan": "images/listings/plan-ec7e4d7b56.jpg",
+  "photos": [],
+  "exact": false,
+  "img": "images/listings/plan-ec7e4d7b56.jpg",
   "imgKind": "plan"
  },
  {
@@ -322,6 +509,17 @@ window.LISTINGS = [
   "baths": 2,
   "floor": "저층 / 총 65층",
   "dir": "남동향",
+  "id": 7202,
+  "kind": "아파트",
+  "info": [
+   "청량리역 지하 직결 (도보 1분)",
+   "1호선 · 수인분당선 · 경의중앙선 · 경춘선 · KTX",
+   "버스 환승센터 약 60개 노선",
+   "롯데백화점 · 마트 · 시네마 도보 5분"
+  ],
+  "plan": null,
+  "photos": [],
+  "exact": false,
   "img": null,
   "imgKind": null
  },
@@ -340,7 +538,20 @@ window.LISTINGS = [
   "baths": 1,
   "floor": "고층 / 총 42층",
   "dir": "남서향",
-  "img": "images/listings/plan-14728887c1.jpg",
+  "id": 6957,
+  "kind": "오피스텔",
+  "info": [
+   "청량리역 1호선, 건물과 바로 연결",
+   "수인분당선 · 경의중앙선 · 경춘선 · KTX",
+   "전 세대 자주식 주차 (기계식 주차 아님)",
+   "24시간 경비원 상주, 코인세탁실",
+   "1~4층 롯데몰 · 5층 편의시설 · 27~42층 오피스텔",
+   "롯데백화점 · 마트 · 시네마 도보 3분"
+  ],
+  "plan": "images/listings/plan-af6b4b0850.jpg",
+  "photos": [],
+  "exact": false,
+  "img": "images/listings/plan-af6b4b0850.jpg",
   "imgKind": "plan"
  },
  {
@@ -358,7 +569,20 @@ window.LISTINGS = [
   "baths": 1,
   "floor": "고층 / 총 42층",
   "dir": "북동향",
-  "img": "images/listings/plan-4aa8304d52.jpg",
+  "id": 3286,
+  "kind": "오피스텔",
+  "info": [
+   "청량리역 1호선, 건물과 바로 연결",
+   "수인분당선 · 경의중앙선 · 경춘선 · KTX",
+   "전 세대 자주식 주차 (기계식 주차 아님)",
+   "24시간 경비원 상주, 코인세탁실",
+   "1~4층 롯데몰 · 5층 편의시설 · 27~42층 오피스텔",
+   "롯데백화점 · 마트 · 시네마 도보 3분"
+  ],
+  "plan": "images/listings/plan-c3d1ce57bb.jpg",
+  "photos": [],
+  "exact": false,
+  "img": "images/listings/plan-c3d1ce57bb.jpg",
   "imgKind": "plan"
  },
  {
@@ -376,7 +600,20 @@ window.LISTINGS = [
   "baths": 1,
   "floor": "고층 / 총 42층",
   "dir": "북동향",
-  "img": "images/listings/plan-4aa8304d52.jpg",
+  "id": 1150,
+  "kind": "오피스텔",
+  "info": [
+   "청량리역 1호선, 건물과 바로 연결",
+   "수인분당선 · 경의중앙선 · 경춘선 · KTX",
+   "전 세대 자주식 주차 (기계식 주차 아님)",
+   "24시간 경비원 상주, 코인세탁실",
+   "1~4층 롯데몰 · 5층 편의시설 · 27~42층 오피스텔",
+   "롯데백화점 · 마트 · 시네마 도보 3분"
+  ],
+  "plan": "images/listings/plan-c3d1ce57bb.jpg",
+  "photos": [],
+  "exact": false,
+  "img": "images/listings/plan-c3d1ce57bb.jpg",
   "imgKind": "plan"
  },
  {
@@ -394,7 +631,20 @@ window.LISTINGS = [
   "baths": 2,
   "floor": "저층 / 총 59층",
   "dir": "서향",
-  "img": "images/listings/plan-9037c90b6d.jpg",
+  "id": 5720,
+  "kind": "아파트",
+  "info": [
+   "청량리역 1호선 도보 5분",
+   "수인분당선 · 경의중앙선 · 경춘선 · KTX",
+   "층마다 음식물 · 일반 쓰레기 배출 시설",
+   "조식 서비스, 헬스장, 골프연습장, 도서관, 독서실, 게스트룸",
+   "스카이라운지 카페, 4층 어린이 놀이터",
+   "롯데백화점 · 마트 · 시네마 도보 5분"
+  ],
+  "plan": "images/listings/plan-ecbc30bdcb.jpg",
+  "photos": [],
+  "exact": false,
+  "img": "images/listings/plan-ecbc30bdcb.jpg",
   "imgKind": "plan"
  },
  {
@@ -412,7 +662,20 @@ window.LISTINGS = [
   "baths": 2,
   "floor": "중층 / 총 56층",
   "dir": "남서향",
-  "img": "images/listings/plan-e6e53acc5f.jpg",
+  "id": 6204,
+  "kind": "아파트",
+  "info": [
+   "청량리역 1호선 도보 5분",
+   "수인분당선 · 경의중앙선 · 경춘선 · KTX",
+   "층마다 음식물 · 일반 쓰레기 배출 시설",
+   "조식 서비스, 헬스장, 골프연습장, 도서관, 독서실, 게스트룸",
+   "스카이라운지 카페, 4층 어린이 놀이터",
+   "롯데백화점 · 마트 · 시네마 도보 5분"
+  ],
+  "plan": "images/listings/plan-14d70fe270.jpg",
+  "photos": [],
+  "exact": false,
+  "img": "images/listings/plan-14d70fe270.jpg",
   "imgKind": "plan"
  },
  {
@@ -430,7 +693,20 @@ window.LISTINGS = [
   "baths": 2,
   "floor": "고층 / 총 50층",
   "dir": "남서향",
-  "img": "images/listings/plan-b6bcf0b9e1.jpg",
+  "id": 7761,
+  "kind": "아파트",
+  "info": [
+   "청량리역 1호선 도보 5분",
+   "수인분당선 · 경의중앙선 · 경춘선 · KTX",
+   "층마다 음식물 · 일반 쓰레기 배출 시설",
+   "조식 서비스, 헬스장, 골프연습장, 도서관, 독서실, 게스트룸",
+   "스카이라운지 카페, 4층 어린이 놀이터",
+   "롯데백화점 · 마트 · 시네마 도보 5분"
+  ],
+  "plan": "images/listings/plan-a12e7c732d.jpg",
+  "photos": [],
+  "exact": false,
+  "img": "images/listings/plan-a12e7c732d.jpg",
   "imgKind": "plan"
  },
  {
@@ -448,7 +724,20 @@ window.LISTINGS = [
   "baths": 2,
   "floor": "고층 / 총 50층",
   "dir": "남서향",
-  "img": "images/listings/plan-da03a1f634.jpg",
+  "id": 8383,
+  "kind": "아파트",
+  "info": [
+   "청량리역 1호선 도보 5분",
+   "수인분당선 · 경의중앙선 · 경춘선 · KTX",
+   "층마다 음식물 · 일반 쓰레기 배출 시설",
+   "조식 서비스, 헬스장, 골프연습장, 도서관, 독서실, 게스트룸",
+   "스카이라운지 카페, 4층 어린이 놀이터",
+   "롯데백화점 · 마트 · 시네마 도보 5분"
+  ],
+  "plan": "images/listings/plan-e95c1bcf7c.jpg",
+  "photos": [],
+  "exact": false,
+  "img": "images/listings/plan-e95c1bcf7c.jpg",
   "imgKind": "plan"
  },
  {
@@ -466,7 +755,20 @@ window.LISTINGS = [
   "baths": 2,
   "floor": "고층 / 총 56층",
   "dir": "남동향",
-  "img": "images/listings/plan-e6e53acc5f.jpg",
+  "id": 8251,
+  "kind": "아파트",
+  "info": [
+   "청량리역 1호선 도보 5분",
+   "수인분당선 · 경의중앙선 · 경춘선 · KTX",
+   "층마다 음식물 · 일반 쓰레기 배출 시설",
+   "조식 서비스, 헬스장, 골프연습장, 도서관, 독서실, 게스트룸",
+   "스카이라운지 카페, 4층 어린이 놀이터",
+   "롯데백화점 · 마트 · 시네마 도보 5분"
+  ],
+  "plan": "images/listings/plan-14d70fe270.jpg",
+  "photos": [],
+  "exact": false,
+  "img": "images/listings/plan-14d70fe270.jpg",
   "imgKind": "plan"
  },
  {
@@ -484,7 +786,20 @@ window.LISTINGS = [
   "baths": 2,
   "floor": "중층 / 총 59층",
   "dir": "서향",
-  "img": "images/listings/plan-ed638bd050.jpg",
+  "id": 2364,
+  "kind": "아파트",
+  "info": [
+   "청량리역 1호선 도보 5분",
+   "수인분당선 · 경의중앙선 · 경춘선 · KTX",
+   "층마다 음식물 · 일반 쓰레기 배출 시설",
+   "조식 서비스, 헬스장, 골프연습장, 도서관, 독서실, 게스트룸",
+   "스카이라운지 카페, 4층 어린이 놀이터",
+   "롯데백화점 · 마트 · 시네마 도보 5분"
+  ],
+  "plan": "images/listings/plan-23fa2b1f6e.jpg",
+  "photos": [],
+  "exact": false,
+  "img": "images/listings/plan-23fa2b1f6e.jpg",
   "imgKind": "plan"
  },
  {
@@ -502,7 +817,20 @@ window.LISTINGS = [
   "baths": 2,
   "floor": "고층 / 총 50층",
   "dir": "남동향",
-  "img": "images/listings/plan-e6e53acc5f.jpg",
+  "id": 5210,
+  "kind": "아파트",
+  "info": [
+   "청량리역 1호선 도보 5분",
+   "수인분당선 · 경의중앙선 · 경춘선 · KTX",
+   "층마다 음식물 · 일반 쓰레기 배출 시설",
+   "조식 서비스, 헬스장, 골프연습장, 도서관, 독서실, 게스트룸",
+   "스카이라운지 카페, 4층 어린이 놀이터",
+   "롯데백화점 · 마트 · 시네마 도보 5분"
+  ],
+  "plan": "images/listings/plan-14d70fe270.jpg",
+  "photos": [],
+  "exact": false,
+  "img": "images/listings/plan-14d70fe270.jpg",
   "imgKind": "plan"
  },
  {
@@ -520,7 +848,20 @@ window.LISTINGS = [
   "baths": 2,
   "floor": "저층 / 총 56층",
   "dir": "남서향",
-  "img": "images/listings/plan-b775c3bc13.jpg",
+  "id": 7877,
+  "kind": "아파트",
+  "info": [
+   "청량리역 1호선 도보 5분",
+   "수인분당선 · 경의중앙선 · 경춘선 · KTX",
+   "층마다 음식물 · 일반 쓰레기 배출 시설",
+   "조식 서비스, 헬스장, 골프연습장, 도서관, 독서실, 게스트룸",
+   "스카이라운지 카페, 4층 어린이 놀이터",
+   "롯데백화점 · 마트 · 시네마 도보 5분"
+  ],
+  "plan": "images/listings/plan-2293ed92dd.jpg",
+  "photos": [],
+  "exact": false,
+  "img": "images/listings/plan-2293ed92dd.jpg",
   "imgKind": "plan"
  },
  {
@@ -538,7 +879,20 @@ window.LISTINGS = [
   "baths": 2,
   "floor": "고층 / 총 50층",
   "dir": "남향",
-  "img": "images/listings/plan-da03a1f634.jpg",
+  "id": 8078,
+  "kind": "아파트",
+  "info": [
+   "청량리역 1호선 도보 5분",
+   "수인분당선 · 경의중앙선 · 경춘선 · KTX",
+   "층마다 음식물 · 일반 쓰레기 배출 시설",
+   "조식 서비스, 헬스장, 골프연습장, 도서관, 독서실, 게스트룸",
+   "스카이라운지 카페, 4층 어린이 놀이터",
+   "롯데백화점 · 마트 · 시네마 도보 5분"
+  ],
+  "plan": "images/listings/plan-e95c1bcf7c.jpg",
+  "photos": [],
+  "exact": false,
+  "img": "images/listings/plan-e95c1bcf7c.jpg",
   "imgKind": "plan"
  },
  {
@@ -556,7 +910,20 @@ window.LISTINGS = [
   "baths": 2,
   "floor": "저층 / 총 43층",
   "dir": "남서향",
-  "img": "images/listings/plan-66d738e4e6.jpg",
+  "id": 5800,
+  "kind": "오피스텔",
+  "info": [
+   "청량리역 1호선 6번 출구 도보 3분",
+   "수인분당선 · 경의중앙선 · 경춘선 · KTX",
+   "GTX-B, C노선 청량리역 정차 예정",
+   "전 세대 자주식 주차 (기계식 주차 아님)",
+   "헬스장, GX, 북카페, 옥상정원",
+   "롯데백화점 · 마트 · 시네마 도보 5분 이내"
+  ],
+  "plan": "images/listings/plan-126ab74575.jpg",
+  "photos": [],
+  "exact": false,
+  "img": "images/listings/plan-126ab74575.jpg",
   "imgKind": "plan"
  },
  {
@@ -574,7 +941,20 @@ window.LISTINGS = [
   "baths": 2,
   "floor": "고층 / 총 43층",
   "dir": "남동향",
-  "img": "images/listings/plan-f8069b1f94.jpg",
+  "id": 3315,
+  "kind": "오피스텔",
+  "info": [
+   "청량리역 1호선 6번 출구 도보 3분",
+   "수인분당선 · 경의중앙선 · 경춘선 · KTX",
+   "GTX-B, C노선 청량리역 정차 예정",
+   "전 세대 자주식 주차 (기계식 주차 아님)",
+   "헬스장, GX, 북카페, 옥상정원",
+   "롯데백화점 · 마트 · 시네마 도보 5분 이내"
+  ],
+  "plan": "images/listings/plan-ab78205d85.jpg",
+  "photos": [],
+  "exact": false,
+  "img": "images/listings/plan-ab78205d85.jpg",
   "imgKind": "plan"
  },
  {
@@ -592,7 +972,20 @@ window.LISTINGS = [
   "baths": 1,
   "floor": "고층 / 총 23층",
   "dir": "남동향",
-  "img": "images/listings/plan-00d4ccc389.jpg",
+  "id": 9208,
+  "kind": "오피스텔",
+  "info": [
+   "청량리역 1호선 6번 출구 도보 3분",
+   "수인분당선 · 경의중앙선 · 경춘선 · KTX",
+   "GTX-B, C노선 청량리역 정차 예정",
+   "전 세대 자주식 주차 (기계식 주차 아님)",
+   "헬스장, GX, 북카페, 옥상정원",
+   "롯데백화점 · 마트 · 시네마 도보 5분 이내"
+  ],
+  "plan": "images/listings/plan-7c3c9e0d96.jpg",
+  "photos": [],
+  "exact": false,
+  "img": "images/listings/plan-7c3c9e0d96.jpg",
   "imgKind": "plan"
  },
  {
@@ -610,7 +1003,20 @@ window.LISTINGS = [
   "baths": 1,
   "floor": "중층 / 총 23층",
   "dir": "서향",
-  "img": "images/listings/plan-6ba4f4f7dd.jpg",
+  "id": 9615,
+  "kind": "오피스텔",
+  "info": [
+   "청량리역 1호선 6번 출구 도보 3분",
+   "수인분당선 · 경의중앙선 · 경춘선 · KTX",
+   "GTX-B, C노선 청량리역 정차 예정",
+   "전 세대 자주식 주차 (기계식 주차 아님)",
+   "헬스장, GX, 북카페, 옥상정원",
+   "롯데백화점 · 마트 · 시네마 도보 5분 이내"
+  ],
+  "plan": "images/listings/plan-0812e16815.jpg",
+  "photos": [],
+  "exact": false,
+  "img": "images/listings/plan-0812e16815.jpg",
   "imgKind": "plan"
  },
  {
@@ -628,7 +1034,20 @@ window.LISTINGS = [
   "baths": 2,
   "floor": "저층 / 총 43층",
   "dir": "남서향",
-  "img": "images/listings/plan-66d738e4e6.jpg",
+  "id": 5304,
+  "kind": "오피스텔",
+  "info": [
+   "청량리역 1호선 6번 출구 도보 3분",
+   "수인분당선 · 경의중앙선 · 경춘선 · KTX",
+   "GTX-B, C노선 청량리역 정차 예정",
+   "전 세대 자주식 주차 (기계식 주차 아님)",
+   "헬스장, GX, 북카페, 옥상정원",
+   "롯데백화점 · 마트 · 시네마 도보 5분 이내"
+  ],
+  "plan": "images/listings/plan-126ab74575.jpg",
+  "photos": [],
+  "exact": false,
+  "img": "images/listings/plan-126ab74575.jpg",
   "imgKind": "plan"
  },
  {
@@ -646,7 +1065,20 @@ window.LISTINGS = [
   "baths": 2,
   "floor": "중층 / 총 43층",
   "dir": "남서향",
-  "img": "images/listings/plan-66d738e4e6.jpg",
+  "id": 1039,
+  "kind": "오피스텔",
+  "info": [
+   "청량리역 1호선 6번 출구 도보 3분",
+   "수인분당선 · 경의중앙선 · 경춘선 · KTX",
+   "GTX-B, C노선 청량리역 정차 예정",
+   "전 세대 자주식 주차 (기계식 주차 아님)",
+   "헬스장, GX, 북카페, 옥상정원",
+   "롯데백화점 · 마트 · 시네마 도보 5분 이내"
+  ],
+  "plan": "images/listings/plan-126ab74575.jpg",
+  "photos": [],
+  "exact": false,
+  "img": "images/listings/plan-126ab74575.jpg",
   "imgKind": "plan"
  },
  {
@@ -664,7 +1096,20 @@ window.LISTINGS = [
   "baths": 2,
   "floor": "중층 / 총 43층",
   "dir": "남동향",
-  "img": "images/listings/plan-f8069b1f94.jpg",
+  "id": 6079,
+  "kind": "오피스텔",
+  "info": [
+   "청량리역 1호선 6번 출구 도보 3분",
+   "수인분당선 · 경의중앙선 · 경춘선 · KTX",
+   "GTX-B, C노선 청량리역 정차 예정",
+   "전 세대 자주식 주차 (기계식 주차 아님)",
+   "헬스장, GX, 북카페, 옥상정원",
+   "롯데백화점 · 마트 · 시네마 도보 5분 이내"
+  ],
+  "plan": "images/listings/plan-ab78205d85.jpg",
+  "photos": [],
+  "exact": false,
+  "img": "images/listings/plan-ab78205d85.jpg",
   "imgKind": "plan"
  },
  {
@@ -682,7 +1127,20 @@ window.LISTINGS = [
   "baths": 3,
   "floor": "고층 / 총 43층",
   "dir": "남서향",
-  "img": "images/listings/plan-aebe75d1ca.jpg",
+  "id": 4395,
+  "kind": "오피스텔",
+  "info": [
+   "청량리역 1호선 6번 출구 도보 3분",
+   "수인분당선 · 경의중앙선 · 경춘선 · KTX",
+   "GTX-B, C노선 청량리역 정차 예정",
+   "전 세대 자주식 주차 (기계식 주차 아님)",
+   "헬스장, GX, 북카페, 옥상정원",
+   "롯데백화점 · 마트 · 시네마 도보 5분 이내"
+  ],
+  "plan": "images/listings/plan-7e618b82cd.jpg",
+  "photos": [],
+  "exact": false,
+  "img": "images/listings/plan-7e618b82cd.jpg",
   "imgKind": "plan"
  },
  {
@@ -700,7 +1158,20 @@ window.LISTINGS = [
   "baths": 2,
   "floor": "중층 / 총 43층",
   "dir": "남동향",
-  "img": "images/listings/plan-ea13e971c0.jpg",
+  "id": 2437,
+  "kind": "오피스텔",
+  "info": [
+   "청량리역 1호선 6번 출구 도보 3분",
+   "수인분당선 · 경의중앙선 · 경춘선 · KTX",
+   "GTX-B, C노선 청량리역 정차 예정",
+   "전 세대 자주식 주차 (기계식 주차 아님)",
+   "헬스장, GX, 북카페, 옥상정원",
+   "롯데백화점 · 마트 · 시네마 도보 5분 이내"
+  ],
+  "plan": "images/listings/plan-6f50a70f17.jpg",
+  "photos": [],
+  "exact": false,
+  "img": "images/listings/plan-6f50a70f17.jpg",
   "imgKind": "plan"
  },
  {
@@ -718,7 +1189,20 @@ window.LISTINGS = [
   "baths": 2,
   "floor": "저층 / 총 43층",
   "dir": "남동향",
-  "img": "images/listings/plan-ea13e971c0.jpg",
+  "id": 6172,
+  "kind": "오피스텔",
+  "info": [
+   "청량리역 1호선 6번 출구 도보 3분",
+   "수인분당선 · 경의중앙선 · 경춘선 · KTX",
+   "GTX-B, C노선 청량리역 정차 예정",
+   "전 세대 자주식 주차 (기계식 주차 아님)",
+   "헬스장, GX, 북카페, 옥상정원",
+   "롯데백화점 · 마트 · 시네마 도보 5분 이내"
+  ],
+  "plan": "images/listings/plan-6f50a70f17.jpg",
+  "photos": [],
+  "exact": false,
+  "img": "images/listings/plan-6f50a70f17.jpg",
   "imgKind": "plan"
  },
  {
@@ -736,7 +1220,20 @@ window.LISTINGS = [
   "baths": 2,
   "floor": "저층 / 총 43층",
   "dir": "남서향",
-  "img": "images/listings/plan-66d738e4e6.jpg",
+  "id": 1259,
+  "kind": "오피스텔",
+  "info": [
+   "청량리역 1호선 6번 출구 도보 3분",
+   "수인분당선 · 경의중앙선 · 경춘선 · KTX",
+   "GTX-B, C노선 청량리역 정차 예정",
+   "전 세대 자주식 주차 (기계식 주차 아님)",
+   "헬스장, GX, 북카페, 옥상정원",
+   "롯데백화점 · 마트 · 시네마 도보 5분 이내"
+  ],
+  "plan": "images/listings/plan-126ab74575.jpg",
+  "photos": [],
+  "exact": false,
+  "img": "images/listings/plan-126ab74575.jpg",
   "imgKind": "plan"
  },
  {
@@ -754,7 +1251,20 @@ window.LISTINGS = [
   "baths": 2,
   "floor": "고층 / 총 43층",
   "dir": "남서향",
-  "img": "images/listings/plan-66d738e4e6.jpg",
+  "id": 8989,
+  "kind": "오피스텔",
+  "info": [
+   "청량리역 1호선 6번 출구 도보 3분",
+   "수인분당선 · 경의중앙선 · 경춘선 · KTX",
+   "GTX-B, C노선 청량리역 정차 예정",
+   "전 세대 자주식 주차 (기계식 주차 아님)",
+   "헬스장, GX, 북카페, 옥상정원",
+   "롯데백화점 · 마트 · 시네마 도보 5분 이내"
+  ],
+  "plan": "images/listings/plan-126ab74575.jpg",
+  "photos": [],
+  "exact": false,
+  "img": "images/listings/plan-126ab74575.jpg",
   "imgKind": "plan"
  },
  {
@@ -772,7 +1282,20 @@ window.LISTINGS = [
   "baths": 2,
   "floor": "저층 / 총 43층",
   "dir": "남동향",
-  "img": "images/listings/plan-aa627a772b.jpg",
+  "id": 9719,
+  "kind": "오피스텔",
+  "info": [
+   "청량리역 1호선 6번 출구 도보 3분",
+   "수인분당선 · 경의중앙선 · 경춘선 · KTX",
+   "GTX-B, C노선 청량리역 정차 예정",
+   "전 세대 자주식 주차 (기계식 주차 아님)",
+   "헬스장, GX, 북카페, 옥상정원",
+   "롯데백화점 · 마트 · 시네마 도보 5분 이내"
+  ],
+  "plan": "images/listings/plan-43fe1c3a89.jpg",
+  "photos": [],
+  "exact": false,
+  "img": "images/listings/plan-43fe1c3a89.jpg",
   "imgKind": "plan"
  },
  {
@@ -790,7 +1313,17 @@ window.LISTINGS = [
   "baths": 2,
   "floor": "중층 / 총 40층",
   "dir": "남서향",
-  "img": "images/listings/plan-21fb2d2d86.jpg",
+  "id": 5666,
+  "kind": "아파트",
+  "info": [
+   "청량리역 1호선 6번 출구 도보 3분",
+   "수인분당선 · 경의중앙선 · 경춘선 · KTX",
+   "버스 환승센터 약 60개 노선"
+  ],
+  "plan": "images/listings/plan-5becd2baf2.jpg",
+  "photos": [],
+  "exact": false,
+  "img": "images/listings/plan-5becd2baf2.jpg",
   "imgKind": "plan"
  },
  {
@@ -808,7 +1341,17 @@ window.LISTINGS = [
   "baths": 2,
   "floor": "고층 / 총 40층",
   "dir": "남서향",
-  "img": "images/listings/plan-21fb2d2d86.jpg",
+  "id": 5799,
+  "kind": "아파트",
+  "info": [
+   "청량리역 1호선 6번 출구 도보 3분",
+   "수인분당선 · 경의중앙선 · 경춘선 · KTX",
+   "버스 환승센터 약 60개 노선"
+  ],
+  "plan": "images/listings/plan-5becd2baf2.jpg",
+  "photos": [],
+  "exact": false,
+  "img": "images/listings/plan-5becd2baf2.jpg",
   "imgKind": "plan"
  },
  {
@@ -826,7 +1369,17 @@ window.LISTINGS = [
   "baths": 2,
   "floor": "중층 / 총 40층",
   "dir": "동향",
-  "img": "images/listings/plan-21fb2d2d86.jpg",
+  "id": 1263,
+  "kind": "아파트",
+  "info": [
+   "청량리역 1호선 6번 출구 도보 3분",
+   "수인분당선 · 경의중앙선 · 경춘선 · KTX",
+   "버스 환승센터 약 60개 노선"
+  ],
+  "plan": "images/listings/plan-5becd2baf2.jpg",
+  "photos": [],
+  "exact": false,
+  "img": "images/listings/plan-5becd2baf2.jpg",
   "imgKind": "plan"
  },
  {
@@ -844,6 +1397,12 @@ window.LISTINGS = [
   "baths": null,
   "floor": "2층 / 총 2층",
   "dir": "북향",
+  "id": 2600,
+  "kind": "단지 내 상가",
+  "info": [],
+  "plan": null,
+  "photos": [],
+  "exact": false,
   "img": null,
   "imgKind": null
  },
@@ -862,6 +1421,12 @@ window.LISTINGS = [
   "baths": null,
   "floor": "1층 / 총 2층",
   "dir": "남서향",
+  "id": 1111,
+  "kind": "단지 내 상가",
+  "info": [],
+  "plan": null,
+  "photos": [],
+  "exact": false,
   "img": null,
   "imgKind": null
  },
@@ -880,6 +1445,12 @@ window.LISTINGS = [
   "baths": null,
   "floor": "3층 / 총 23층",
   "dir": "남동향",
+  "id": 6798,
+  "kind": "단지 내 상가",
+  "info": [],
+  "plan": null,
+  "photos": [],
+  "exact": false,
   "img": null,
   "imgKind": null
  },
@@ -898,6 +1469,12 @@ window.LISTINGS = [
   "baths": null,
   "floor": "2층 / 총 2층",
   "dir": "북서향",
+  "id": 9544,
+  "kind": "단지 내 상가",
+  "info": [],
+  "plan": null,
+  "photos": [],
+  "exact": false,
   "img": null,
   "imgKind": null
  },
@@ -916,6 +1493,12 @@ window.LISTINGS = [
   "baths": null,
   "floor": "1층 / 총 40층",
   "dir": "북서향",
+  "id": 7580,
+  "kind": "단지 내 상가",
+  "info": [],
+  "plan": null,
+  "photos": [],
+  "exact": false,
   "img": null,
   "imgKind": null
  },
@@ -934,7 +1517,16 @@ window.LISTINGS = [
   "baths": null,
   "floor": "11층 / 총 42층",
   "dir": "북서향",
-  "img": "images/listings/photo-c15e8f8cae.jpg",
+  "id": 2324,
+  "kind": "사무실",
+  "info": [],
+  "plan": null,
+  "photos": [
+   "images/listings/photo-2ad57a0f64.jpg",
+   "images/listings/photo-3ee39b16ed.jpg"
+  ],
+  "exact": true,
+  "img": "images/listings/photo-2ad57a0f64.jpg",
   "imgKind": "photo"
  },
  {
@@ -952,6 +1544,12 @@ window.LISTINGS = [
   "baths": null,
   "floor": "14층 / 총 42층",
   "dir": "북동향",
+  "id": 2604,
+  "kind": "사무실",
+  "info": [],
+  "plan": null,
+  "photos": [],
+  "exact": false,
   "img": null,
   "imgKind": null
  },
@@ -970,6 +1568,12 @@ window.LISTINGS = [
   "baths": null,
   "floor": "15층 / 총 42층",
   "dir": "북서향",
+  "id": 1760,
+  "kind": "사무실",
+  "info": [],
+  "plan": null,
+  "photos": [],
+  "exact": false,
   "img": null,
   "imgKind": null
  },
@@ -988,7 +1592,16 @@ window.LISTINGS = [
   "baths": null,
   "floor": "11층 / 총 42층",
   "dir": "북서향",
-  "img": "images/listings/photo-c15e8f8cae.jpg",
+  "id": 6923,
+  "kind": "사무실",
+  "info": [],
+  "plan": null,
+  "photos": [
+   "images/listings/photo-2ad57a0f64.jpg",
+   "images/listings/photo-3ee39b16ed.jpg"
+  ],
+  "exact": true,
+  "img": "images/listings/photo-2ad57a0f64.jpg",
   "imgKind": "photo"
  },
  {
@@ -1006,7 +1619,16 @@ window.LISTINGS = [
   "baths": null,
   "floor": "11층 / 총 42층",
   "dir": "남동향",
-  "img": "images/listings/photo-c857555538.jpg",
+  "id": 3775,
+  "kind": "사무실",
+  "info": [],
+  "plan": null,
+  "photos": [
+   "images/listings/photo-89f936f17d.jpg",
+   "images/listings/photo-32839f4d1e.jpg"
+  ],
+  "exact": true,
+  "img": "images/listings/photo-89f936f17d.jpg",
   "imgKind": "photo"
  },
  {
@@ -1024,7 +1646,16 @@ window.LISTINGS = [
   "baths": null,
   "floor": "10층 / 총 42층",
   "dir": "남동향",
-  "img": "images/listings/photo-c15e8f8cae.jpg",
+  "id": 4236,
+  "kind": "사무실",
+  "info": [],
+  "plan": null,
+  "photos": [
+   "images/listings/photo-2ad57a0f64.jpg",
+   "images/listings/photo-3ee39b16ed.jpg"
+  ],
+  "exact": true,
+  "img": "images/listings/photo-2ad57a0f64.jpg",
   "imgKind": "photo"
  },
  {
@@ -1042,6 +1673,12 @@ window.LISTINGS = [
   "baths": null,
   "floor": "13층 / 총 42층",
   "dir": "북동향",
+  "id": 5697,
+  "kind": "사무실",
+  "info": [],
+  "plan": null,
+  "photos": [],
+  "exact": false,
   "img": null,
   "imgKind": null
  },
@@ -1060,6 +1697,12 @@ window.LISTINGS = [
   "baths": null,
   "floor": "2층 / 총 3층",
   "dir": "남향",
+  "id": 3696,
+  "kind": "일반 상가",
+  "info": [],
+  "plan": null,
+  "photos": [],
+  "exact": false,
   "img": null,
   "imgKind": null
  },
@@ -1078,7 +1721,13 @@ window.LISTINGS = [
   "baths": 2,
   "floor": "중층 / 총 27층",
   "dir": "남서향",
-  "img": "images/listings/plan-bd8ba153a4.jpg",
+  "id": 9794,
+  "kind": "아파트",
+  "info": [],
+  "plan": "images/listings/plan-bc4a24f325.jpg",
+  "photos": [],
+  "exact": false,
+  "img": "images/listings/plan-bc4a24f325.jpg",
   "imgKind": "plan"
  },
  {
@@ -1096,7 +1745,13 @@ window.LISTINGS = [
   "baths": 2,
   "floor": "4층 / 총 13층",
   "dir": "남서향",
-  "img": "images/listings/plan-c5609d6c17.jpg",
+  "id": 2553,
+  "kind": "아파트",
+  "info": [],
+  "plan": "images/listings/plan-e89cc5edea.jpg",
+  "photos": [],
+  "exact": false,
+  "img": "images/listings/plan-e89cc5edea.jpg",
   "imgKind": "plan"
  },
  {
@@ -1114,7 +1769,13 @@ window.LISTINGS = [
   "baths": 2,
   "floor": "고층 / 총 15층",
   "dir": "남향",
-  "img": "images/listings/plan-60438a46b5.jpg",
+  "id": 8990,
+  "kind": "아파트",
+  "info": [],
+  "plan": "images/listings/plan-001422ab77.jpg",
+  "photos": [],
+  "exact": false,
+  "img": "images/listings/plan-001422ab77.jpg",
   "imgKind": "plan"
  },
  {
@@ -1132,7 +1793,13 @@ window.LISTINGS = [
   "baths": 1,
   "floor": "고층 / 총 20층",
   "dir": "남동향",
-  "img": "images/listings/plan-ea2f823763.jpg",
+  "id": 8482,
+  "kind": "오피스텔",
+  "info": [],
+  "plan": "images/listings/plan-1d09066735.jpg",
+  "photos": [],
+  "exact": false,
+  "img": "images/listings/plan-1d09066735.jpg",
   "imgKind": "plan"
  }
 ];
