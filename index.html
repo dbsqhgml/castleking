@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>청량리 캐슬킹부동산 공인중개사사무소 | 청량리 신축 아파트·오피스텔·상가·사무실 전문</title>
+<meta name="description" content="청량리역 롯데캐슬 SKY-L65 단지 내 1층. 입주민이 운영하는 청량리 신축 아파트·오피스텔·상가·사무실 전문 캐슬킹부동산입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1b2a47;
+    --ink-soft: #3c4a66;
+    --muted: #7d8494;
+    --gold: #b08d4c;
+    --gold-light: #d9bf86;
+    --beige: #efe8df;
+    --beige-deep: #e6dccf;
+    --line: rgba(27, 42, 71, .12);
+    --white: #fff;
+    --wrap: 1120px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body {
+    font-family: "Noto Sans KR", system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--white);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
+  ul { list-style: none; }
+  img { max-width: 100%; display: block; }
+  .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 28px; }
+  .serif { font-family: "Cormorant Garamond", serif; }
+
+  /* ---------- Header ---------- */
+  header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(255, 255, 255, .94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav { height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 19px; letter-spacing: -.02em; white-space: nowrap; }
+  .brand svg { width: 26px; height: 22px; flex: none; }
+  .brand small { font-weight: 400; font-size: 12px; color: var(--muted); letter-spacing: 0; }
+  .menu { display: flex; gap: 30px; font-size: 14px; font-weight: 500; }
+  .menu a { padding: 6px 0; border-bottom: 1.5px solid transparent; transition: border-color .2s, color .2s; }
+  .menu a:hover, .menu a.on { border-color: var(--ink); }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--ink); color: #fff;
+    font-size: 14px; font-weight: 500;
+    padding: 10px 20px; border-radius: 4px;
+    transition: background .2s;
+    white-space: nowrap;
+  }
+  .btn:hover { background: #0f1b33; }
+  .btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--ink); }
+  .btn.ghost:hover { background: var(--ink); color: #fff; }
+  .burger { display: none; background: none; border: 0; width: 40px; height: 40px; cursor: pointer; }
+  .burger span { display: block; width: 22px; height: 1.5px; background: var(--ink); margin: 6px auto; }
+
+  /* ---------- Hero carousel ---------- */
+  .hero { padding: 34px 0 44px; overflow: hidden; }
+  .stage { position: relative; height: 660px; }
+  .track {
+    position: absolute; left: 0; top: 0; height: 100%;
+    display: flex; align-items: flex-start; gap: 20px;
+    transition: transform .7s cubic-bezier(.22, .8, .25, 1);
+    will-change: transform;
+  }
+  .track.jump, .track.jump .card { transition: none !important; }
+  .card {
+    position: relative; flex: none;
+    width: 344px; height: 560px;
+    border-radius: 26px; overflow: hidden;
+    cursor: pointer;
+    transition: width .7s cubic-bezier(.22, .8, .25, 1), height .7s cubic-bezier(.22, .8, .25, 1), filter .5s;
+    filter: saturate(.75) brightness(.96);
+    color: #fff;
+  }
+  .card.active { width: 404px; height: 656px; filter: none; }
+  .card .art { position: absolute; inset: 0; }
+  .card .art svg { width: 100%; height: 100%; display: block; }
+  .card::after {
+    content: ""; position: absolute; inset: 45% 0 0 0;
+    background: linear-gradient(to bottom, transparent, rgba(16, 26, 48, .88) 78%);
+  }
+  .card .tag {
+    position: absolute; top: 22px; left: 24px; z-index: 2;
+    font-size: 11px; letter-spacing: .18em; font-weight: 500;
+    padding: 5px 12px; border: 1px solid rgba(255, 255, 255, .55); border-radius: 99px;
+  }
+  .card .cap { position: absolute; left: 0; right: 0; bottom: 42px; z-index: 2; text-align: center; padding: 0 20px; }
+  .card .cap span { display: block; font-size: 19px; font-weight: 300; opacity: .9; letter-spacing: -.01em; }
+  .card .cap strong { display: block; font-size: 25px; font-weight: 700; letter-spacing: -.03em; margin-top: 2px; }
+  .card.active .cap span { font-size: 22px; }
+  .card.active .cap strong { font-size: 29px; }
+  .arrows { position: absolute; z-index: 5; display: flex; gap: 10px; bottom: 0; left: calc(50% + 228px); }
+  .arrows button {
+    width: 40px; height: 40px; border-radius: 50%;
+    border: 0; background: var(--beige-deep); color: var(--ink);
+    cursor: pointer; font-size: 16px; transition: background .2s, color .2s;
+  }
+  .arrows button:hover { background: var(--ink); color: #fff; }
+
+  /* ---------- Sections ---------- */
+  section { padding: 110px 0; }
+  .bg-beige { background: var(--beige); }
+  .eyebrow { font-size: 12px; letter-spacing: .22em; color: var(--gold); font-weight: 500; margin-bottom: 14px; }
+  h2 { font-size: 54px; font-weight: 500; letter-spacing: -.04em; line-height: 1.15; }
+  h3 { font-size: 36px; font-weight: 700; letter-spacing: -.035em; line-height: 1.25; }
+  .lead { margin-top: 26px; font-size: 16.5px; color: var(--ink-soft); max-width: 640px; }
+  .reveal { opacity: 0; transform: translateY(26px); transition: opacity .9s ease, transform .9s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* Philosophy */
+  .philo .quote { margin-top: 90px; text-align: right; }
+  .philo .quote p.serif { font-size: 68px; line-height: 1; font-weight: 500; letter-spacing: -.02em; }
+  .philo .quote p.serif em { color: var(--gold); }
+  .philo .quote p.sub { margin-top: 24px; margin-left: auto; max-width: 440px; font-size: 15px; color: var(--ink-soft); }
+
+  /* Split rows (About / Location) */
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .split + .split { margin-top: 110px; }
+  .split .media { border-radius: 4px; overflow: hidden; aspect-ratio: 4 / 4.6; background: #12233f; position: relative; }
+  .split .media img { width: 100%; height: 100%; object-fit: cover; }
+  .split.flip .media { order: 2; }
+  .role { font-size: 13px; color: var(--muted); letter-spacing: .08em; }
+  .rule { height: 1px; background: var(--line); margin: 26px 0; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+  .cols h4 { font-size: 12px; letter-spacing: .14em; color: var(--muted); font-weight: 500; margin-bottom: 12px; }
+  .cols li { font-size: 14.5px; color: var(--ink-soft); padding: 3px 0; }
+
+  /* Signature */
+  .sig { display: grid; grid-template-columns: 5fr 6fr; gap: 90px; align-items: center; }
+  .sig .visual { position: relative; padding-bottom: 46px; }
+  .sig .visual .pic { aspect-ratio: 4 / 5; border-radius: 4px; overflow: hidden; }
+  .sig .visual .pic svg { width: 100%; height: 100%; display: block; }
+  .sig .float {
+    position: absolute; right: -34px; bottom: 0; width: 62%;
+    background: var(--ink); color: #fff; padding: 30px 30px 32px;
+  }
+  .sig .float b { display: block; font-size: 17px; margin-bottom: 10px; }
+  .sig .float p { font-size: 13.5px; line-height: 1.8; opacity: .86; }
+  .more { display: inline-flex; gap: 14px; align-items: center; margin-top: 34px; font-size: 14px; font-weight: 500; padding-bottom: 6px; border-bottom: 1px solid var(--ink); }
+  .more:hover { color: var(--gold); border-color: var(--gold); }
+
+  /* Fields */
+  .fields { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); margin-top: 64px; }
+  .field { padding: 38px 28px 40px 0; border-bottom: 1px solid var(--line); }
+  .field + .field { padding-left: 28px; border-left: 1px solid var(--line); }
+  .field .no { font-family: "Cormorant Garamond", serif; font-size: 22px; color: var(--gold); }
+  .field h4 { font-size: 21px; font-weight: 700; letter-spacing: -.03em; margin: 10px 0 10px; }
+  .field p { font-size: 14px; color: var(--ink-soft); }
+
+  /* Location */
+  .info { margin-top: 30px; }
+  .info div { display: grid; grid-template-columns: 84px 1fr; gap: 12px; padding: 14px 0; border-top: 1px solid var(--line); font-size: 15px; }
+  .info div:last-child { border-bottom: 1px solid var(--line); }
+  .info dt { color: var(--muted); font-size: 13px; letter-spacing: .06em; padding-top: 2px; }
+  .info dd a { border-bottom: 1px solid var(--line); }
+  .info dd a:hover { color: var(--gold); }
+  .info dd small { display: block; color: var(--muted); font-size: 13px; }
+  .cta-row { display: flex; gap: 12px; margin-top: 32px; flex-wrap: wrap; }
+  .mapcard { aspect-ratio: 4 / 3.4; border-radius: 4px; overflow: hidden; background: #dfe5ea; }
+  .mapcard svg { width: 100%; height: 100%; display: block; }
+
+  /* Footer */
+  footer { background: var(--beige); border-top: 1px solid var(--line); padding: 64px 0 48px; }
+  .foot { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 50px; }
+  .foot .brand { font-size: 22px; }
+  .foot p { font-size: 13.5px; color: var(--ink-soft); margin-top: 16px; max-width: 340px; }
+  .foot h5 { font-size: 11px; letter-spacing: .2em; color: var(--muted); font-weight: 500; margin-bottom: 16px; }
+  .foot li { font-size: 14px; padding: 5px 0; }
+  .foot li a:hover { color: var(--gold); }
+  .copy { margin-top: 46px; font-size: 12.5px; color: var(--muted); }
+
+  /* Floating quick buttons */
+  .quick { position: fixed; right: 22px; bottom: 26px; z-index: 40; display: flex; flex-direction: column; gap: 12px; }
+  .quick a {
+    width: 52px; height: 52px; border-radius: 50%;
+    background: #fff; color: var(--ink);
+    display: grid; place-items: center;
+    box-shadow: 0 6px 20px rgba(27, 42, 71, .16);
+    border: 1px solid var(--line);
+    transition: transform .2s, background .2s, color .2s;
+    position: relative;
+  }
+  .quick a:hover { transform: translateY(-2px); background: var(--ink); color: #fff; }
+  .quick svg { width: 21px; height: 21px; }
+  .quick a::before {
+    content: attr(data-tip); position: absolute; right: 62px; top: 50%; transform: translateY(-50%);
+    background: var(--ink); color: #fff; font-size: 12px; padding: 5px 10px; border-radius: 4px;
+    white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .2s;
+  }
+  .quick a:hover::before { opacity: 1; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 960px) {
+    .menu { display: none; position: absolute; top: 64px; left: 0; right: 0; background: #fff; flex-direction: column; gap: 0; padding: 8px 28px 18px; border-bottom: 1px solid var(--line); }
+    .menu.open { display: flex; }
+    .menu a { padding: 13px 0; border-bottom: 1px solid var(--line); }
+    .burger { display: block; }
+    .nav .btn { margin-left: auto; padding: 9px 14px; }
+    .brand small { display: none; }
+    section { padding: 72px 0; }
+    h2 { font-size: 38px; }
+    h3 { font-size: 28px; }
+    .stage { height: 500px; }
+    .card { width: 236px; height: 400px; border-radius: 20px; }
+    .card.active { width: 280px; height: 470px; }
+    .card .cap { bottom: 30px; }
+    .card .cap span, .card.active .cap span { font-size: 16px; }
+    .card .cap strong, .card.active .cap strong { font-size: 22px; }
+    .track { gap: 14px; }
+    .arrows { left: auto; right: 24px; }
+    .philo .quote { margin-top: 56px; }
+    .philo .quote p.serif { font-size: 44px; }
+    .split, .sig { grid-template-columns: 1fr; gap: 40px; }
+    .split.flip .media { order: 0; }
+    .split + .split { margin-top: 72px; }
+    .sig .float { right: 0; width: 78%; }
+    .fields { grid-template-columns: 1fr 1fr; }
+    .field:nth-child(3) { padding-left: 0; border-left: 0; }
+    .foot { grid-template-columns: 1fr 1fr; }
+    .foot > div:first-child { grid-column: 1 / -1; }
+    .quick { right: 14px; bottom: 16px; gap: 10px; }
+    .quick a { width: 46px; height: 46px; }
+  }
+  @media (max-width: 520px) {
+    .wrap { padding: 0 20px; }
+    .nav { gap: 8px; }
+    .brand { font-size: 17px; gap: 8px; }
+    .nav .btn { padding: 8px 12px; font-size: 13px; }
+    .menu { padding: 8px 20px 18px; }
+    .cols { grid-template-columns: 1fr; gap: 22px; }
+    .fields { grid-template-columns: 1fr; }
+    .field, .field + .field { padding: 28px 0; border-left: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .track, .card, .reveal { transition: none; }
+    .reveal { opacity: 1; transform: none; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="brand" aria-label="캐슬킹부동산 홈">
+      <svg viewBox="0 0 52 44" aria-hidden="true"><path d="M3 12l9 9 6-8 8-11 8 11 6 8 9-9-4 22H7z" fill="#b08d4c"/><rect x="7" y="37" width="38" height="5" fill="#b08d4c"/></svg>
+      캐슬킹부동산 <small>공인중개사사무소</small>
+    </a>
+    <nav class="menu" id="menu">
+      <a href="#about">ABOUT 캐슬킹</a>
+      <a href="#signature">SIGNATURE</a>
+      <a href="#fields">중개 분야</a>
+      <a href="https://blog.naver.com/sky65_" target="_blank" rel="noopener">블로그</a>
+      <a href="#location">오시는 길</a>
+    </nav>
+    <a href="tel:010-2660-8120" class="btn">상담 문의</a>
+    <button class="burger" id="burger" aria-label="메뉴 열기"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero: 카드 캐러셀 -->
+  <div class="hero">
+    <div class="stage" id="stage">
+      <div class="track" id="track"></div>
+      <div class="arrows">
+        <button id="prev" aria-label="이전">&#8592;</button>
+        <button id="next" aria-label="다음">&#8594;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 중개 철학 -->
+  <section class="bg-beige philo" id="about">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="eyebrow">PHILOSOPHY</p>
+        <h2>중개 철학</h2>
+        <p class="lead">캐슬킹은 매물을 나열하기만 하는 부동산이 아닙니다.<br>
+        청량리에 직접 살고 있는 입주민으로서, 단지와 동네를 가장 가까이에서 보고 내 집을 구하는 마음으로 안내해 드립니다.</p>
+      </div>
+      <div class="quote reveal">
+        <p class="serif">Not a Listing,<br><em>But a Home</em></p>
+        <p class="sub">같은 평형이라도 동·향·층에 따라 삶이 달라집니다. 살아 본 사람만 아는 차이를 숨김없이 말씀드리고, 정직하고 꼼꼼한 계약서로 마무리합니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 소개 -->
+  <section class="bg-beige" style="padding-top:20px">
+    <div class="wrap">
+      <div class="split reveal">
+        <div class="media" style="aspect-ratio:16/9"><img src="images/logo.png" alt="청량리 캐슬킹부동산 공인중개사사무소 로고"></div>
+        <div>
+          <p class="role">공인중개사사무소</p>
+          <h3>청량리 캐슬킹부동산</h3>
+          <div class="rule"></div>
+          <div class="cols">
+            <div>
+              <h4>전문 분야</h4>
+              <ul>
+                <li>청량리 신축 아파트</li>
+                <li>오피스텔</li>
+                <li>단지 내 상가</li>
+                <li>사무실</li>
+              </ul>
+            </div>
+            <div>
+              <h4>캐슬킹의 약속</h4>
+              <ul>
+                <li>입주민이 직접 운영</li>
+                <li>단지 내 가장 가까운 사무소</li>
+                <li>정직하고 꼼꼼한 계약서</li>
+                <li>매매 · 전세 · 월세 상담</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 시그니처 -->
+  <section id="signature">
+    <div class="wrap sig">
+      <div class="visual reveal">
+        <div class="pic" id="sigArt"></div>
+        <div class="float">
+          <b>청량리를 가장 잘 아는 중개</b>
+          <p>1호선 · 수인분당선 · 경의중앙선 · 경춘선 · KTX가 만나는 청량리역 생활권을 단지별로 비교해 드립니다.</p>
+        </div>
+      </div>
+      <div class="reveal">
+        <p class="eyebrow">SIGNATURE</p>
+        <h2>집을 설계하듯<br>고릅니다.</h2>
+        <p class="lead">롯데캐슬 SKY-L65, 한양수자인 그라시엘, 힐스테이트 청량리 더퍼스트, 해링턴플레이스까지. 청량리역 신축 단지의 평면·조망·커뮤니티·교통을 함께 놓고, 예산과 생활 방식에 맞는 한 곳을 찾아 드립니다.</p>
+        <a href="https://blog.naver.com/sky65_" target="_blank" rel="noopener" class="more">블로그에서 매물 보기 <span>&#8594;</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 중개 분야 -->
+  <section class="bg-beige" id="fields">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="eyebrow">SERVICE</p>
+        <h2>중개 분야</h2>
+      </div>
+      <div class="fields reveal">
+        <div class="field"><span class="no">01</span><h4>신축 아파트</h4><p>청량리역 주상복합 신축 단지의 매매 · 전세 · 월세를 동·향·층별로 안내합니다.</p></div>
+        <div class="field"><span class="no">02</span><h4>오피스텔</h4><p>실거주와 임대 수익 모두를 고려해 평면과 조건을 비교해 드립니다.</p></div>
+        <div class="field"><span class="no">03</span><h4>상가</h4><p>단지 내 상가와 일반 상가의 입지 · 동선 · 업종을 함께 살펴봅니다.</p></div>
+        <div class="field"><span class="no">04</span><h4>사무실</h4><p>청량리역 인근 중소형 사무실을 규모와 용도에 맞게 찾아 드립니다.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 오시는 길 -->
+  <section id="location">
+    <div class="wrap">
+      <div class="split flip reveal">
+        <div class="media mapcard" style="aspect-ratio:4/3.6">
+          <svg viewBox="0 0 400 360" role="img" aria-label="청량리역과 캐슬킹부동산 위치 약도">
+            <rect width="400" height="360" fill="#ece6dc"/>
+            <path d="M-10 250 L410 205" stroke="#fff" stroke-width="26"/>
+            <path d="M150 -10 L190 370" stroke="#fff" stroke-width="18"/>
+            <path d="M-10 96 L410 60" stroke="#fff" stroke-width="12"/>
+            <path d="M-10 318 L410 290" stroke="#c9c2b6" stroke-width="5" stroke-dasharray="14 7"/>
+            <rect x="214" y="262" width="120" height="34" rx="4" fill="#1b2a47"/>
+            <text x="274" y="284" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">청량리역</text>
+            <rect x="24" y="266" width="104" height="30" rx="4" fill="#d9d2c6"/>
+            <text x="76" y="286" text-anchor="middle" fill="#3c4a66" font-size="12">롯데백화점</text>
+            <rect x="212" y="96" width="150" height="92" rx="6" fill="#dcd3c4"/>
+            <text x="287" y="124" text-anchor="middle" fill="#3c4a66" font-size="12.5" font-weight="500">롯데캐슬 SKY-L65</text>
+            <rect x="26" y="120" width="104" height="66" rx="6" fill="#dcd3c4"/>
+            <text x="78" y="150" text-anchor="middle" fill="#3c4a66" font-size="12">한양수자인</text>
+            <text x="78" y="167" text-anchor="middle" fill="#3c4a66" font-size="12">그라시엘</text>
+            <g transform="translate(236 160)">
+              <path d="M0 -34c-12 0-20 9-20 20 0 14 20 34 20 34s20-20 20-34c0-11-8-20-20-20z" fill="#b08d4c"/>
+              <circle cy="-14" r="7.5" fill="#fff"/>
+            </g>
+            <rect x="262" y="140" width="96" height="26" rx="13" fill="#fff"/>
+            <text x="310" y="158" text-anchor="middle" fill="#1b2a47" font-size="12.5" font-weight="700">캐슬킹부동산</text>
+            <text x="388" y="350" text-anchor="end" fill="#7d8494" font-size="10">※ 이해를 돕기 위한 약도입니다</text>
+          </svg>
+        </div>
+        <div>
+          <p class="eyebrow">LOCATION</p>
+          <h3>단지 안, 가장 가까운 곳에<br>있습니다.</h3>
+          <dl class="info">
+            <div><dt>주소</dt><dd>롯데캐슬 SKY-L65 아파트 단지 내 1층 C동 117호<small>한양수자인 그라시엘 바로 앞</small></dd></div>
+            <div><dt>전화</dt><dd><a href="tel:010-2660-8120">010-2660-8120</a> &nbsp;/&nbsp; <a href="tel:010-2617-8120">010-2617-8120</a></dd></div>
+            <div><dt>교통</dt><dd>청량리역 1호선 도보 5분<small>수인분당선 · 경의중앙선 · 경춘선 · KTX</small></dd></div>
+            <div><dt>주차</dt><dd>내비게이션에 '캐슬킹부동산' 검색<small>상가 주차장 입구로 안내됩니다 (주차 가능)</small></dd></div>
+          </dl>
+          <div class="cta-row">
+            <a href="tel:010-2660-8120" class="btn">전화 상담하기</a>
+            <a href="https://map.naver.com/p/search/캐슬킹부동산" target="_blank" rel="noopener" class="btn ghost">네이버 지도에서 보기</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a href="#top" class="brand">
+          <svg viewBox="0 0 52 44" aria-hidden="true"><path d="M3 12l9 9 6-8 8-11 8 11 6 8 9-9-4 22H7z" fill="#b08d4c"/><rect x="7" y="37" width="38" height="5" fill="#b08d4c"/></svg>
+          캐슬킹부동산
+        </a>
+        <p>청량리 신축 아파트 · 오피스텔 · 상가 · 사무실 전문.<br>입주민이 운영하는 공인중개사사무소입니다.</p>
+      </div>
+      <div>
+        <h5>EXPLORE</h5>
+        <ul>
+          <li><a href="#about">ABOUT 캐슬킹</a></li>
+          <li><a href="#signature">SIGNATURE</a></li>
+          <li><a href="#fields">중개 분야</a></li>
+          <li><a href="#location">오시는 길</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>CONTACT</h5>
+        <ul>
+          <li><a href="tel:010-2660-8120">010-2660-8120</a></li>
+          <li><a href="tel:010-2617-8120">010-2617-8120</a></li>
+          <li><a href="https://blog.naver.com/sky65_" target="_blank" rel="noopener">Naver Blog</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="copy">© 2026 청량리 캐슬킹부동산 공인중개사사무소. All rights reserved.</p>
+  </div>
+</footer>
+
+<div class="quick">
+  <a href="https://blog.naver.com/sky65_" target="_blank" rel="noopener" data-tip="네이버 블로그" aria-label="네이버 블로그">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 4h5.1l3.9 6.2V4H19v16h-5.1L10 13.8V20H5z"/></svg>
+  </a>
+  <a href="#location" data-tip="오시는 길" aria-label="오시는 길">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg>
+  </a>
+  <a href="sms:010-2660-8120" data-tip="문자 상담" aria-label="문자 상담">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>
+  </a>
+  <a href="tel:010-2660-8120" data-tip="전화 상담" aria-label="전화 상담">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M6 3h4l1.500 5-2.500 1.500a12 12 0 0 0 5.500 5.500L16 12.500l5 1.500v4a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2z"/></svg>
+  </a>
+</div>
+
+<script>
+/* ---------- 카드 일러스트 (선화 스타일 타워) ---------- */
+function rng(seed) { return function () { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }; }
+function towerArt(o) {
+  var r = rng(o.seed), W = 400, H = 660, s = '';
+  s += '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">';
+  s += '<defs><linearGradient id="g' + o.seed + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + o.top + '"/><stop offset="1" stop-color="' + o.bottom + '"/></linearGradient></defs>';
+  s += '<rect width="' + W + '" height="' + H + '" fill="url(#g' + o.seed + ')"/>';
+  s += '<circle cx="' + o.sun[0] + '" cy="' + o.sun[1] + '" r="' + o.sun[2] + '" fill="none" stroke="' + o.accent + '" stroke-width="1.2" opacity=".8"/>';
+  s += '<circle cx="' + o.sun[0] + '" cy="' + o.sun[1] + '" r="' + (o.sun[2] - 12) + '" fill="' + o.accent + '" opacity=".16"/>';
+  o.towers.forEach(function (t) {
+    var x = t[0], w = t[1], h = t[2], y = H - 150 - h;
+    s += '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + (h + 160) + '" fill="' + o.body + '" stroke="' + o.line + '" stroke-width="1.3"/>';
+    if (t[3]) s += '<path d="M' + (x + w * .3) + ' ' + y + 'v-' + t[3] + 'h' + (w * .4) + 'v' + t[3] + '" fill="' + o.body + '" stroke="' + o.line + '" stroke-width="1.3"/>';
+    var cols = Math.max(3, Math.round(w / 15)), cw = w / cols;
+    for (var yy = y + 12; yy < H; yy += 13) {
+      s += '<line x1="' + x + '" x2="' + (x + w) + '" y1="' + yy + '" y2="' + yy + '" stroke="' + o.line + '" stroke-width=".5" opacity=".55"/>';
+      for (var c = 0; c < cols; c++) if (r() > .74) s += '<rect x="' + (x + c * cw + 2) + '" y="' + (yy - 9) + '" width="' + (cw - 4) + '" height="6" fill="' + o.accent + '" opacity="' + (.35 + r() * .5).toFixed(2) + '"/>';
+    }
+    for (var c2 = 1; c2 < cols; c2++) s += '<line x1="' + (x + c2 * cw) + '" x2="' + (x + c2 * cw) + '" y1="' + y + '" y2="' + H + '" stroke="' + o.line + '" stroke-width=".4" opacity=".4"/>';
+  });
+  return s + '</svg>';
+}
+var P = {
+  navy:  { top: '#dfe6ee', bottom: '#8fa1ba', body: '#f4f1ea', line: '#1b2a47', accent: '#b08d4c' },
+  sand:  { top: '#f1e9dc', bottom: '#c9b697', body: '#fbf8f2', line: '#4a3b2a', accent: '#b08d4c' },
+  dusk:  { top: '#2a3b5e', bottom: '#111b33', body: '#1f2e4e', line: '#d9bf86', accent: '#e6cf9a' },
+  stone: { top: '#e9e6e1', bottom: '#a9a59c', body: '#f7f5f1', line: '#2f3440', accent: '#8a6f3a' }
+};
+function art(pal, seed, sun, towers) { var o = Object.assign({}, P[pal]); o.seed = seed; o.sun = sun; o.towers = towers; return towerArt(o); }
+
+var slides = [
+  { tag: 'APARTMENT', sub: '청량리역', title: '롯데캐슬 SKY-L65', href: '#signature',
+    svg: art('dusk', 11, [300, 130, 58], [[40, 78, 380, 26], [136, 92, 470, 34], [246, 84, 410, 22], [340, 50, 300, 0]]) },
+  { tag: 'APARTMENT', sub: '청량리역', title: '한양수자인 그라시엘', href: '#signature',
+    svg: art('sand', 23, [110, 150, 64], [[70, 96, 420, 20], [188, 104, 450, 28], [312, 70, 330, 0]]) },
+  { tag: 'APARTMENT · OFFICETEL', sub: '힐스테이트', title: '청량리 더퍼스트', href: '#signature',
+    svg: art('navy', 37, [290, 170, 70], [[30, 86, 340, 0], [140, 120, 440, 30], [284, 90, 390, 18]]) },
+  { tag: 'APARTMENT', sub: '청량리역', title: '해링턴플레이스', href: '#signature',
+    svg: art('stone', 41, [120, 120, 52], [[56, 110, 400, 24], [190, 86, 460, 30], [298, 76, 350, 0]]) },
+  { tag: 'RETAIL · OFFICE', sub: '단지 내 상가 · 일반 상가', title: '상가 · 사무실', href: '#fields',
+    svg: art('sand', 53, [280, 200, 80], [[20, 150, 210, 0], [190, 110, 300, 18], [320, 70, 240, 0]]) },
+  { tag: 'BLOG', sub: '캐슬킹부동산', title: '네이버 블로그', href: 'https://blog.naver.com/sky65_', ext: true,
+    svg: art('dusk', 67, [200, 150, 76], [[26, 70, 300, 0], [110, 60, 380, 16], [184, 96, 450, 30], [296, 80, 350, 0]]) }
+];
+
+/* ---------- 캐러셀 ---------- */
+(function () {
+  var track = document.getElementById('track'), stage = document.getElementById('stage');
+  var n = slides.length, cards = [];
+  for (var k = 0; k < 3; k++) slides.forEach(function (s, i) {
+    var a = document.createElement('a');
+    a.className = 'card'; a.href = s.href;
+    if (s.ext) { a.target = '_blank'; a.rel = 'noopener'; }
+    a.innerHTML = '<div class="art">' + s.svg.replace(/g(\d+)"/g, 'g$1k' + k + '"').replace(/#g(\d+)\)/g, '#g$1k' + k + ')') + '</div><span class="tag">' + s.tag + '</span><div class="cap"><span>' + s.sub + '</span><strong>' + s.title + '</strong></div>';
+    a.dataset.idx = k * n + i;
+    track.appendChild(a); cards.push(a);
+  });
+  var cur = n, timer;
+  function dims() { return window.innerWidth <= 960 ? { w: 236, a: 280, g: 14 } : { w: 344, a: 404, g: 20 }; }
+  function place(jump) {
+    var d = dims();
+    if (jump) track.classList.add('jump');
+    cards.forEach(function (c, i) { c.classList.toggle('active', i === cur); });
+    var x = stage.clientWidth / 2 - (cur * (d.w + d.g) + d.a / 2);
+    track.style.transform = 'translateX(' + x + 'px)';
+    if (jump) { track.offsetWidth; track.classList.remove('jump'); }
+  }
+  function go(to) {
+    cur = to; place(false);
+    clearTimeout(go.t);
+    go.t = setTimeout(function () {
+      if (cur < n) { cur += n; place(true); } else if (cur >= 2 * n) { cur -= n; place(true); }
+    }, 720);
+  }
+  function auto() { clearInterval(timer); timer = setInterval(function () { go(cur + 1); }, 4500); }
+  document.getElementById('prev').onclick = function () { go(cur - 1); auto(); };
+  document.getElementById('next').onclick = function () { go(cur + 1); auto(); };
+  track.addEventListener('click', function (e) {
+    var c = e.target.closest('.card'); if (!c) return;
+    var i = +c.dataset.idx;
+    if (i !== cur) { e.preventDefault(); go(i); auto(); }
+  });
+  stage.addEventListener('mouseenter', function () { clearInterval(timer); });
+  stage.addEventListener('mouseleave', auto);
+  var sx = null;
+  stage.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; clearInterval(timer); }, { passive: true });
+  stage.addEventListener('touchend', function (e) {
+    if (sx === null) return; var dx = e.changedTouches[0].clientX - sx; sx = null;
+    if (Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1)); auto();
+  });
+  window.addEventListener('resize', function () { place(true); });
+  window.addEventListener('load', function () { place(true); });
+  place(true);
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) auto();
+})();
+
+/* 시그니처 일러스트 */
+document.getElementById('sigArt').innerHTML = art('navy', 91, [280, 150, 84], [[24, 96, 360, 22], [132, 110, 480, 36], [254, 92, 420, 26], [352, 60, 300, 0]]);
+
+/* 스크롤 등장 + 메뉴 */
+var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: .15 });
+document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+var menu = document.getElementById('menu');
+document.getElementById('burger').onclick = function () { menu.classList.toggle('open'); };
+menu.addEventListener('click', function () { menu.classList.remove('open'); });
+</script>
+</body>
+</html>
