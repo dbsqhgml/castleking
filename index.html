@@ -27,7 +27,7 @@
   :root {
     --ink: #1b2a47;
     --ink-soft: #3c4a66;
-    --muted: #7d8494;
+    --muted: #5d6475;
     --gold: #b08d4c;
     --gold-light: #d9bf86;
     --beige: #efe8df;
@@ -82,7 +82,7 @@
 
   /* ---------- Hero carousel ---------- */
   .hero { padding: 40px 0 44px; overflow: hidden; position: relative; }
-  .pitch { text-align: center; padding: 0 24px 34px; }
+  .pitch { text-align: center; padding: 0 24px 22px; }
   .pitch .eyebrow { margin-bottom: 10px; }
   .pitch h1 { font-size: 38px; font-weight: 700; letter-spacing: -.03em; line-height: 1.3; }
   .pitch h1 em { font-style: normal; color: var(--gold); }
@@ -139,7 +139,7 @@
   .rq summary { cursor: pointer; padding: 16px 18px; font-size: 14px; font-weight: 500; background: #faf8f5; color: var(--ink-soft); }
   .rq summary span { color: var(--muted); font-weight: 400; margin-left: 6px; }
   .rq details .row:first-of-type { border-top: 1px solid var(--line); }
-  .stage { position: relative; height: 660px; }
+  .stage { position: relative; height: 488px; }
   .track {
     position: absolute; left: 0; top: 0; height: 100%;
     display: flex; align-items: flex-start; gap: 20px;
@@ -149,14 +149,14 @@
   .track.jump, .track.jump .card { transition: none !important; }
   .card {
     position: relative; flex: none;
-    width: 344px; height: 560px;
+    width: 272px; height: 420px;
     border-radius: 26px; overflow: hidden;
     cursor: pointer;
     transition: width .7s cubic-bezier(.22, .8, .25, 1), height .7s cubic-bezier(.22, .8, .25, 1), filter .5s;
     filter: saturate(.8) brightness(.9);
     color: #fff;
   }
-  .card.active { width: 404px; height: 656px; filter: none; }
+  .card.active { width: 320px; height: 466px; filter: none; }
   .card .art { position: absolute; inset: 0; }
   .card .art img { width: 100%; height: 100%; object-fit: cover; }
   .card::after {
@@ -175,7 +175,12 @@
   .card:hover .cap em.go { background: #fff; color: var(--ink); }
   .card.active .cap span { font-size: 22px; }
   .card.active .cap strong { font-size: 29px; }
-  .arrows { position: absolute; z-index: 5; display: flex; gap: 10px; bottom: 0; left: calc(50% + 228px); }
+  .arrows { position: absolute; z-index: 5; display: flex; gap: 10px; bottom: 0; left: calc(50% + 186px); }
+  .dots { position: absolute; z-index: 5; left: 50%; bottom: 2px; transform: translateX(-50%); display: flex; gap: 8px; }
+  .dots button { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 99px; background: #cfc5b3; cursor: pointer; transition: width .3s, background .3s; }
+  .dots button.on { width: 24px; background: var(--ink); }
+  .arrows .pause { font-size: 13px; }
+  @media (max-width: 520px) { .dots { bottom: 40px; left: auto; right: 20px; transform: none; } .dots button { background: rgba(255,255,255,.55); } .dots button.on { background: #fff; } }
   .arrows button {
     width: 40px; height: 40px; border-radius: 50%;
     border: 0; background: var(--beige-deep); color: var(--ink);
@@ -184,7 +189,7 @@
   .arrows button:hover { background: var(--ink); color: #fff; }
 
   /* ---------- Sections ---------- */
-  section { padding: 110px 0; }
+  section { padding: 72px 0; }
   .bg-beige { background: var(--beige); }
   .eyebrow { font-size: 12px; letter-spacing: .22em; color: var(--gold); font-weight: 500; margin-bottom: 14px; }
   h2 { font-size: 54px; font-weight: 500; letter-spacing: -.04em; line-height: 1.15; }
@@ -207,6 +212,10 @@
   .agree-note a { text-decoration: underline; }
   @media (max-width: 1180px) { .philo .quote p.sub { padding-right: 64px; } }
   .menu a { white-space: nowrap; }
+  .hcall .w { display: none; } .hcall .n { display: inline; }
+  @media (max-width: 1200px) { .hcall .w { display: inline; } .hcall .n { display: none; } }
+  .seek { text-align: center; margin-top: 26px; font-size: 15px; color: var(--ink-soft); }
+  .seek a { display: inline-block; margin-left: 8px; font-weight: 700; color: var(--ink); border-bottom: 1.5px solid var(--gold); padding-bottom: 1px; }
   /* 상호가 길어 좁은 PC 화면에서는 두 줄로 쌓고 메뉴 간격을 줄인다 */
   @media (max-width: 1200px) { .brand .bn { display: flex; flex-direction: column; line-height: 1.15; } .brand .bn small { margin-top: 2px; } .menu { gap: 22px; } }
   .philo .quote p.sub { margin-top: 24px; margin-left: auto; max-width: 440px; font-size: 15px; color: var(--ink-soft); }
@@ -245,7 +254,7 @@
   .more:hover { color: var(--gold); border-color: var(--gold); }
 
   /* Listings */
-  .listings { padding-top: 90px; }
+  .listings { padding-top: 60px; }
   .listings .head { text-align: center; }
   .listings .head h2 { letter-spacing: -.02em; }
   .deals { display: flex; justify-content: center; gap: 8px; margin-top: 36px; }
@@ -256,6 +265,17 @@
   .deals button.on sup { color: #e6cf9c; }
   .deals button:disabled { opacity: .4; cursor: default; }
   .listings .tabs { margin-top: 22px; }
+  .ltools { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 auto 10px; max-width: 980px; }
+  .ltools .lq { flex: 1 1 280px; display: flex; align-items: center; gap: 8px; border: 1px solid #cfc7b9; border-radius: 6px; padding: 0 12px; background: #fff; }
+  .ltools .lq svg { width: 18px; height: 18px; color: #6b7385; flex: none; }
+  .ltools input { border: 0; outline: 0; font: inherit; font-size: 15px; padding: 11px 0; width: 100%; color: var(--ink); background: transparent; }
+  .ltools .lq:focus-within, .ltools select:focus { border-color: var(--ink); outline: 0; }
+  .ltools select { font: inherit; font-size: 14.5px; padding: 10px 12px; border: 1px solid #cfc7b9; border-radius: 6px; background: #fff; color: var(--ink); cursor: pointer; }
+  .ltools select:disabled { color: #8b8f99; background: #f5f2ec; cursor: default; }
+  .ltools .lreset { font: inherit; font-size: 14px; padding: 10px 14px; border: 0; background: none; color: #8a5a12; text-decoration: underline; cursor: pointer; }
+  .lcount { text-align: center; font-size: 14px; color: #4a5263; margin: 6px 0 22px; }
+  .lcount b { color: var(--ink); }
+  .grid .empty a { color: var(--ink); font-weight: 700; text-decoration: underline; }
   .grid .empty { grid-column: 1 / -1; text-align: center; padding: 60px 0; color: var(--muted); }
   .listings .head h2 em { font-style: normal; color: var(--gold); }
   .listings .head p { margin-top: 14px; font-size: 15px; color: var(--ink-soft); }
@@ -283,9 +303,9 @@
   .item .mv.none { color: var(--muted); background: #f5f2ec; font-weight: 400; }
   .item.noimg .ph.none { aspect-ratio: auto; height: 52px; font-size: 12px; }
   .item h4 { font-size: 16px; font-weight: 700; letter-spacing: -.02em; line-height: 1.4; word-break: keep-all; }
-  .item dl { display: grid; grid-template-columns: 1.2fr 1fr; gap: 4px 8px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 12.5px; letter-spacing: -.02em; }
+  .item dl { display: grid; grid-template-columns: 1.2fr 1fr; gap: 5px 8px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 13.5px; letter-spacing: -.02em; }
   .item dl div { display: flex; gap: 8px; min-width: 0; }
-  .item dt { color: var(--muted); flex: none; width: 46px; white-space: nowrap; }
+  .item dt { color: var(--muted); flex: none; width: 50px; white-space: nowrap; }
   .item dd { color: var(--ink-soft); white-space: nowrap; }
   .item .foot2 { margin-top: auto; padding: 14px 20px 18px; border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
   .badge { font-size: 13px; font-weight: 700; color: #fff; padding: 4px 12px; border-radius: 3px; }
@@ -463,7 +483,7 @@
   .foot h5 { font-size: 11px; letter-spacing: .2em; color: var(--muted); font-weight: 500; margin-bottom: 16px; }
   .foot li { font-size: 14px; padding: 5px 0; }
   .foot li a:hover { color: var(--gold); }
-  .copy { margin-top: 46px; font-size: 12.5px; color: var(--muted); }
+  .copy { margin-top: 36px; font-size: 13.5px; line-height: 1.8; color: var(--ink-soft); }
 
   /* Floating quick buttons */
   .mbar { display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; grid-template-columns: 1fr 1fr; gap: 8px; padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); background: rgba(255,255,255,.96); border-top: 1px solid var(--line); box-shadow: 0 -4px 16px rgba(27,42,71,.08); }
@@ -499,7 +519,7 @@
     .nav .btn { margin-left: auto; padding: 9px 14px; }
     .brand .bn { display: flex; flex-direction: column; line-height: 1.15; }
     .brand .bn small { font-size: 11px; margin-top: 2px; }
-    section { padding: 72px 0; }
+    section { padding: 48px 0; }
     h2 { font-size: 38px; }
     h3 { font-size: 28px; }
     .stage { height: 500px; }
@@ -557,6 +577,8 @@
     .deals { margin-top: 26px; gap: 6px; }
     .deals button { font-size: 14px; padding: 9px 15px; }
     .listings .tabs { margin-top: 16px; }
+    .ltools select { flex: 1 1 calc(33% - 8px); font-size: 13.5px; padding: 10px 8px; }
+    .ltools .lq { flex-basis: 100%; }
     .tabs button { font-size: 14.5px; }
     .fields { grid-template-columns: 1fr 1fr; }
     .field:nth-child(3) { padding-left: 0; border-left: 0; }
@@ -637,7 +659,7 @@
       <a href="#blog">청량리 소식지</a>
       <a href="#location">오시는 길</a>
     </nav>
-    <a href="tel:010-2660-8120" class="btn" data-call>상담 문의</a>
+    <a href="tel:010-2660-8120" class="btn hcall" data-call><span class="w">상담 문의</span><span class="n">상담 010-2660-8120</span></a>
     <button class="burger" id="burger" aria-label="메뉴 열기"><span></span><span></span><span></span></button>
   </div>
 </header>
@@ -661,7 +683,9 @@
       <div class="arrows">
         <button id="prev" aria-label="이전">&#8592;</button>
         <button id="next" aria-label="다음">&#8594;</button>
+        <button id="pauseBtn" class="pause" aria-label="자동 넘김 멈춤" aria-pressed="false">&#10074;&#10074;</button>
       </div>
+      <div class="dots" id="dots" role="tablist" aria-label="사진 선택"></div>
     </div>
   </div>
 
@@ -675,8 +699,21 @@
       </div>
       <div class="deals" id="deals" role="group" aria-label="거래 방식"></div>
       <div class="tabs" id="tabs"></div>
+      <div class="ltools" role="search">
+        <label class="lq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" id="lq" placeholder="단지 · 동 · 키워드 (예: 전입, 급매, 남향)" aria-label="매물 검색"></label>
+        <select id="lprice" aria-label="가격대"></select>
+        <select id="larea" aria-label="전용면적">
+          <option value="">전용면적 전체</option><option value="0-40">전용 40㎡ 미만</option><option value="40-60">전용 40~60㎡</option><option value="60-85.99">전용 60~85㎡</option><option value="86-9999">전용 85㎡ 초과</option>
+        </select>
+        <select id="lsort" aria-label="정렬">
+          <option value="">추천순</option><option value="pa">가격 낮은순</option><option value="pd">가격 높은순</option><option value="ad">전용 넓은순</option><option value="aa">전용 좁은순</option>
+        </select>
+        <button type="button" id="lreset" class="lreset" hidden>조건 초기화</button>
+      </div>
+      <p class="lcount" id="lcount"></p>
       <div class="grid" id="grid"></div>
       <div class="more-row"><button id="moreBtn">매물 더 보기</button></div>
+      <p class="seek">원하시는 매물이 없나요? 영업시간 밖에도 남겨 두시면 먼저 연락드립니다.<a href="#/request?type=buy">찾는 집 조건 남기기 &#8594;</a></p>
       <p class="asof" id="asof"></p>
       <p class="bycx">단지별 매물 모아 보기 &nbsp; <a href="lotte-castle-sky-l65.html">롯데캐슬 SKY-L65</a><a href="hanyang-sujain-graciel.html">한양수자인 그라시엘</a><a href="hillstate-cheongnyangni-thefirst.html">힐스테이트 더퍼스트</a><a href="harrington-place.html">해링턴플레이스</a><a href="sangga-office.html">상가 · 사무실</a></p>
     </div>
@@ -923,7 +960,7 @@
   <!-- 매물의뢰/접수 -->
   <section class="request" id="request" hidden>
     <div class="wrap"><div class="rq">
-      <h2>매물의뢰 / 접수</h2>
+      <h2 id="rqTitle">매물의뢰 / 접수</h2>
       <p class="intro">성함 · 연락처 · 단지만 남겨 주시면 저희가 전화드려 나머지를 여쭙겠습니다.<br>내놓으실 분도, 찾으시는 분도 같은 양식으로 접수하시면 됩니다.</p>
       <form id="rqForm" novalidate>
         <div class="row"><span class="lb">의뢰인 유형<i>*</i></span><div>
@@ -1078,12 +1115,17 @@ var slides = [
     a.dataset.idx = k * n + i;
     track.appendChild(a); cards.push(a);
   });
-  var cur = n, timer;
-  function dims() { var W = stage.clientWidth; return window.innerWidth <= 520 ? { w: W, a: W, g: 0 } : window.innerWidth <= 960 ? { w: 236, a: 280, g: 14 } : { w: 344, a: 404, g: 20 }; }
+  var cur = n, timer, paused = false, dots = document.getElementById('dots'), pb = document.getElementById('pauseBtn');
+  slides.forEach(function (s, i) {
+    var b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-label', s.title);
+    b.onclick = function () { go(n + i); auto(); }; dots.appendChild(b);
+  });
+  function dims() { var W = stage.clientWidth; return window.innerWidth <= 520 ? { w: W, a: W, g: 0 } : window.innerWidth <= 960 ? { w: 236, a: 280, g: 14 } : { w: 272, a: 320, g: 20 }; }
   function place(jump) {
     var d = dims();
     if (jump) track.classList.add('jump');
     cards.forEach(function (c, i) { c.classList.toggle('active', i === cur); });
+    [].forEach.call(dots.children, function (b, i) { var on = i === cur % n; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
     var x = stage.clientWidth / 2 - (cur * (d.w + d.g) + d.a / 2);
     track.style.transform = 'translateX(' + x + 'px)';
     if (jump) { track.offsetWidth; track.classList.remove('jump'); }
@@ -1095,7 +1137,11 @@ var slides = [
       if (cur < n) { cur += n; place(true); } else if (cur >= 2 * n) { cur -= n; place(true); }
     }, 720);
   }
-  function auto() { clearInterval(timer); timer = setInterval(function () { go(cur + 1); }, 4500); }
+  function auto() { clearInterval(timer); if (paused) return; timer = setInterval(function () { go(cur + 1); }, 5000); }
+  pb.onclick = function () {
+    paused = !paused; pb.setAttribute('aria-pressed', paused); pb.innerHTML = paused ? '&#9654;' : '&#10074;&#10074;';
+    pb.setAttribute('aria-label', paused ? '자동 넘김 다시 시작' : '자동 넘김 멈춤'); auto();
+  };
   document.getElementById('prev').onclick = function () { go(cur - 1); auto(); };
   document.getElementById('next').onclick = function () { go(cur + 1); auto(); };
   track.addEventListener('click', function (e) {
@@ -1114,7 +1160,7 @@ var slides = [
   window.addEventListener('resize', function () { place(true); });
   window.addEventListener('load', function () { place(true); });
   place(true);
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) auto();
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { paused = true; pb.innerHTML = '&#9654;'; pb.setAttribute('aria-pressed', true); } else auto();
 })();
 
 /* ---------- 매물 목록 ---------- */
@@ -1156,8 +1202,41 @@ var slides = [
     for (var i = 0; out.length < L.length; i++) keys.forEach(function (k) { if (g[k][i]) out.push(g[k][i]); });
     return out;
   })();
-  function pick(tab, dl) { return (tab === 'all' ? MIX : L).filter(function (x) { return (tab === 'all' || x.tab === tab) && (dl === 'all' || x.deal === dl); }); }
-  function list() { return pick(cur, deal); }
+  /* ---- 검색 · 가격대 · 면적 · 정렬 ---- */
+  var Q = document.getElementById('lq'), PR = document.getElementById('lprice'), AR = document.getElementById('larea'), SO = document.getElementById('lsort'), RS = document.getElementById('lreset');
+  function man(v) { v = String(v || ''); var m = v.match(/(\d+)억/), r = v.replace(/.*억/, '').replace(/[^\d]/g, ''); return (m ? +m[1] * 10000 : 0) + (r ? +r : 0); }
+  function amt(x) { if (x.deal === '월세') { var a = x.price.split('/'); return { dep: man(a[0]), mon: man(a[1]) }; } return { dep: man(x.price), mon: 0 }; }
+  /* 가격대: 매매 · 전세는 거래금액(보증금), 월세는 월 임대료 기준 (단위 만원) */
+  var BANDS = { '매매': [[0, 50000, '5억 이하'], [50000, 100000, '5억~10억'], [100000, 150000, '10억~15억'], [150000, 200000, '15억~20억'], [200000, 250000, '20억~25억'], [250000, 1e9, '25억 초과']],
+    '전세': [[0, 30000, '3억 이하'], [30000, 60000, '3억~6억'], [60000, 90000, '6억~9억'], [90000, 1e9, '9억 초과']],
+    '월세': [[0, 100, '월 100만원 이하'], [100, 200, '월 100~200만원'], [200, 300, '월 200~300만원'], [300, 1e9, '월 300만원 초과']] };
+  function fillPrice() {
+    var b = BANDS[deal];
+    PR.innerHTML = b ? '<option value="">가격대 전체</option>' + b.map(function (r, i) { return '<option value="' + i + '">' + r[2] + '</option>'; }).join('') : '<option value="">가격대 (거래 방식 선택 후)</option>';
+    PR.disabled = !b;
+  }
+  function norm(v) { return String(v || '').toLowerCase().replace(/[\s·\-]/g, ''); }
+  function hay(x) { return norm([x.name, x.dong, x.kind, x.deal, x.dir, x.movein, x.floor, x.urgent ? '급매' : '', x.jeonip === '가능' ? '전입가능 전입' : '', x.rooms ? '방' + x.rooms : '', x.rooms === 1 ? '원룸' : x.rooms === 2 ? '투룸' : x.rooms === 3 ? '쓰리룸' : ''].join(' ')); }
+  function extra(x, dl) {
+    var q = norm(Q.value);
+    if (q && norm(Q.value).length && Q.value.trim().split(/\s+/).some(function (w) { return hay(x).indexOf(norm(w)) < 0; })) return false;
+    if (PR.value !== '' && BANDS[deal] && dl === deal) { var r = BANDS[deal][+PR.value], a = amt(x), v = deal === '월세' ? a.mon : a.dep; if (v <= r[0] || v > r[1]) { if (!(r[0] === 0 && v === 0)) return false; } }
+    if (AR.value) { var lo = +AR.value.split('-')[0], hi = +AR.value.split('-')[1], e = parseFloat(x.exSqm) || 0; if (e < lo || e >= hi) return false; }
+    return true;
+  }
+  function pick(tab, dl) { return (tab === 'all' ? MIX : L).filter(function (x) { return (tab === 'all' || x.tab === tab) && (dl === 'all' || x.deal === dl) && extra(x, dl); }); }
+  var DORD = { '매매': 0, '전세': 1, '월세': 2 };
+  function list() {
+    var a = pick(cur, deal).slice(), k = SO.value;
+    if (k === 'pa' || k === 'pd') a.sort(function (x, y) { var d = DORD[x.deal] - DORD[y.deal]; if (d) return d; var X = amt(x), Y = amt(y), v = (X.mon - Y.mon) || (X.dep - Y.dep); return k === 'pa' ? v : -v; });
+    if (k === 'ad' || k === 'aa') a.sort(function (x, y) { var v = (parseFloat(x.exSqm) || 0) - (parseFloat(y.exSqm) || 0); return k === 'aa' ? v : -v; });
+    return a;
+  }
+  function onTool() { shown = STEP; RS.hidden = !(Q.value.trim() || PR.value || AR.value || SO.value); draw(); }
+  var qt; Q.addEventListener('input', function () { clearTimeout(qt); qt = setTimeout(onTool, 180); });
+  [PR, AR, SO].forEach(function (el) { el.addEventListener('change', function () { onTool(); if (window.track) window.track('list_filter', { kind: el.id, value: el.options[el.selectedIndex].text }); }); });
+  RS.onclick = function () { Q.value = ''; PR.value = ''; AR.value = ''; SO.value = ''; onTool(); };
+  fillPrice();
   /* 고른 거래 방식 · 단지에 맞춰 버튼 옆 건수를 다시 센다 */
   function counts() {
     [].forEach.call(deals.children, function (b) { var k = pick(cur, b.dataset.deal).length; b.querySelector('sup').textContent = k; b.disabled = !k && b.dataset.deal !== deal; });
@@ -1165,7 +1244,8 @@ var slides = [
   }
   function draw() {
     var a = list();
-    grid.innerHTML = a.length ? a.slice(0, shown).map(card).join('') : '<p class="empty">조건에 맞는 매물이 지금은 없습니다. 전화로 문의해 주시면 새로 나오는 대로 알려 드립니다.</p>';
+    grid.innerHTML = a.length ? a.slice(0, shown).map(card).join('') : '<p class="empty">조건에 맞는 매물이 지금은 없습니다.<br>찾으시는 조건을 남겨 주시면 새로 나오는 대로 먼저 연락드립니다. <a href="#/request?type=buy">찾는 집 조건 남기기 &#8594;</a></p>';
+    document.getElementById('lcount').innerHTML = '조건에 맞는 매물 <b>' + a.length + '</b>건';
     counts();
     more.parentNode.style.display = a.length > shown ? '' : 'none';
     more.textContent = '매물 더 보기 (' + Math.min(shown, a.length) + ' / ' + a.length + ')';
@@ -1183,7 +1263,7 @@ var slides = [
     var b = document.createElement('button');
     b.type = 'button'; b.dataset.deal = d[0]; b.innerHTML = d[1] + '<sup></sup>';
     if (d[0] === deal) b.className = 'on';
-    b.onclick = function () { deal = d[0]; shown = STEP; [].forEach.call(deals.children, function (c) { c.classList.toggle('on', c === b); }); draw(); if (window.track) window.track('deal_filter', { deal: d[1] }); };
+    b.onclick = function () { deal = d[0]; shown = STEP; fillPrice(); [].forEach.call(deals.children, function (c) { c.classList.toggle('on', c === b); }); draw(); if (window.track) window.track('deal_filter', { deal: d[1] }); };
     deals.appendChild(b);
   });
   more.onclick = function () { shown += STEP; draw(); };
@@ -1274,7 +1354,18 @@ var slides = [
     var m = location.hash.match(/^#\/item\/(\d+)/), it = m && L.filter(function (x) { return x.id === +m[1]; })[0];
     var was = document.body.classList.contains('detail-on');
     if (it) { setView(detail); showDetail(it); window.scrollTo(0, 0); }
-    else if (location.hash === '#/request') { setView(request); document.title = '매물의뢰 / 접수 | 캐슬킹부동산'; window.scrollTo(0, 0); }
+    else if (/^#\/request/.test(location.hash)) {
+      var buy = /type=buy/.test(location.hash);
+      setView(request); document.title = (buy ? '찾는 집 조건 남기기' : '매물의뢰 / 접수') + ' | 캐슬킹부동산'; window.scrollTo(0, 0);
+      document.getElementById('rqTitle').textContent = buy ? '찾는 집 조건 남기기' : '매물의뢰 / 접수';
+      if (buy) {
+        var r = document.querySelector('#rqForm input[name="who"][value^="매수 문의"]'); if (r) r.checked = true;
+        var d = document.querySelector('#rqForm details'); if (d) d.open = true;
+        document.getElementById('rqAddr').placeholder = '예) 롯데캐슬 SKY-L65 또는 청량리역 근처 30평대';
+        document.getElementById('rqPrice').placeholder = '예) 매매 15억 이하 / 전세 8억 / 보증금 1억 월 200 이하';
+        document.getElementById('rqMemo').placeholder = '희망 입주 시기, 방 개수, 층 · 향, 전입 필요 여부 등을 적어 주세요.';
+      }
+    }
     else if (was) {
       setView(null); document.title = baseTitle;
       var t = location.hash.length > 1 && location.hash !== '#listings' && document.getElementById(location.hash.slice(1));
