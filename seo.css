@@ -1,0 +1,59 @@
+/* 단지별 · 매물별 개별 페이지 공통 모양 (make_seo.py 가 만든 페이지에서 사용) */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Noto Sans KR', sans-serif; color: #1b2a47; background: #f6f3ee; line-height: 1.7; word-break: keep-all; }
+a { color: inherit; text-decoration: none; }
+.w { max-width: 920px; margin: 0 auto; padding: 0 24px; }
+.top { background: #fff; border-bottom: 1px solid rgba(27,42,71,.12); position: sticky; top: 0; z-index: 10; }
+.top .w { display: flex; align-items: center; gap: 22px; height: 64px; }
+.brand { font-weight: 700; font-size: 19px; letter-spacing: -.02em; }
+.brand small { font-weight: 400; font-size: 12px; color: #7d8494; margin-left: 4px; }
+.top nav { display: flex; gap: 20px; font-size: 14.5px; margin-left: auto; }
+.btn { display: inline-block; background: #1b2a47; color: #fff; font-size: 14.5px; font-weight: 500; padding: 11px 20px; border-radius: 4px; }
+.btn.kakao { background: #fee500; color: #191919; }
+.btn.line { background: transparent; color: #1b2a47; border: 1px solid #1b2a47; }
+main.w { background: #fff; margin-top: 28px; margin-bottom: 40px; padding: 36px 40px 44px; box-shadow: 0 2px 14px rgba(27,42,71,.06); }
+.crumb { font-size: 13px; color: #7d8494; margin-bottom: 14px; }
+.crumb a { border-bottom: 1px solid rgba(27,42,71,.25); }
+h1 { font-size: 30px; letter-spacing: -.03em; line-height: 1.35; }
+h1 span { color: #b08d4c; font-size: .72em; margin-left: 6px; white-space: nowrap; }
+h2 { font-size: 19px; margin: 38px 0 14px; padding-bottom: 10px; border-bottom: 1.5px solid #1b2a47; letter-spacing: -.02em; }
+.lead { margin-top: 12px; font-size: 16px; color: #3c4a66; }
+.price { margin-top: 14px; font-size: 34px; font-weight: 700; color: #9a6a1f; letter-spacing: -.02em; }
+.no { display: inline-block; margin-top: 4px; font-size: 12.5px; background: #1b2a47; color: #fff; padding: 2px 10px; border-radius: 3px; }
+.pic { margin-top: 24px; background: #f1eee9; }
+.pic img { display: block; width: 100%; max-height: 520px; object-fit: cover; }
+.pic.plan { background: #fff; border: 1px solid rgba(27,42,71,.12); }
+.pic.plan img { object-fit: contain; padding: 16px; }
+.spec { margin-top: 24px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 24px; }
+.spec div { padding: 12px 0; border-bottom: 1px solid rgba(27,42,71,.12); }
+.spec dt { font-size: 12.5px; font-weight: 700; }
+.spec dd { font-size: 15px; color: #3c4a66; }
+.info { list-style: none; display: grid; gap: 6px; }
+.info li { padding-left: 22px; position: relative; font-size: 15px; }
+.info li::before { content: "✓"; position: absolute; left: 0; color: #b08d4c; }
+.rows { list-style: none; }
+.rows a { display: grid; grid-template-columns: 52px 1fr auto; gap: 4px 14px; align-items: center; padding: 14px 4px; border-bottom: 1px solid rgba(27,42,71,.12); }
+.rows a:hover { background: #faf8f5; }
+.rows b { font-size: 16px; letter-spacing: -.02em; }
+.rows em { font-style: normal; font-weight: 700; font-size: 17px; color: #9a6a1f; white-space: nowrap; }
+.rows small { grid-column: 2 / -1; color: #7d8494; font-size: 13px; }
+.deal { font-size: 12.5px; font-weight: 700; color: #fff; background: #1b2a47; padding: 3px 0; text-align: center; border-radius: 3px; }
+.deal.d-j { background: #2f6fb4; } .deal.d-r { background: #3f9b45; }
+.note { margin-top: 22px; font-size: 12.5px; color: #7d8494; }
+.cta { margin-top: 24px; display: flex; gap: 10px; flex-wrap: wrap; }
+.bottom { padding: 30px 0 50px; font-size: 13px; color: #7d8494; }
+.bottom p + p { margin-top: 12px; }
+.bottom b { color: #1b2a47; margin-right: 8px; }
+.bottom a { border-bottom: 1px solid rgba(27,42,71,.2); }
+@media (max-width: 640px) {
+  .w { padding: 0 16px; }
+  .top nav { display: none; }
+  .top .btn { margin-left: auto; padding: 9px 14px; font-size: 13.5px; }
+  .brand small { display: none; }
+  main.w { margin: 0 0 24px; padding: 24px 18px 32px; }
+  h1 { font-size: 24px; } .price { font-size: 28px; }
+  .spec { grid-template-columns: 1fr 1fr; }
+  .rows a { grid-template-columns: 46px 1fr; }
+  .rows em { grid-column: 2; }
+  .cta .btn { flex: 1 1 100%; text-align: center; }
+}
