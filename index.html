@@ -122,6 +122,13 @@
   .blog .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; }
   .blog .head h2 { font-size: 34px; font-weight: 700; letter-spacing: -.03em; font-family: inherit; }
   .blog .head a { font-size: 14px; border-bottom: 1px solid var(--ink); padding-bottom: 2px; }
+  .fast { margin-top: 26px; padding: 22px 26px; border: 1px solid rgba(27,42,71,.14); border-radius: 14px; background: #fff; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+  .fast p { font-size: 15px; line-height: 1.8; color: var(--ink-soft); word-break: keep-all; }
+  .fast p b { color: var(--ink); font-size: 17px; }
+  .fast br.m { display: none; }
+  .fast .btn { flex: none; white-space: nowrap; }
+  .fast .btn.kakao { background: #fee500; color: #191919; border-color: #fee500; font-weight: 700; }
+  @media (max-width: 700px) { .fast br.m { display: inline; } .fast { flex-direction: column; align-items: flex-start; padding: 20px; } .fast .btn { width: 100%; text-align: center; } }
   .posts { margin-top: 34px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
   .post { background: #fff; border: 1px solid var(--line); padding: 24px 22px 22px; display: flex; flex-direction: column; min-height: 200px; transition: transform .2s, box-shadow .2s; }
   .post:hover { transform: translateY(-3px); box-shadow: 0 10px 26px rgba(27,42,71,.1); }
@@ -562,7 +569,7 @@
       <a href="#signature">대표 단지</a>
       <a href="#sell">내 집 내놓기</a>
       <a href="#about">부동산 소개</a>
-      <a href="https://blog.naver.com/sky65_" target="_blank" rel="noopener">블로그</a>
+      <a href="#blog">청량리 소식지</a>
       <a href="#location">오시는 길</a>
     </nav>
     <a href="tel:010-2660-8120" class="btn" data-call>상담 문의</a>
@@ -723,7 +730,7 @@
     </div>
   </section>
 
-  <!-- 오시는 길 -->
+  <!-- 청량리 소식지 -->
   <section class="blog" id="blog" hidden>
     <div class="wrap">
       <div class="gift reveal">
@@ -736,8 +743,13 @@
         <a class="btn" href="https://blog.naver.com/sky65_" target="_blank" rel="noopener">블로그 이웃추가 하러 가기</a>
       </div>
       <div class="head reveal">
-        <div><p class="eyebrow">BLOG</p><h2>청량리 부동산 소식</h2></div>
-        <a href="https://blog.naver.com/sky65_" target="_blank" rel="noopener">블로그 전체 보기 &rarr;</a>
+        <div><p class="eyebrow">NEWS</p><h2>청량리 소식지</h2></div>
+        <a href="https://blog.naver.com/sky65_" target="_blank" rel="noopener">소식 전체 보기 &rarr;</a>
+      </div>
+      <div class="fast reveal">
+        <p><b>청량리 소식, 가장 빠르게 받아보세요.</b><br>
+        카카오톡 채널을 추가하시면<br class="m"> 교통 · 개발 · 단지 소식을 카톡으로 먼저 보내드립니다.</p>
+        <a class="btn kakao" href="https://pf.kakao.com/_XxkAUxj/friend" target="_blank" rel="noopener">카카오톡 채널 추가</a>
       </div>
       <div class="posts" id="posts"></div>
     </div>
@@ -915,7 +927,7 @@
           <li><a href="#signature">대표 단지</a></li>
           <li><a href="#sell">내 집 내놓기</a></li>
           <li><a href="#about">부동산 소개</a></li>
-          <li><a href="https://blog.naver.com/sky65_" target="_blank" rel="noopener">블로그</a></li>
+          <li><a href="#blog">청량리 소식지</a></li>
           <li><a href="#location">오시는 길</a></li>
         </ul>
       </div>
