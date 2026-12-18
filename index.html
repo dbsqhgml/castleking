@@ -188,6 +188,13 @@
   .philo .quote { margin-top: 90px; text-align: right; }
   .philo .quote p.serif { font-size: 68px; line-height: 1; font-weight: 500; letter-spacing: -.02em; }
   .philo .quote p.serif em { color: var(--gold); }
+  .philo .quote p.kq { font-size: 40px; line-height: 1.35; font-weight: 700; letter-spacing: -.03em; color: var(--navy, #1b2a4a); word-break: keep-all; }
+  .philo .quote p.kq em { color: var(--gold); font-style: normal; }
+  .philo .lead, .philo .quote p.sub { word-break: keep-all; text-wrap: balance; line-height: 1.9; }
+  .philo .lead b { color: var(--ink); font-weight: 700; }
+  .philo .lead.l2 { margin-top: 14px; }
+  .philo br.m { display: none; }
+  @media (max-width: 1180px) { .philo .quote p.sub { padding-right: 64px; } }
   .philo .quote p.sub { margin-top: 24px; margin-left: auto; max-width: 440px; font-size: 15px; color: var(--ink-soft); }
 
   /* Split rows (About / Location) */
@@ -461,6 +468,10 @@
     .arrows { left: auto; right: 24px; }
     .philo .quote { margin-top: 56px; }
     .philo .quote p.serif { font-size: 44px; }
+    .philo .quote p.kq { font-size: 27px; }
+    .philo br.m { display: inline; }
+    .philo .quote { text-align: left; }
+    .philo .quote p.sub { margin-left: 0; padding-right: 56px; text-wrap: wrap; }
     .split, .sig { grid-template-columns: 1fr; gap: 40px; }
     .split.flip .media { order: 0; }
     .split + .split { margin-top: 72px; }
@@ -548,10 +559,9 @@
     </a>
     <nav class="menu" id="menu">
       <a href="#listings">매물</a>
-      <a href="#/request">매물의뢰</a>
-      <a href="#about">ABOUT 캐슬킹</a>
-      <a href="#signature">SIGNATURE</a>
-      <a href="#fields">중개 분야</a>
+      <a href="#signature">대표 단지</a>
+      <a href="#sell">내 집 내놓기</a>
+      <a href="#about">부동산 소개</a>
       <a href="https://blog.naver.com/sky65_" target="_blank" rel="noopener">블로그</a>
       <a href="#location">오시는 길</a>
     </nav>
@@ -599,6 +609,41 @@
     </div>
   </section>
 
+  <!-- 시그니처 -->
+  <section id="signature">
+    <div class="wrap sig">
+      <div class="visual reveal">
+        <div class="pic"><img src="images/view.jpg" alt="청량리 고층에서 바라본 서울 전경"></div>
+        <div class="float">
+          <b>청량리를 가장 잘 아는 중개</b>
+          <p>1호선 · 수인분당선 · 경의중앙선 · 경춘선 · KTX가 만나는 청량리역 생활권을 단지별로 비교해 드립니다.</p>
+        </div>
+      </div>
+      <div class="reveal">
+        <p class="eyebrow">대표 단지</p>
+        <h2>집을 설계하듯<br>고릅니다.</h2>
+        <p class="lead">롯데캐슬 SKY-L65, 한양수자인 그라시엘, 힐스테이트 청량리 더퍼스트, 해링턴플레이스까지. 청량리역 신축 단지의 평면·조망·커뮤니티·교통을 함께 놓고, 예산과 생활 방식에 맞는 한 곳을 찾아 드립니다.</p>
+        <a href="https://blog.naver.com/sky65_" target="_blank" rel="noopener" class="more">블로그에서 매물 보기 <span>&#8594;</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 중개 분야 -->
+  <section class="bg-beige" id="fields">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="eyebrow">SERVICE</p>
+        <h2>중개 분야</h2>
+      </div>
+      <div class="fields reveal">
+        <div class="field"><span class="no">01</span><h4>신축 아파트</h4><p>청량리역 주상복합 신축 단지의 매매 · 전세 · 월세를 동·향·층별로 안내합니다.</p></div>
+        <div class="field"><span class="no">02</span><h4>오피스텔</h4><p>실거주와 임대 수익 모두를 고려해 평면과 조건을 비교해 드립니다.</p></div>
+        <div class="field"><span class="no">03</span><h4>상가</h4><p>단지 내 상가와 일반 상가의 입지 · 동선 · 업종을 함께 살펴봅니다.</p></div>
+        <div class="field"><span class="no">04</span><h4>사무실</h4><p>청량리역 인근 중소형 사무실을 규모와 용도에 맞게 찾아 드립니다.</p></div>
+      </div>
+    </div>
+  </section>
+
   <!-- 내 집 내놓기 -->
   <section class="sell" id="sell">
     <div class="wrap sellgrid">
@@ -625,13 +670,16 @@
       <div class="reveal">
         <p class="eyebrow">PHILOSOPHY</p>
         <h2>중개 철학</h2>
-        <p class="lead">엄마와 딸이 운영하는 부동산.<br>
-        청량리에 직접 살고 있는 입주민으로서, 단지와 동네를 가장 가까이에서 보고 내 집을 구하는 마음으로 안내해 드립니다.<br>
-        살아 본 사람만 아는 차이를 숨김없이 말씀드리고, 정직하고 꼼꼼한 계약서로 마무리합니다.</p>
+        <p class="lead">캐슬킹은 <b>엄마와 딸이<br class="m"> 함께 운영하는 부동산</b>입니다.</p>
+        <p class="lead l2">저희도 청량리에 살고 있는 입주민입니다.<br>
+        매일 오가는 단지이고 동네이기에,<br>
+        내 집을 구한다는 마음으로<br class="m"> 한 집 한 집 안내해 드립니다.</p>
       </div>
       <div class="quote reveal">
-        <p class="serif">Not a Listing,<br><em>But a Home</em></p>
-        <p class="sub">같은 평형이라도 동·향·층에 따라 삶이 달라집니다.</p>
+        <p class="kq">살아 본 사람만 아는 차이,<br><em>숨김없이 말씀드립니다</em></p>
+        <p class="sub">같은 평형이라도 동·향·층에 따라<br class="m"> 삶이 달라집니다.<br>
+        좋은 점도 아쉬운 점도 그대로 말씀드리고,<br>
+        정직하고 꼼꼼한 계약서로 마무리합니다.</p>
       </div>
     </div>
   </section>
@@ -671,41 +719,6 @@
       <div class="office reveal">
         <figure class="wide"><img src="images/office-out.jpg" alt="캐슬킹부동산 사무소 외관 (롯데캐슬 SKY-L65 C동 1층 상가)" loading="lazy"><figcaption>롯데캐슬 SKY-L65 C동 1층 상가 117호</figcaption></figure>
         <figure><img src="images/office-in.jpg" alt="캐슬킹부동산 사무소 상담 공간" loading="lazy"><figcaption>편하게 앉아 상담하실 수 있습니다</figcaption></figure>
-      </div>
-    </div>
-  </section>
-
-  <!-- 시그니처 -->
-  <section id="signature">
-    <div class="wrap sig">
-      <div class="visual reveal">
-        <div class="pic"><img src="images/view.jpg" alt="청량리 고층에서 바라본 서울 전경"></div>
-        <div class="float">
-          <b>청량리를 가장 잘 아는 중개</b>
-          <p>1호선 · 수인분당선 · 경의중앙선 · 경춘선 · KTX가 만나는 청량리역 생활권을 단지별로 비교해 드립니다.</p>
-        </div>
-      </div>
-      <div class="reveal">
-        <p class="eyebrow">SIGNATURE</p>
-        <h2>집을 설계하듯<br>고릅니다.</h2>
-        <p class="lead">롯데캐슬 SKY-L65, 한양수자인 그라시엘, 힐스테이트 청량리 더퍼스트, 해링턴플레이스까지. 청량리역 신축 단지의 평면·조망·커뮤니티·교통을 함께 놓고, 예산과 생활 방식에 맞는 한 곳을 찾아 드립니다.</p>
-        <a href="https://blog.naver.com/sky65_" target="_blank" rel="noopener" class="more">블로그에서 매물 보기 <span>&#8594;</span></a>
-      </div>
-    </div>
-  </section>
-
-  <!-- 중개 분야 -->
-  <section class="bg-beige" id="fields">
-    <div class="wrap">
-      <div class="reveal">
-        <p class="eyebrow">SERVICE</p>
-        <h2>중개 분야</h2>
-      </div>
-      <div class="fields reveal">
-        <div class="field"><span class="no">01</span><h4>신축 아파트</h4><p>청량리역 주상복합 신축 단지의 매매 · 전세 · 월세를 동·향·층별로 안내합니다.</p></div>
-        <div class="field"><span class="no">02</span><h4>오피스텔</h4><p>실거주와 임대 수익 모두를 고려해 평면과 조건을 비교해 드립니다.</p></div>
-        <div class="field"><span class="no">03</span><h4>상가</h4><p>단지 내 상가와 일반 상가의 입지 · 동선 · 업종을 함께 살펴봅니다.</p></div>
-        <div class="field"><span class="no">04</span><h4>사무실</h4><p>청량리역 인근 중소형 사무실을 규모와 용도에 맞게 찾아 드립니다.</p></div>
       </div>
     </div>
   </section>
@@ -899,10 +912,10 @@
         <h5>EXPLORE</h5>
         <ul>
           <li><a href="#listings">매물</a></li>
-          <li><a href="#/request">매물의뢰 / 접수</a></li>
-          <li><a href="#about">ABOUT 캐슬킹</a></li>
-          <li><a href="#signature">SIGNATURE</a></li>
-          <li><a href="#fields">중개 분야</a></li>
+          <li><a href="#signature">대표 단지</a></li>
+          <li><a href="#sell">내 집 내놓기</a></li>
+          <li><a href="#about">부동산 소개</a></li>
+          <li><a href="https://blog.naver.com/sky65_" target="_blank" rel="noopener">블로그</a></li>
           <li><a href="#location">오시는 길</a></li>
         </ul>
       </div>
