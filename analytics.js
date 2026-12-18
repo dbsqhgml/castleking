@@ -4,7 +4,7 @@
    - naver: 네이버 애널리틱스 사이트 ID (예: 's_1234abcd5678')  → 방문자 수 · 유입 검색어
    기록하는 클릭: 전화(call_click), 전화번호 창 열기(call_open), 카카오톡(kakao_click), 블로그(blog_click),
                  네이버 지도(map_click), 매물 보기(view_item), 매물의뢰 접수(request_submit) */
-window.ANALYTICS = { ga4: '', naver: '' };
+window.ANALYTICS = { ga4: 'G-5EW87GWSX7', naver: '' };
 
 (function () {
   var A = window.ANALYTICS, host = location.hostname;
