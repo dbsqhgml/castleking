@@ -171,6 +171,8 @@
   .card .cap { position: absolute; left: 0; right: 0; bottom: 42px; z-index: 2; text-align: center; padding: 0 20px; }
   .card .cap span { display: block; font-size: 19px; font-weight: 300; opacity: .9; letter-spacing: -.01em; }
   .card .cap strong { display: block; font-size: 25px; font-weight: 700; letter-spacing: -.03em; margin-top: 2px; }
+  .card .cap em.go { display: inline-block; margin-top: 12px; font-style: normal; font-size: 14px; font-weight: 600; padding: 7px 16px; border: 1px solid rgba(255,255,255,.75); border-radius: 999px; background: rgba(16,26,48,.28); }
+  .card:hover .cap em.go { background: #fff; color: var(--ink); }
   .card.active .cap span { font-size: 22px; }
   .card.active .cap strong { font-size: 29px; }
   .arrows { position: absolute; z-index: 5; display: flex; gap: 10px; bottom: 0; left: calc(50% + 228px); }
@@ -242,7 +244,16 @@
   /* Listings */
   .listings { padding-top: 90px; }
   .listings .head { text-align: center; }
-  .listings .head h2 { letter-spacing: .02em; }
+  .listings .head h2 { letter-spacing: -.02em; }
+  .deals { display: flex; justify-content: center; gap: 8px; margin-top: 36px; }
+  .deals button { font: inherit; font-size: 15px; padding: 10px 22px; border-radius: 999px; border: 1px solid var(--line, #d9d2c6); background: #fff; color: var(--ink); cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+  .deals button:hover { border-color: var(--ink); }
+  .deals button.on { background: var(--ink); border-color: var(--ink); color: #fff; font-weight: 700; }
+  .deals button sup { font-size: 11px; margin-left: 4px; color: var(--gold); font-weight: 600; }
+  .deals button.on sup { color: #e6cf9c; }
+  .deals button:disabled { opacity: .4; cursor: default; }
+  .listings .tabs { margin-top: 22px; }
+  .grid .empty { grid-column: 1 / -1; text-align: center; padding: 60px 0; color: var(--muted); }
   .listings .head h2 em { font-style: normal; color: var(--gold); }
   .listings .head p { margin-top: 14px; font-size: 15px; color: var(--ink-soft); }
   .tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 30px; margin: 44px 0 36px; }
@@ -505,6 +516,9 @@
     .rq .row > label, .rq .row > span.lb { padding: 10px 14px; }
     .rq .row > div { padding: 12px 14px; }
     .tabs { gap: 4px 20px; margin: 30px 0 26px; }
+    .deals { margin-top: 26px; gap: 6px; }
+    .deals button { font-size: 14px; padding: 9px 15px; }
+    .listings .tabs { margin-top: 16px; }
     .tabs button { font-size: 14.5px; }
     .fields { grid-template-columns: 1fr 1fr; }
     .field:nth-child(3) { padding-left: 0; border-left: 0; }
@@ -609,10 +623,11 @@
   <section class="listings" id="listings">
     <div class="wrap">
       <div class="head reveal">
-        <p class="eyebrow">LISTINGS</p>
-        <h2>CHEONGNYANGNI <em>COLLECTION</em></h2>
-        <p>캐슬킹부동산이 직접 중개하는 청량리역 매물을 단지별로 확인하실 수 있습니다.</p>
+        <p class="eyebrow">CHEONGNYANGNI COLLECTION</p>
+        <h2>청량리 <em>매물 찾기</em></h2>
+        <p>거래 방식과 단지를 골라 캐슬킹부동산이 직접 중개하는 매물을 확인해 보세요.</p>
       </div>
+      <div class="deals" id="deals" role="group" aria-label="거래 방식"></div>
       <div class="tabs" id="tabs"></div>
       <div class="grid" id="grid"></div>
       <div class="more-row"><button id="moreBtn">매물 더 보기</button></div>
@@ -982,23 +997,29 @@
 <script>
 /* ---------- 카드 (실제 단지 사진) ---------- */
 var slides = [
-  { tag: 'APARTMENT', sub: '청량리역', title: '롯데캐슬 SKY-L65', href: '#signature', img: 'images/l65.jpg', alt: '청량리역 롯데캐슬 SKY-L65 단지 외관' },
-  { tag: 'APARTMENT', sub: '청량리역', title: '한양수자인 그라시엘', href: '#signature', img: 'images/suzain.jpg', alt: '한양수자인 그라시엘 거실' },
-  { tag: 'APARTMENT · OFFICETEL', sub: '힐스테이트', title: '청량리 더퍼스트', href: '#signature', img: 'images/thefirst.jpg', alt: '힐스테이트 청량리 더퍼스트 거실' },
-  { tag: 'APARTMENT', sub: '청량리역', title: '해링턴플레이스', href: '#signature', img: 'images/harrington.jpg', alt: '청량리역 해링턴플레이스 창밖 조망' },
-  { tag: 'RETAIL · OFFICE', sub: '단지 내 상가 · 일반 상가', title: '상가 · 사무실', href: '#fields', img: 'images/office.jpg', alt: '청량리역 사무실 내부' },
+  { tag: 'APARTMENT', sub: '청량리역', title: '롯데캐슬 SKY-L65', tab: 'l65', href: 'lotte-castle-sky-l65.html', img: 'images/l65.jpg', alt: '청량리역 롯데캐슬 SKY-L65 단지 외관' },
+  { tag: 'APARTMENT', sub: '청량리역', title: '한양수자인 그라시엘', tab: 'suzain', href: 'hanyang-sujain-graciel.html', img: 'images/suzain.jpg', alt: '한양수자인 그라시엘 거실' },
+  { tag: 'APARTMENT · OFFICETEL', sub: '힐스테이트', title: '청량리 더퍼스트', tab: 'thefirst', href: 'hillstate-cheongnyangni-thefirst.html', img: 'images/thefirst.jpg', alt: '힐스테이트 청량리 더퍼스트 거실' },
+  { tag: 'APARTMENT', sub: '청량리역', title: '해링턴플레이스', tab: 'harrington', href: 'harrington-place.html', img: 'images/harrington.jpg', alt: '청량리역 해링턴플레이스 창밖 조망' },
+  { tag: 'RETAIL · OFFICE', sub: '단지 내 상가 · 일반 상가', title: '상가 · 사무실', tab: 'biz', href: 'sangga-office.html', img: 'images/office.jpg', alt: '청량리역 사무실 내부' },
   { tag: 'BLOG', sub: '캐슬킹부동산', title: '네이버 블로그', href: 'https://blog.naver.com/sky65_', ext: true, img: 'images/store.jpg', alt: '캐슬킹부동산 사무소 외관' }
 ];
 
 /* ---------- 캐러셀 ---------- */
 (function () {
   var track = document.getElementById('track'), stage = document.getElementById('stage');
-  var n = slides.length, cards = [];
+  var n = slides.length, cards = [], LL = window.LISTINGS || [];
+  /* 단지 카드에는 그 단지 매물 수를 붙인다 (매물 목록과 함께 갱신). 매물이 없으면 대표 단지 소개로 보낸다. */
+  slides.forEach(function (s) {
+    if (!s.tab) return;
+    s.cnt = LL.filter(function (x) { return x.tab === s.tab; }).length;
+    if (!s.cnt) s.href = '#signature';
+  });
   for (var k = 0; k < 3; k++) slides.forEach(function (s, i) {
     var a = document.createElement('a');
     a.className = 'card'; a.href = s.href;
     if (s.ext) { a.target = '_blank'; a.rel = 'noopener'; }
-    a.innerHTML = '<div class="art"><img src="' + s.img + '" alt="' + (k === 1 ? s.alt : '') + '"></div><span class="tag">' + s.tag + '</span><div class="cap"><span>' + s.sub + '</span><strong>' + s.title + '</strong></div>';
+    a.innerHTML = '<div class="art"><img src="' + s.img + '" alt="' + (k === 1 ? s.alt : '') + '"></div><span class="tag">' + s.tag + '</span><div class="cap"><span>' + s.sub + '</span><strong>' + s.title + '</strong>' + (s.cnt ? '<em class="go">매물 ' + s.cnt + '건 보기 &#8594;</em>' : '') + '</div>';
     a.dataset.idx = k * n + i;
     track.appendChild(a); cards.push(a);
   });
@@ -1045,7 +1066,8 @@ var slides = [
 (function () {
   var L = window.LISTINGS || [], grid = document.getElementById('grid'), tabs = document.getElementById('tabs'), more = document.getElementById('moreBtn');
   var TABS = [['all', '전체'], ['l65', '롯데캐슬 SKY-L65'], ['suzain', '한양수자인 그라시엘'], ['thefirst', '힐스테이트 더퍼스트'], ['harrington', '해링턴플레이스'], ['biz', '상가 · 사무실'], ['etc', '기타 단지']];
-  var cur = 'all', shown = 6, STEP = 6;
+  var cur = 'all', deal = 'all', shown = 6, STEP = 6, deals = document.getElementById('deals');
+  var DEALS = [['all', '전체'], ['매매', '매매'], ['전세', '전세'], ['월세', '월세']];
   function esc(v) { return String(v).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function money(p) { return esc(p).replace(/억(?=\d)/, '억 '); }
   function price(it) {
@@ -1073,10 +1095,17 @@ var slides = [
     for (var i = 0; out.length < L.length; i++) keys.forEach(function (k) { if (g[k][i]) out.push(g[k][i]); });
     return out;
   })();
-  function list() { return cur === 'all' ? MIX : L.filter(function (x) { return x.tab === cur; }); }
+  function pick(tab, dl) { return (tab === 'all' ? MIX : L).filter(function (x) { return (tab === 'all' || x.tab === tab) && (dl === 'all' || x.deal === dl); }); }
+  function list() { return pick(cur, deal); }
+  /* 고른 거래 방식 · 단지에 맞춰 버튼 옆 건수를 다시 센다 */
+  function counts() {
+    [].forEach.call(deals.children, function (b) { var k = pick(cur, b.dataset.deal).length; b.querySelector('sup').textContent = k; b.disabled = !k && b.dataset.deal !== deal; });
+    [].forEach.call(tabs.children, function (b) { var k = pick(b.dataset.tab, deal).length; b.querySelector('sup').textContent = k; b.style.display = k || b.dataset.tab === cur ? '' : 'none'; });
+  }
   function draw() {
     var a = list();
-    grid.innerHTML = a.slice(0, shown).map(card).join('');
+    grid.innerHTML = a.length ? a.slice(0, shown).map(card).join('') : '<p class="empty">조건에 맞는 매물이 지금은 없습니다. 전화로 문의해 주시면 새로 나오는 대로 알려 드립니다.</p>';
+    counts();
     more.parentNode.style.display = a.length > shown ? '' : 'none';
     more.textContent = '매물 더 보기 (' + Math.min(shown, a.length) + ' / ' + a.length + ')';
   }
@@ -1088,6 +1117,13 @@ var slides = [
     if (t[0] === cur) b.className = 'on';
     b.onclick = function () { cur = t[0]; shown = STEP; [].forEach.call(tabs.children, function (c) { c.classList.toggle('on', c === b); }); draw(); };
     tabs.appendChild(b);
+  });
+  DEALS.forEach(function (d) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.dataset.deal = d[0]; b.innerHTML = d[1] + '<sup></sup>';
+    if (d[0] === deal) b.className = 'on';
+    b.onclick = function () { deal = d[0]; shown = STEP; [].forEach.call(deals.children, function (c) { c.classList.toggle('on', c === b); }); draw(); if (window.track) window.track('deal_filter', { deal: d[1] }); };
+    deals.appendChild(b);
   });
   more.onclick = function () { shown += STEP; draw(); };
   if (window.LISTINGS_ASOF) document.getElementById('asof').textContent = '※ ' + window.LISTINGS_ASOF.replace(/-/g, '.') + ' 기준 매물이며, 거래 완료 · 조건 변경 시 실제와 다를 수 있습니다. 정확한 내용은 전화로 문의해 주세요.';
