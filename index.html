@@ -1122,8 +1122,8 @@ var slides = [
     }
   }
   /* 매물의뢰/접수: 구글 폼(캐슬킹부동산 매물의뢰 접수)으로 전송한다. 실패하면 문자 · 전화 안내를 보여 준다. */
-  var GFORM = 'https://docs.google.com/forms/d/e/1FAIpQLSecCxYxpsUmkA0WDyqLDs2QsXrS7hQyww-KN2ym_rRMYa57LQ/formResponse';
-  var GENTRY = { who: 1716899413, name: 1806142372, tel: 1474271194, addr: 2050001465, state: 212618428, type: 1954501743, deal: 1281248332, price: 2139621279, memo: 905747939 };
+  var GFORM = 'https://docs.google.com/forms/d/e/1FAIpQLScYJB-rvOGCG6pKBr6lHG49xiWn6VrbgsZFviFqf8UmXMRabg/formResponse';
+  var GENTRY = { who: 325094246, name: 1734641516, tel: 127348638, addr: 254586662, state: 784850633, type: 410490983, deal: 2050488867, price: 1512133174, memo: 393930592 };
   document.getElementById('rqForm').addEventListener('submit', function (e) {
     e.preventDefault();
     var f = e.target, bad = [f.name, f.tel, f.addr].filter(function (x) { return !x.value.trim(); })[0];
