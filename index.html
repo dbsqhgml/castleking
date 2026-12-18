@@ -271,9 +271,8 @@
   .item .ph .kind { position: absolute; left: 12px; top: 12px; font-size: 11px; background: rgba(27, 42, 71, .82); color: #fff; padding: 3px 9px; border-radius: 3px; letter-spacing: .04em; }
   .item .ph .hot { position: absolute; right: 12px; top: 12px; font-size: 11px; font-weight: 700; background: #c8102e; color: #fff; padding: 3px 9px; border-radius: 3px; }
   .item .body { padding: 18px 20px 18px; }
-  .item .top { display: flex; align-items: center; gap: 10px; }
+  .item .top { display: flex; align-items: center; gap: 10px; padding: 18px 20px; }
   .item .top .price { text-align: left; }
-  .item h4 { margin-top: 10px; }
   .item .mv { margin-top: 8px; font-size: 13.5px; font-weight: 600; color: #8a5a12; background: #fbf3e4; border-radius: 4px; padding: 6px 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .item .mv b { font-weight: 700; margin-right: 8px; color: var(--gold); }
   .item .mv.none { color: var(--muted); background: #f5f2ec; font-weight: 400; }
@@ -548,6 +547,9 @@
     .cols { grid-template-columns: 1fr; gap: 22px; }
     .fields { grid-template-columns: 1fr; }
     .grid { grid-template-columns: 1fr; }
+    .item .ph { order: -1; }
+    .item .top { padding-bottom: 0; }
+    .item .body { padding-top: 10px; }
     .listings .head h2 { font-size: 29px; }
     .listings { padding-top: 30px; }
     .field, .field + .field { padding: 28px 0; border-left: 0; }
@@ -1110,9 +1112,9 @@ var slides = [
       + '<div><dt>전용면적</dt><dd>' + (it.exSqm ? it.exSqm + '㎡ (' + it.exPy + '평)' : it.exPy + '평') + '</dd></div>'
       + (it.rooms ? '<div><dt>방 / 욕실</dt><dd>' + it.rooms + '개 / ' + it.baths + '개</dd></div>' : '')
       + '<div><dt>층 / 방향</dt><dd>' + esc(it.floor.split(' / ')[0]) + (it.dir ? ' · ' + esc(it.dir) : '') + '</dd></div>';
-    return '<a class="item' + (it.img ? '' : ' noimg') + '" href="#/item/' + it.id + '">' + ph + '<div class="body">'
+    return '<a class="item' + (it.img ? '' : ' noimg') + '" href="#/item/' + it.id + '">'
       + '<div class="top"><span class="badge ' + cls + '">' + it.deal + '</span><div class="price">' + price(it) + '</div></div>'
-      + '<h4>' + esc(title) + '</h4>'
+      + ph + '<div class="body"><h4>' + esc(title) + '</h4>'
       + '<p class="mv' + (mv ? '' : ' none') + '"><b>입주</b>' + (mv ? esc(mv) : '전화 문의') + '</p>'
       + '<dl>' + rows + '</dl></div></a>';
   }
