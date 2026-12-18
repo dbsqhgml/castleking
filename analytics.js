@@ -71,6 +71,7 @@ window.ANALYTICS = { ga4: 'G-5EW87GWSX7', naver: '' };
     else if (h.indexOf('tel:') === 0) { p.number = h.slice(4); window.track('call_click', p); }
     else if (h.indexOf('open.kakao.com') > -1) window.track('kakao_click', p);
     else if (h.indexOf('pf.kakao.com') > -1) window.track('channel_add_click', p);
+    else if (h.indexOf('fin.land.naver.com') > -1) window.track('naver_listing_click', p);
     else if (h.indexOf('blog.naver.com') > -1) window.track('blog_click', p);
     else if (h.indexOf('map.naver.com') > -1) window.track('map_click', p);
   }, true);
