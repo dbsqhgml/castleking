@@ -206,6 +206,9 @@
   .agree-note { margin-top: 6px; font-size: 13px; color: var(--muted); line-height: 1.7; }
   .agree-note a { text-decoration: underline; }
   @media (max-width: 1180px) { .philo .quote p.sub { padding-right: 64px; } }
+  .menu a { white-space: nowrap; }
+  /* 상호가 길어 좁은 PC 화면에서는 두 줄로 쌓고 메뉴 간격을 줄인다 */
+  @media (max-width: 1200px) { .brand .bn { display: flex; flex-direction: column; line-height: 1.15; } .brand .bn small { margin-top: 2px; } .menu { gap: 22px; } }
   .philo .quote p.sub { margin-top: 24px; margin-left: auto; max-width: 440px; font-size: 15px; color: var(--ink-soft); }
 
   /* Split rows (About / Location) */
@@ -273,11 +276,13 @@
   .item .body { padding: 18px 20px 18px; }
   .item .top { display: flex; align-items: center; gap: 10px; padding: 18px 20px; }
   .item .top .price { text-align: left; }
+  .jeon { margin-left: auto; flex: none; font-size: 12px; font-weight: 700; color: #1f7a4d; background: #e6f4ec; border: 1px solid #b9e0c9; padding: 3px 9px; border-radius: 99px; white-space: nowrap; }
+  .dsum .row1 .jeon { margin-left: 0; font-size: 13px; padding: 4px 12px; }
   .item .mv { margin-top: 8px; font-size: 13.5px; font-weight: 600; color: #8a5a12; background: #fbf3e4; border-radius: 4px; padding: 6px 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .item .mv b { font-weight: 700; margin-right: 8px; color: var(--gold); }
   .item .mv.none { color: var(--muted); background: #f5f2ec; font-weight: 400; }
   .item.noimg .ph.none { aspect-ratio: auto; height: 52px; font-size: 12px; }
-  .item h4 { font-size: 16px; font-weight: 700; letter-spacing: -.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .item h4 { font-size: 16px; font-weight: 700; letter-spacing: -.02em; line-height: 1.4; word-break: keep-all; }
   .item dl { display: grid; grid-template-columns: 1.2fr 1fr; gap: 4px 8px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 12.5px; letter-spacing: -.02em; }
   .item dl div { display: flex; gap: 8px; min-width: 0; }
   .item dt { color: var(--muted); flex: none; width: 46px; white-space: nowrap; }
@@ -310,7 +315,8 @@
   .visit { margin-top: 18px; font-size: 14px; color: var(--ink-soft); }
   .visit a { color: var(--ink); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
   .dsum .eb { font-size: 12px; letter-spacing: .2em; color: var(--gold); font-weight: 500; }
-  .dsum h2 { font-size: 30px; line-height: 1.3; letter-spacing: -.03em; font-weight: 700; margin-top: 6px; }
+  .dsum h2 { font-size: 30px; line-height: 1.3; letter-spacing: -.03em; font-weight: 700; margin-top: 6px; word-break: keep-all; overflow-wrap: break-word; }
+  .dsum h2 .nw { white-space: nowrap; }
   .dsum .row1 { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
   .dsum .row1 .hot { font-size: 13px; font-weight: 700; background: #c8102e; color: #fff; padding: 4px 12px; border-radius: 3px; }
   .dsum .dprice2 { font-size: 32px; font-weight: 700; color: #8a5a12; letter-spacing: -.03em; line-height: 1.2; }
@@ -321,7 +327,8 @@
   .dsum .facts .mv { color: #8a5a12; font-weight: 600; }
   .dmain.empty { display: none; }
   .detail.nophoto .dhero { height: 150px; }
-  .dagent { text-align: right; line-height: 1.5; }
+  .dagent { text-align: right; line-height: 1.5; flex: none; }
+  .dagent span, .dagent strong { white-space: nowrap; }
   .dagent .pill { display: inline-block; font-size: 11px; letter-spacing: .08em; background: var(--gold); color: #fff; padding: 3px 12px; border-radius: 3px; margin-right: 8px; }
   .dagent strong { font-size: 16px; }
   .dagent span { display: block; font-size: 12px; color: var(--muted); }
@@ -490,7 +497,8 @@
     .menu a { padding: 13px 0; border-bottom: 1px solid var(--line); }
     .burger { display: block; }
     .nav .btn { margin-left: auto; padding: 9px 14px; }
-    .brand small { display: none; }
+    .brand .bn { display: flex; flex-direction: column; line-height: 1.15; }
+    .brand .bn small { font-size: 11px; margin-top: 2px; }
     section { padding: 72px 0; }
     h2 { font-size: 38px; }
     h3 { font-size: 28px; }
@@ -560,7 +568,7 @@
   @media (max-width: 520px) {
     .wrap { padding: 0 20px; }
     .nav { gap: 8px; }
-    .brand { font-size: 17px; gap: 8px; }
+    .brand { font-size: 16px; gap: 8px; }
     .nav .btn { padding: 8px 12px; font-size: 13px; }
     .menu { padding: 8px 20px 18px; }
     .cols { grid-template-columns: 1fr; gap: 22px; }
@@ -617,9 +625,9 @@
 
 <header>
   <div class="wrap nav">
-    <a href="#top" class="brand" aria-label="캐슬킹부동산 홈">
+    <a href="#top" class="brand" aria-label="청량리 캐슬킹부동산 공인중개사사무소 홈">
       <svg viewBox="0 0 52 44" aria-hidden="true"><path d="M3 12l9 9 6-8 8-11 8 11 6 8 9-9-4 22H7z" fill="#b08d4c"/><rect x="7" y="37" width="38" height="5" fill="#b08d4c"/></svg>
-      캐슬킹부동산 <small>공인중개사사무소</small>
+      <span class="bn">청량리 캐슬킹부동산 <small>공인중개사사무소</small></span>
     </a>
     <nav class="menu" id="menu">
       <a href="#listings">매물</a>
@@ -889,7 +897,7 @@
                 <a class="btn" id="dMapLink" target="_blank" rel="noopener">네이버 지도에서 보기</a>
               </div>
             </div>
-            <p class="dnote" id="dMapNote" hidden>※ 상가 · 사무실은 청량리역 주변 지도로 안내합니다. 정확한 점포 위치는 문의 시 안내해 드립니다.</p>
+            <p class="dnote" id="dMapNote" hidden>※ 지도는 건물 위치입니다. 정확한 점포 위치(층 · 호수)는 문의 시 안내해 드립니다.</p>
           </div>
           <div class="dinfo" id="dInfo"></div>
         </div>
@@ -977,7 +985,7 @@
       <div>
         <a href="#top" class="brand">
           <svg viewBox="0 0 52 44" aria-hidden="true"><path d="M3 12l9 9 6-8 8-11 8 11 6 8 9-9-4 22H7z" fill="#b08d4c"/><rect x="7" y="37" width="38" height="5" fill="#b08d4c"/></svg>
-          캐슬킹부동산
+          <span class="bn">청량리 캐슬킹부동산 <small>공인중개사사무소</small></span>
         </a>
         <p>청량리 신축 아파트 · 오피스텔 · 상가 · 사무실 전문.<br>입주민이 운영하는 공인중개사사무소입니다.</p>
       </div>
@@ -1116,6 +1124,8 @@ var slides = [
   var cur = 'all', deal = 'all', shown = 6, STEP = 6, deals = document.getElementById('deals');
   var DEALS = [['all', '전체'], ['매매', '매매'], ['전세', '전세'], ['월세', '월세']];
   function esc(v) { return String(v).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  /* 오피스텔 · 상가 · 사무실은 전용면적으로 부르는 게 보통이라 제목에 전용면적을 쓴다 (아파트는 공급면적) */
+  function exTitle(it) { return it.areaLabel !== '공급' && !!it.exSqm; }
   function money(p) { return esc(p).replace(/억(?=\d)/, '억 '); }
   function price(it) {
     if (it.deal === '월세') { var a = it.price.split('/'); return '<span>보증금</span>' + money(a[0]) + ' <span>/ 월</span>' + money(a[1]) + '<small>만원</small>'; }
@@ -1123,7 +1133,7 @@ var slides = [
   }
   function card(it) {
     var cls = it.deal === '전세' ? 'jeonse' : it.deal === '월세' ? 'rent' : 'sale';
-    var title = (it.dong ? '[' + it.dong + '] ' : '') + it.name + ' ' + it.sqm + '㎡';
+    var title = (it.dong ? '[' + it.dong + '] ' : '') + it.name + ' ' + (exTitle(it) ? '전용 ' + it.exSqm + '㎡' : it.sqm + '㎡');
     var ph = it.img
       ? '<div class="ph ' + it.imgKind + '"><img loading="lazy" src="' + it.img + '" alt="' + esc(title) + (it.imgKind === 'plan' ? ' 평면도' : ' 사진') + '"><span class="kind">' + (it.imgKind === 'plan' ? '평면도' : '실내 사진') + '</span>'
       : '<div class="ph none">' + esc(it.name);
@@ -1134,7 +1144,7 @@ var slides = [
       + (it.rooms ? '<div><dt>방 / 욕실</dt><dd>' + it.rooms + '개 / ' + it.baths + '개</dd></div>' : '')
       + '<div><dt>층 / 방향</dt><dd>' + esc(it.floor.split(' / ')[0]) + (it.dir ? ' · ' + esc(it.dir) : '') + '</dd></div>';
     return '<a class="item' + (it.img ? '' : ' noimg') + '" href="#/item/' + it.id + '">'
-      + '<div class="top"><span class="badge ' + cls + '">' + it.deal + '</span><div class="price">' + price(it) + '</div></div>'
+      + '<div class="top"><span class="badge ' + cls + '">' + it.deal + '</span><div class="price">' + price(it) + '</div>' + (it.jeonip === '가능' ? '<span class="jeon">전입가능</span>' : '') + '</div>'
       + ph + '<div class="body"><h4>' + esc(title) + '</h4>'
       + '<p class="mv' + (mv ? '' : ' none') + '"><b>입주</b>' + (mv ? esc(mv) : '전화 문의') + '</p>'
       + '<dl>' + rows + '</dl></div></a>';
@@ -1184,8 +1194,8 @@ var slides = [
   /* ---------- 매물 상세 화면 (#/item/번호) ---------- */
   var detail = document.getElementById('detail'), lastY = 0, baseTitle = document.title;
   var MAPQ = { '롯데캐슬 SKY-L65': '청량리역 롯데캐슬 SKY-L65', '롯데캐슬 SKY-L65 오피스텔': '청량리역 롯데캐슬 SKY-L65', '한양수자인 그라시엘': '청량리역 한양수자인 그라시엘', '힐스테이트 청량리 더퍼스트': '힐스테이트 청량리 더퍼스트', '해링턴플레이스': '청량리역 해링턴플레이스', '미주아파트': '청량리 미주아파트' };
-  function mapName(it) { return it.tab === 'biz' ? '청량리역' : (MAPQ[it.name] || it.name); }
-  function titleOf(it) { return (it.dong ? '[' + it.dong + '] ' : '') + it.name + ' ' + it.sqm + '㎡(' + it.py + '평)'; }
+  function mapName(it) { if (it.tab === 'biz') return it.cx === '일산 덕이동' ? '고양시 일산서구 덕이동' : (MAPQ[it.cx] || '청량리역'); return MAPQ[it.name] || it.name; }
+  function titleOf(it) { return (it.dong ? '[' + it.dong + '] ' : '') + it.name + ' ' + (exTitle(it) ? '전용 ' + it.exSqm + '㎡(' + it.exPy + '평)' : it.sqm + '㎡(' + it.py + '평)'); }
   function showDetail(it) {
     var imgs = it.photos.map(function (p) { return { src: p, plan: false }; });
     if (it.plan) imgs.push({ src: it.plan, plan: true });
@@ -1208,11 +1218,11 @@ var slides = [
     var spec = [['매물종류', it.kind], ['단지', it.name, 1], ['해당동 / 해당층', (it.dong ? it.dong + ' / ' : '') + f[0]], ['총층', (f[1] || '-').replace('총 ', '')],
       [it.areaLabel + '면적', it.sqm + '㎡ (' + it.py + '평)'], ['전용면적', (it.exSqm ? it.exSqm + '㎡ (' + it.exPy + '평)' : it.exPy + '평')],
       ['방', it.rooms ? it.rooms + '개' : '-'], ['욕실', it.baths ? it.baths + '개' : '-'], ['방향', it.dir || '-'], ['거래', it.deal + (it.urgent ? ' (급매)' : '')],
-      ['입주가능일', it.movein || '전화 문의'], ['관리비', it.fee || '전화 문의'], ['사용승인일', it.built || '-'], ['주차', it.parking || '-']];
+      ['입주가능일', it.movein || '전화 문의']].concat(it.kind === '오피스텔' ? [['전입신고', it.jeonip === '가능' ? '가능' : it.jeonip === '불가' ? '불가 (사업자용)' : '전화 문의']] : []).concat([['관리비', it.fee || '전화 문의'], ['사용승인일', it.built || '-'], ['주차', it.parking || '-']]);
     var mv = (it.movein || '').replace(/\s*\(.*\)\s*$/, '');
     document.getElementById('dSum').innerHTML = '<p class="eb">' + esc(it.kind) + ' · 매물번호 ' + it.id + '</p>'
-      + '<h2>' + esc(titleOf(it)) + '</h2>'
-      + '<div class="row1"><span class="badge ' + cls + '">' + it.deal + '</span><div class="dprice2">' + price(it) + '</div>' + (it.urgent ? '<span class="hot">급매</span>' : '') + '</div>'
+      + '<h2>' + esc(titleOf(it)).replace(/(전용 )?[\d.]+㎡\(\d+평\)$/, '<span class="nw">$&</span>') + '</h2>'
+      + '<div class="row1"><span class="badge ' + cls + '">' + it.deal + '</span><div class="dprice2">' + price(it) + '</div>' + (it.urgent ? '<span class="hot">급매</span>' : '') + (it.jeonip === '가능' ? '<span class="jeon">전입가능</span>' : '') + '</div>'
       + '<div class="facts"><span><b>전용</b>' + (it.exSqm ? it.exSqm + '㎡ (' + it.exPy + '평)' : it.exPy + '평') + '</span>'
       + (it.rooms ? '<span><b>방 / 욕실</b>' + it.rooms + '개 / ' + it.baths + '개</span>' : '')
       + '<span><b>층 / 방향</b>' + esc(f[0]) + (it.dir ? ' · ' + esc(it.dir) : '') + '</span>'
@@ -1225,7 +1235,7 @@ var slides = [
     document.getElementById('dMapName').textContent = mapName(it);
     window.__curItem = it; if (window.showItemMap) window.showItemMap(it);
     document.getElementById('dMapLink').href = 'https://map.naver.com/p/search/' + encodeURIComponent(mapName(it));
-    document.getElementById('dMapLink').textContent = it.tab === 'biz' ? '청량리역 주변 보기' : '네이버 지도에서 보기';
+    document.getElementById('dMapLink').textContent = it.tab === 'biz' ? '건물 위치 보기' : '네이버 지도에서 보기';
     document.getElementById('dMapNote').hidden = it.tab !== 'biz';
     /* 같은 단지(이름 기준)를 먼저, 그 안에서는 같은 거래 방식부터. 같은 단지가 없으면 같은 거래 방식의 다른 단지 */
     var others = L.filter(function (x) { return (x.bld || x.name) === (it.bld || it.name) && x.id !== it.id; }), head = '같은 단지의 다른 매물';
@@ -1355,7 +1365,7 @@ menu.addEventListener('click', function () { menu.classList.remove('open'); });
   var BY = { '롯데캐슬 SKY-L65': P.l65, '롯데캐슬 SKY-L65 오피스텔': P.l65, '한양수자인 그라시엘': P.suzain, '힐스테이트 청량리 더퍼스트': P.first, '해링턴플레이스': P.harr };
   var ready = false, failed = false, pending = null, dmap = null, dmark = null;
   function ll(p) { return new naver.maps.LatLng(p[0], p[1]); }
-  function posOf(it) { return it.tab === 'biz' ? P.station : BY[it.name]; }
+  function posOf(it) { return it.tab === 'biz' ? (it.cx ? BY[it.cx] : P.station) : BY[it.name]; }
   function drawItem(it) {
     var box = document.getElementById('dMapBox'), wrap = box.parentNode, p = posOf(it);
     if (!ready || failed || !p) { box.hidden = true; wrap.classList.remove('live'); return; }
