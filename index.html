@@ -700,7 +700,7 @@
       <div class="deals" id="deals" role="group" aria-label="거래 방식"></div>
       <div class="tabs" id="tabs"></div>
       <div class="ltools" role="search">
-        <label class="lq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" id="lq" placeholder="단지 · 동 · 키워드 (예: 전입, 급매, 남향)" aria-label="매물 검색"></label>
+        <label class="lq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" id="lq" placeholder="단지 · 매물번호 · 평형 (예: 3815, 전용 84㎡, 급매)" aria-label="매물 검색"></label>
         <select id="lprice" aria-label="가격대"></select>
         <select id="larea" aria-label="전용면적">
           <option value="">전용면적 전체</option><option value="0-40">전용 40㎡ 미만</option><option value="40-60">전용 40~60㎡</option><option value="60-85.99">전용 60~85㎡</option><option value="86-9999">전용 85㎡ 초과</option>
@@ -713,7 +713,7 @@
       <p class="lcount" id="lcount"></p>
       <div class="grid" id="grid"></div>
       <div class="more-row"><button id="moreBtn">매물 더 보기</button></div>
-      <p class="seek">원하시는 매물이 없나요? 영업시간 밖에도 남겨 두시면 먼저 연락드립니다.<a href="#/request?type=buy">찾는 집 조건 남기기 &#8594;</a></p>
+      <p class="seek">원하시는 매물이 없나요? 영업시간 밖에도 남겨 두시면 먼저 연락드립니다.<a class="seekLink" href="#/request?type=buy">찾는 집 조건 남기기 &#8594;</a></p>
       <p class="asof" id="asof"></p>
       <p class="bycx">단지별 매물 모아 보기 &nbsp; <a href="lotte-castle-sky-l65.html">롯데캐슬 SKY-L65</a><a href="hanyang-sujain-graciel.html">한양수자인 그라시엘</a><a href="hillstate-cheongnyangni-thefirst.html">힐스테이트 더퍼스트</a><a href="harrington-place.html">해링턴플레이스</a><a href="sangga-office.html">상가 · 사무실</a></p>
     </div>
@@ -1216,8 +1216,10 @@ var slides = [
     PR.innerHTML = b ? '<option value="">가격대 전체</option>' + b.map(function (r, i) { return '<option value="' + i + '">' + r[2] + '</option>'; }).join('') : '<option value="">가격대 (거래 방식 선택 후)</option>';
     PR.disabled = !b;
   }
-  function norm(v) { return String(v || '').toLowerCase().replace(/[\s·\-]/g, ''); }
-  function hay(x) { return norm([x.name, x.dong, x.kind, x.deal, x.dir, x.movein, x.floor, x.urgent ? '급매' : '', x.jeonip === '가능' ? '전입가능 전입' : '', x.rooms ? '방' + x.rooms : '', x.rooms === 1 ? '원룸' : x.rooms === 2 ? '투룸' : x.rooms === 3 ? '쓰리룸' : ''].join(' ')); }
+  /* 84m2 · 84m² · 84제곱미터 · 84타입 · 84형 은 모두 84㎡로 본다. 3815번 · #3815 는 매물번호 3815 */
+  function norm(v) { return String(v || '').toLowerCase().replace(/[\s·\-]/g, '').replace(/(\d)(m2|m²|제곱미터|타입|형)/g, '$1㎡').replace(/^#|번$/g, ''); }
+  function area(v, pre) { var n = Math.floor(parseFloat(v)); return n ? [pre + n + '㎡', n + '㎡', v + '㎡'].join(' ') : ''; }
+  function hay(x) { return norm([x.id, '매물번호' + x.id, area(x.exSqm, '전용'), area(x.sqm, x.areaLabel), x.py ? x.py + '평' : '', x.exPy ? '전용' + x.exPy + '평' : '', x.name, x.dong, x.kind, x.deal, x.dir, x.movein, x.floor, x.urgent ? '급매' : '', x.jeonip === '가능' ? '전입가능 전입' : '', x.rooms ? '방' + x.rooms : '', x.rooms === 1 ? '원룸' : x.rooms === 2 ? '투룸' : x.rooms === 3 ? '쓰리룸' : ''].join(' ')); }
   function extra(x, dl) {
     var q = norm(Q.value);
     if (q && norm(Q.value).length && Q.value.trim().split(/\s+/).some(function (w) { return hay(x).indexOf(norm(w)) < 0; })) return false;
@@ -1243,9 +1245,18 @@ var slides = [
     [].forEach.call(deals.children, function (b) { var k = pick(cur, b.dataset.deal).length; b.querySelector('sup').textContent = k; b.disabled = !k && b.dataset.deal !== deal; });
     [].forEach.call(tabs.children, function (b) { var k = pick(b.dataset.tab, deal).length; b.querySelector('sup').textContent = k; b.style.display = k || b.dataset.tab === cur ? '' : 'none'; });
   }
+  /* 찾는 집 조건 남기기: 지금 고른 단지 · 거래 방식을 양식에 미리 채우도록 넘긴다 */
+  var APT = { l65: '롯데캐슬 SKY-L65', suzain: '한양수자인 그라시엘', thefirst: '힐스테이트 청량리 더퍼스트', harrington: '해링턴플레이스', biz: '청량리역 상가 · 사무실' };
+  function seekHref() {
+    var h = '#/request?type=buy';
+    if (deal !== 'all') h += '&deal=' + encodeURIComponent(deal);
+    if (APT[cur]) h += '&apt=' + encodeURIComponent(APT[cur]);
+    return h;
+  }
   function draw() {
     var a = list();
-    grid.innerHTML = a.length ? a.slice(0, shown).map(card).join('') : '<p class="empty">조건에 맞는 매물이 지금은 없습니다.<br>찾으시는 조건을 남겨 주시면 새로 나오는 대로 먼저 연락드립니다. <a href="#/request?type=buy">찾는 집 조건 남기기 &#8594;</a></p>';
+    [].forEach.call(document.querySelectorAll('.seekLink'), function (el) { el.href = seekHref(); });
+    grid.innerHTML = a.length ? a.slice(0, shown).map(card).join('') : '<p class="empty">조건에 맞는 매물이 지금은 없습니다.<br>찾으시는 조건을 남겨 주시면 새로 나오는 대로 먼저 연락드립니다. <a href="' + seekHref() + '">찾는 집 조건 남기기 &#8594;</a></p>';
     document.getElementById('lcount').innerHTML = '조건에 맞는 매물 <b>' + a.length + '</b>건';
     counts();
     more.parentNode.style.display = a.length > shown ? '' : 'none';
@@ -1351,6 +1362,7 @@ var slides = [
     if (el && !document.body.classList.contains('detail-on')) lastY = window.scrollY;
     document.body.classList.toggle('detail-on', !!el);
   }
+  var prefillApt = '', prefillDeal = false;
   function route() {
     var m = location.hash.match(/^#\/item\/(\d+)/), it = m && L.filter(function (x) { return x.id === +m[1]; })[0];
     var was = document.body.classList.contains('detail-on');
@@ -1360,7 +1372,16 @@ var slides = [
       setView(request); document.title = (buy ? '찾는 집 조건 남기기' : '매물의뢰 / 접수') + ' | 캐슬킹부동산'; window.scrollTo(0, 0);
       document.getElementById('rqTitle').textContent = buy ? '찾는 집 조건 남기기' : '매물의뢰 / 접수';
       if (buy) {
-        var r = document.querySelector('#rqForm input[name="who"][value^="매수 문의"]'); if (r) r.checked = true;
+        var qs = {}; (location.hash.split('?')[1] || '').split('&').forEach(function (kv) { var p = kv.split('='); if (p[0]) qs[p[0]] = decodeURIComponent(p[1] || ''); });
+        var rent = qs.deal === '전세' || qs.deal === '월세';
+        var r = document.querySelector('#rqForm input[name="who"][value^="' + (rent ? '임차 문의' : '매수 문의') + '"]'); if (r) r.checked = true;
+        var dr = qs.deal && document.querySelector('#rqForm input[name="deal"][value="' + qs.deal + '"]');
+        if (dr) dr.checked = true; else if (prefillDeal) [].forEach.call(document.querySelectorAll('#rqForm input[name="deal"]'), function (x) { x.checked = false; });
+        prefillDeal = !!dr;
+        var ad = document.getElementById('rqAddr');
+        if (!ad.value || ad.value === prefillApt) ad.value = qs.apt || '';
+        prefillApt = qs.apt || '';
+        if (window.track && (qs.deal || qs.apt)) window.track('seek_prefill', { deal: qs.deal || '', apt: qs.apt || '' });
         var d = document.querySelector('#rqForm details'); if (d) d.open = true;
         document.getElementById('rqAddr').placeholder = '예) 롯데캐슬 SKY-L65 또는 청량리역 근처 30평대';
         document.getElementById('rqPrice').placeholder = '예) 매매 15억 이하 / 전세 8억 / 보증금 1억 월 200 이하';
