@@ -3941,9 +3941,15 @@ window.LISTINGS = [
   "kind": "오피스텔",
   "info": [],
   "plan": "images/listings/plan-fd65d93cdb.jpg",
-  "photos": [],
-  "exact": false,
-  "img": "images/listings/plan-fd65d93cdb.jpg",
-  "imgKind": "plan"
+  "photos": [
+   "images/listings/photo-w3-bddfddedc8.jpg",
+   "images/listings/photo-w3-f0b42b7b3c.jpg",
+   "images/listings/photo-w3-e91268f02c.jpg",
+   "images/listings/photo-w3-aec0803949.jpg",
+   "images/listings/photo-w3-b1067e24c8.jpg"
+  ],
+  "exact": true,
+  "img": "images/listings/photo-w3-bddfddedc8.jpg",
+  "imgKind": "photo"
  }
 ];
