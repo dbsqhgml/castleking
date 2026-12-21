@@ -462,7 +462,8 @@
   /* 전화번호 창 */
   .callbox { position: fixed; inset: 0; z-index: 200; background: rgba(27,42,71,.55); display: grid; place-items: center; padding: 20px; }
   .callbox[hidden] { display: none; }
-  .callbox .card { background: #fff; width: 100%; max-width: 360px; padding: 34px 30px 26px; text-align: center; position: relative; box-shadow: 0 20px 60px rgba(0,0,0,.25); }
+  /* 안쪽 상자는 .card 가 아닌 .cbox: 첫 화면 사진 카드(.card) 꾸밈이 덮어씌워져 번호가 안 눌리던 문제 */
+  .callbox .cbox { background: #fff; width: 100%; max-width: 360px; padding: 34px 30px 26px; text-align: center; position: relative; box-shadow: 0 20px 60px rgba(0,0,0,.25); }
   .callbox small { font-size: 11px; letter-spacing: .2em; color: var(--gold); }
   .callbox h3 { font-size: 19px; margin: 6px 0 20px; letter-spacing: -.02em; }
   .callbox .num { display: block; font-size: 27px; font-weight: 700; letter-spacing: .01em; color: var(--ink); padding: 12px 0; border-top: 1px solid var(--line); }
@@ -1048,7 +1049,7 @@
 </footer>
 
 <div class="callbox" id="callbox" hidden role="dialog" aria-modal="true" aria-labelledby="callTitle">
-  <div class="card">
+  <div class="cbox">
     <button type="button" class="x" id="callClose" aria-label="닫기">&times;</button>
     <small>CONTACT</small>
     <h3 id="callTitle">청량리 캐슬킹부동산</h3>

@@ -82,11 +82,15 @@ h2{font-family:var(--display);font-size:17px;font-weight:700;letter-spacing:-.02
   h1{font-size:24px}
 }
 @media (max-width:420px){.row{grid-template-columns:minmax(0,1fr)}}
+.crumb{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--mute)}
+.crumb a{color:var(--mute);text-decoration:none}
+.crumb a:hover{color:var(--ink);text-decoration:underline}
 </style>
 <script src="/analytics.js" defer></script>
 </head>
 <body>
 <div class="wrap">
+  <nav class="crumb"><a href="/">&#8592; 홈페이지</a><span>·</span><a href="/calc/">계산기 목록</a></nav>
   <header>
     <div class="eyebrow">CHEONGNYANGNI REAL ESTATE</div>
     <h1>양도소득세 계산기</h1>
