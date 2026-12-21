@@ -1186,7 +1186,9 @@ var slides = [
 /* ---------- 매물 목록 ---------- */
 (function () {
   var L = window.LISTINGS || [], grid = document.getElementById('grid'), tabs = document.getElementById('tabs'), more = document.getElementById('moreBtn');
-  var TABS = [['all', '전체'], ['l65', '롯데캐슬 SKY-L65'], ['suzain', '한양수자인 그라시엘'], ['thefirst', '힐스테이트 더퍼스트'], ['harrington', '해링턴플레이스'], ['biz', '상가 · 사무실'], ['etc', '기타 단지']];
+  var TABS = [['all', '전체'], ['l65', '롯데캐슬 SKY-L65 (아파트)'], ['l65ot', '롯데캐슬 SKY-L65 (오피스텔)'], ['suzain', '한양수자인 그라시엘'], ['thefirst', '힐스테이트 더퍼스트 (오피스텔)'], ['harrington', '해링턴플레이스'], ['biz', '상가 · 사무실'], ['etc', '기타 단지']];
+  /* 롯데캐슬은 아파트 · 오피스텔을 따로 보여 준다 (데이터는 같은 단지 l65) */
+  function inTab(x, t) { return t === 'all' || (t === 'l65' ? x.tab === 'l65' && x.kind !== '오피스텔' : t === 'l65ot' ? x.tab === 'l65' && x.kind === '오피스텔' : x.tab === t); }
   var cur = 'all', deal = 'all', shown = 6, STEP = 6, deals = document.getElementById('deals');
   var DEALS = [['all', '전체'], ['매매', '매매'], ['전세', '전세'], ['월세', '월세']];
   function esc(v) { return String(v).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -1250,7 +1252,7 @@ var slides = [
     if (AR.value) { var lo = +AR.value.split('-')[0], hi = +AR.value.split('-')[1], e = parseFloat(x.exSqm) || 0; if (e < lo || e >= hi) return false; }
     return true;
   }
-  function pick(tab, dl) { return (tab === 'all' ? MIX : L).filter(function (x) { return (tab === 'all' || x.tab === tab) && (dl === 'all' || x.deal === dl) && extra(x, dl); }); }
+  function pick(tab, dl) { return (tab === 'all' ? MIX : L).filter(function (x) { return inTab(x, tab) && (dl === 'all' || x.deal === dl) && extra(x, dl); }); }
   var DORD = { '매매': 0, '전세': 1, '월세': 2 };
   function list() {
     var a = pick(cur, deal).slice(), k = SO.value;
@@ -1269,7 +1271,7 @@ var slides = [
     [].forEach.call(tabs.children, function (b) { var k = pick(b.dataset.tab, deal).length; b.querySelector('sup').textContent = k; b.style.display = k || b.dataset.tab === cur ? '' : 'none'; });
   }
   /* 찾는 집 조건 남기기: 지금 고른 단지 · 거래 방식을 양식에 미리 채우도록 넘긴다 */
-  var APT = { l65: '롯데캐슬 SKY-L65', suzain: '한양수자인 그라시엘', thefirst: '힐스테이트 청량리 더퍼스트', harrington: '해링턴플레이스', biz: '청량리역 상가 · 사무실' };
+  var APT = { l65: '롯데캐슬 SKY-L65', l65ot: '롯데캐슬 SKY-L65 오피스텔', suzain: '한양수자인 그라시엘', thefirst: '힐스테이트 청량리 더퍼스트', harrington: '해링턴플레이스', biz: '청량리역 상가 · 사무실' };
   function seekHref() {
     var h = '#/request?type=buy';
     if (deal !== 'all') h += '&deal=' + encodeURIComponent(deal);
@@ -1286,7 +1288,7 @@ var slides = [
     more.textContent = '매물 더 보기 (' + Math.min(shown, a.length) + ' / ' + a.length + ')';
   }
   TABS.forEach(function (t) {
-    var n = t[0] === 'all' ? L.length : L.filter(function (x) { return x.tab === t[0]; }).length;
+    var n = t[0] === 'all' ? L.length : L.filter(function (x) { return inTab(x, t[0]); }).length;
     if (!n) return;
     var b = document.createElement('button');
     b.innerHTML = t[1] + '<sup>' + n + '</sup>'; b.dataset.tab = t[0];
