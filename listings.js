@@ -143,11 +143,11 @@ window.LISTINGS = [
    "버스 환승센터 약 60개 노선",
    "롯데백화점 · 마트 · 시네마 도보 5분"
   ],
-  "plan": null,
+  "plan": "images/listings/plan-9154a8136e.jpg",
   "photos": [],
   "exact": false,
-  "img": null,
-  "imgKind": null
+  "img": "images/listings/plan-9154a8136e.jpg",
+  "imgKind": "plan"
  },
  {
   "deal": "매매",
@@ -217,11 +217,11 @@ window.LISTINGS = [
    "버스 환승센터 약 60개 노선",
    "롯데백화점 · 마트 · 시네마 도보 5분"
   ],
-  "plan": null,
+  "plan": "images/listings/plan-9154a8136e.jpg",
   "photos": [],
   "exact": false,
-  "img": null,
-  "imgKind": null
+  "img": "images/listings/plan-9154a8136e.jpg",
+  "imgKind": "plan"
  },
  {
   "deal": "매매",
@@ -254,11 +254,11 @@ window.LISTINGS = [
    "버스 환승센터 약 60개 노선",
    "롯데백화점 · 마트 · 시네마 도보 5분"
   ],
-  "plan": null,
+  "plan": "images/listings/plan-9154a8136e.jpg",
   "photos": [],
   "exact": false,
-  "img": null,
-  "imgKind": null
+  "img": "images/listings/plan-9154a8136e.jpg",
+  "imgKind": "plan"
  },
  {
   "deal": "매매",
@@ -365,11 +365,11 @@ window.LISTINGS = [
    "버스 환승센터 약 60개 노선",
    "롯데백화점 · 마트 · 시네마 도보 5분"
   ],
-  "plan": null,
+  "plan": "images/listings/plan-9154a8136e.jpg",
   "photos": [],
   "exact": false,
-  "img": null,
-  "imgKind": null
+  "img": "images/listings/plan-9154a8136e.jpg",
+  "imgKind": "plan"
  },
  {
   "deal": "매매",
@@ -402,11 +402,11 @@ window.LISTINGS = [
    "버스 환승센터 약 60개 노선",
    "롯데백화점 · 마트 · 시네마 도보 5분"
   ],
-  "plan": null,
+  "plan": "images/listings/plan-9154a8136e.jpg",
   "photos": [],
   "exact": false,
-  "img": null,
-  "imgKind": null
+  "img": "images/listings/plan-9154a8136e.jpg",
+  "imgKind": "plan"
  },
  {
   "deal": "매매",
@@ -560,11 +560,11 @@ window.LISTINGS = [
    "버스 환승센터 약 60개 노선",
    "롯데백화점 · 마트 · 시네마 도보 5분"
   ],
-  "plan": null,
+  "plan": "images/listings/plan-9154a8136e.jpg",
   "photos": [],
   "exact": false,
-  "img": null,
-  "imgKind": null
+  "img": "images/listings/plan-9154a8136e.jpg",
+  "imgKind": "plan"
  },
  {
   "deal": "매매",
