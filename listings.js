@@ -805,7 +805,7 @@ window.LISTINGS = [
   "exSqm": "24.06",
   "naver": "2667332110",
   "movein": "27년 2월 입주가능",
-  "jeonip": "",
+  "jeonip": "가능",
   "fee": "월 평균 20~25만원",
   "built": "2023.07.12",
   "parking": "총 312대 · 세대당 0.59대",
@@ -821,10 +821,17 @@ window.LISTINGS = [
    "롯데백화점 · 마트 · 시네마 도보 3분"
   ],
   "plan": "images/listings/plan-a27eb4167b.jpg",
-  "photos": [],
-  "exact": false,
-  "img": "images/listings/plan-a27eb4167b.jpg",
-  "imgKind": "plan"
+  "photos": [
+   "images/listings/photo-w3-a0278fb3de.jpg",
+   "images/listings/photo-w3-c912e8fcd2.jpg",
+   "images/listings/photo-w3-0e237d4a86.jpg",
+   "images/listings/photo-w3-a4c8231b43.jpg",
+   "images/listings/photo-w3-f70804f4f9.jpg",
+   "images/listings/photo-w3-bbeac92211.jpg"
+  ],
+  "exact": true,
+  "img": "images/listings/photo-w3-a0278fb3de.jpg",
+  "imgKind": "photo"
  },
  {
   "deal": "매매",
