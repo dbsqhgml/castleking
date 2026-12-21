@@ -3897,10 +3897,22 @@ window.LISTINGS = [
   "kind": "오피스텔",
   "info": [],
   "plan": "images/listings/plan-1d09066735.jpg",
-  "photos": [],
-  "exact": false,
-  "img": "images/listings/plan-1d09066735.jpg",
-  "imgKind": "plan"
+  "photos": [
+   "images/listings/photo-w3-4c9a85b8c1.jpg",
+   "images/listings/photo-w3-1f25192f5b.jpg",
+   "images/listings/photo-w3-76d24d9177.jpg",
+   "images/listings/photo-w3-2a054d0c04.jpg",
+   "images/listings/photo-w3-65c7acac94.jpg",
+   "images/listings/photo-w3-85c72003e5.jpg",
+   "images/listings/photo-w3-4ee1624547.jpg",
+   "images/listings/photo-w3-8cc650366c.jpg",
+   "images/listings/photo-w3-c3d4dafb5b.jpg",
+   "images/listings/photo-w3-67bd8fd198.jpg",
+   "images/listings/photo-w3-d3ddf42155.jpg"
+  ],
+  "exact": true,
+  "img": "images/listings/photo-w3-4c9a85b8c1.jpg",
+  "imgKind": "photo"
  },
  {
   "deal": "매매",
