@@ -699,10 +699,19 @@ window.LISTINGS = [
    "롯데백화점 · 마트 · 시네마 도보 5분"
   ],
   "plan": "images/listings/plan-1987f4835a.jpg",
-  "photos": [],
-  "exact": false,
-  "img": "images/listings/plan-1987f4835a.jpg",
-  "imgKind": "plan"
+  "photos": [
+   "images/listings/photo-d9bd60a3a4.jpg",
+   "images/listings/photo-5fb7e553ed.jpg",
+   "images/listings/photo-1bdce3c8ad.jpg",
+   "images/listings/photo-5a8d8ce303.jpg",
+   "images/listings/photo-2b6a8ab05b.jpg",
+   "images/listings/photo-3cc8f47954.jpg",
+   "images/listings/photo-d2d0bd1a35.jpg",
+   "images/listings/photo-955edbe455.jpg"
+  ],
+  "exact": true,
+  "img": "images/listings/photo-d9bd60a3a4.jpg",
+  "imgKind": "photo"
  },
  {
   "deal": "매매",
