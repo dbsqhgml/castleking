@@ -1338,9 +1338,9 @@ var slides = [
       ? ''
       : '※ 실내 사진은 같은 단지(가능한 경우 같은 동 · 비슷한 층)의 세대를 촬영한 참고 사진으로, 해당 매물과 마감 · 조망 · 구조가 다를 수 있습니다.';
     var cls = it.deal === '전세' ? 'jeonse' : it.deal === '월세' ? 'rent' : 'sale', f = it.floor.split(' / ');
-    var spec = [['소재지', it.addr || '-', 1], ['매물종류', it.kind], ['단지', it.name, 1], ['해당동 / 해당층', (it.dong ? it.dong + ' / ' : '') + f[0]], ['총층', (f[1] || '-').replace('총 ', '')],
+    var spec = [['소재지', it.addr || '-', 1], ['매물종류', it.use ? it.use + ' · ' + it.kind : it.kind], ['단지', it.name, 1], ['해당동 / 해당층', (it.dong ? it.dong + ' / ' : '') + f[0]], ['총층', (f[1] || '-').replace('총 ', '')],
       [it.areaLabel + '면적', sup(it)], ['전용면적', exA(it)],
-      ['방', it.rooms ? it.rooms + '개' : '-'], ['욕실', it.baths ? it.baths + '개' : '-'], ['방향', it.dir ? dirTxt(it) : '-'], ['거래', it.deal + (it.urgent ? ' (급매)' : '')],
+      ['방', it.rooms ? it.rooms + '개' : '-'], (it.toilet ? ['화장실', it.toilet] : ['욕실', it.baths ? it.baths + '개' : '-']), ['방향', it.dir ? dirTxt(it) : '-'], ['거래', it.deal + (it.urgent ? ' (급매)' : '')],
       ['입주가능일', it.movein || '전화 문의']].concat(it.kind === '오피스텔' ? [['전입신고', it.jeonip === '가능' ? '가능' : it.jeonip === '불가' ? '불가 (사업자용)' : '전화 문의']] : []).concat([['관리비', it.fee || '전화 문의'], ['사용승인일', it.built || '-'], ['주차', it.parking || '-']]);
     var mv = (it.movein || '').replace(/\s*\(.*\)\s*$/, '');
     document.getElementById('dSum').innerHTML = '<p class="eb">' + esc(it.kind) + ' · 매물번호 ' + it.id + '</p>'
