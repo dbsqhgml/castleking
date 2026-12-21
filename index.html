@@ -217,7 +217,11 @@
   .seek { text-align: center; margin-top: 26px; font-size: 15px; color: var(--ink-soft); }
   .seek a { display: inline-block; margin-left: 8px; font-weight: 700; color: var(--ink); border-bottom: 1.5px solid var(--gold); padding-bottom: 1px; }
   /* 상호가 길어 좁은 PC 화면에서는 두 줄로 쌓고 메뉴 간격을 줄인다 */
+  @media (max-width: 1390px) { .menu { gap: 18px; } }
+  @media (max-width: 1230px) { .menu { gap: 15px; } }
   @media (max-width: 1200px) { .brand .bn { display: flex; flex-direction: column; line-height: 1.15; } .brand .bn small { margin-top: 2px; } .menu { gap: 22px; } }
+  @media (max-width: 1080px) { .menu { gap: 17px; } }
+  @media (max-width: 1000px) { .menu { gap: 12px; } }
   .philo .quote p.sub { margin-top: 24px; margin-left: auto; max-width: 440px; font-size: 15px; color: var(--ink-soft); }
 
   /* Split rows (About / Location) */
@@ -662,6 +666,8 @@
       <a href="#sell">내 집 내놓기</a>
       <a href="#about">부동산 소개</a>
       <a href="#blog">청량리 소식지</a>
+      <a href="calc/fund/">자금 계산기</a>
+      <a href="calc/tax/">양도세 계산기</a>
       <a href="#location">오시는 길</a>
     </nav>
     <a href="tel:010-2660-8120" class="btn hcall" data-call><span class="w">상담 문의</span><span class="n">상담 010-2660-8120</span></a>
@@ -1041,6 +1047,8 @@
           <li><a href="#about">부동산 소개</a></li>
           <li><a href="#blog">청량리 소식지</a></li>
           <li><a href="#location">오시는 길</a></li>
+          <li><a href="calc/fund/">필요 자금 계산기</a></li>
+          <li><a href="calc/tax/">양도소득세 계산기</a></li>
         </ul>
       </div>
       <div>
