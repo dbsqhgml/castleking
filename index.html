@@ -1214,7 +1214,7 @@ var slides = [
     var sa = '<div><dt>' + it.areaLabel + '면적</dt><dd>' + esc(sup(it)) + '</dd></div>', ea = '<div><dt>전용면적</dt><dd>' + exA(it) + '</dd></div>';
     var rows = (ot(it) ? ea + sa : sa + ea)
       + (it.rooms ? '<div><dt>방 / 욕실</dt><dd>' + it.rooms + '개 / ' + it.baths + '개</dd></div>' : '')
-      + '<div><dt>층 / 방향</dt><dd>' + esc(it.floor.split(' / ')[0]) + (it.dir ? ' · ' + esc(it.dir) : '') + '</dd></div>';
+      + '<div><dt>층 / 방향</dt><dd>' + esc(it.floor.split(' / ')[0]) + (it.dir ? ' · ' + esc(dirTxt(it)) : '') + '</dd></div>';
     return '<a class="item' + (it.img ? '' : ' noimg') + '" href="#/item/' + it.id + '">'
       + '<div class="top"><span class="badge ' + cls + '">' + it.deal + '</span><div class="price">' + price(it) + '</div>' + (it.jeonip === '가능' ? '<span class="jeon">전입가능</span>' : '') + '</div>'
       + ph + '<div class="body"><h4>' + esc(title) + '</h4>'
@@ -1244,6 +1244,8 @@ var slides = [
   /* 84m2 · 84m² · 84제곱미터 · 84타입 · 84형 은 모두 84㎡로 본다. 3815번 · #3815 는 매물번호 3815 */
   function norm(v) { return String(v || '').toLowerCase().replace(/[\s·\-]/g, '').replace(/(\d)(m2|m²|제곱미터|타입|형)/g, '$1㎡').replace(/^#|번$/g, ''); }
   function area(v, pre) { var n = Math.floor(parseFloat(v)); return n ? [pre + n + '㎡', n + '㎡', v + '㎡'].join(' ') : ''; }
+  // 방향은 기준(주거: 거실, 상가 · 사무실: 주된 출입구)과 함께 표시 (표시·광고 명시사항 세부기준 제6조제12호)
+  function dirTxt(x) { return x.dir + ' (' + (x.dirBase || (x.tab === 'biz' ? '주된 출입구 기준' : '거실 기준')) + ')'; }
   function hay(x) { return norm([x.id, '매물번호' + x.id, area(x.exSqm, '전용'), area(x.sqm, x.areaLabel), x.py ? x.py + '평' : '', x.exPy ? '전용' + x.exPy + '평' : '', x.name, x.dong, x.kind, x.deal, x.dir, x.movein, x.floor, x.urgent ? '급매' : '', x.jeonip === '가능' ? '전입가능 전입' : '', x.rooms ? '방' + x.rooms : '', x.rooms === 1 ? '원룸' : x.rooms === 2 ? '투룸' : x.rooms === 3 ? '쓰리룸' : ''].join(' ')); }
   function extra(x, dl) {
     var q = norm(Q.value);
@@ -1336,9 +1338,9 @@ var slides = [
       ? ''
       : '※ 실내 사진은 같은 단지(가능한 경우 같은 동 · 비슷한 층)의 세대를 촬영한 참고 사진으로, 해당 매물과 마감 · 조망 · 구조가 다를 수 있습니다.';
     var cls = it.deal === '전세' ? 'jeonse' : it.deal === '월세' ? 'rent' : 'sale', f = it.floor.split(' / ');
-    var spec = [['매물종류', it.kind], ['단지', it.name, 1], ['해당동 / 해당층', (it.dong ? it.dong + ' / ' : '') + f[0]], ['총층', (f[1] || '-').replace('총 ', '')],
+    var spec = [['소재지', it.addr || '-', 1], ['매물종류', it.kind], ['단지', it.name, 1], ['해당동 / 해당층', (it.dong ? it.dong + ' / ' : '') + f[0]], ['총층', (f[1] || '-').replace('총 ', '')],
       [it.areaLabel + '면적', sup(it)], ['전용면적', exA(it)],
-      ['방', it.rooms ? it.rooms + '개' : '-'], ['욕실', it.baths ? it.baths + '개' : '-'], ['방향', it.dir || '-'], ['거래', it.deal + (it.urgent ? ' (급매)' : '')],
+      ['방', it.rooms ? it.rooms + '개' : '-'], ['욕실', it.baths ? it.baths + '개' : '-'], ['방향', it.dir ? dirTxt(it) : '-'], ['거래', it.deal + (it.urgent ? ' (급매)' : '')],
       ['입주가능일', it.movein || '전화 문의']].concat(it.kind === '오피스텔' ? [['전입신고', it.jeonip === '가능' ? '가능' : it.jeonip === '불가' ? '불가 (사업자용)' : '전화 문의']] : []).concat([['관리비', it.fee || '전화 문의'], ['사용승인일', it.built || '-'], ['주차', it.parking || '-']]);
     var mv = (it.movein || '').replace(/\s*\(.*\)\s*$/, '');
     document.getElementById('dSum').innerHTML = '<p class="eb">' + esc(it.kind) + ' · 매물번호 ' + it.id + '</p>'
@@ -1346,7 +1348,7 @@ var slides = [
       + '<div class="row1"><span class="badge ' + cls + '">' + it.deal + '</span><div class="dprice2">' + price(it) + '</div>' + (it.urgent ? '<span class="hot">급매</span>' : '') + (it.jeonip === '가능' ? '<span class="jeon">전입가능</span>' : '') + '</div>'
       + '<div class="facts"><span><b>전용</b>' + exA(it) + '</span>'
       + (it.rooms ? '<span><b>방 / 욕실</b>' + it.rooms + '개 / ' + it.baths + '개</span>' : '')
-      + '<span><b>층 / 방향</b>' + esc(f[0]) + (it.dir ? ' · ' + esc(it.dir) : '') + '</span>'
+      + '<span><b>층 / 방향</b>' + esc(f[0]) + (it.dir ? ' · ' + esc(dirTxt(it)) : '') + '</span>'
       + '<span class="mv"><b>입주</b>' + (mv ? esc(mv) : '전화 문의') + '</span></div>';
     detail.classList.toggle('nophoto', !it.photos.length);
     document.getElementById('dInfo').innerHTML = '<dl class="dspec">' + spec.map(function (r) { return '<div' + (r[2] ? ' class="w2"' : '') + '><dt>' + r[0] + '</dt><dd>' + esc(r[1]) + '</dd></div>'; }).join('') + '</dl>'
