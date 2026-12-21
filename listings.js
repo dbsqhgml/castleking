@@ -3931,7 +3931,7 @@ window.LISTINGS = [
   "dir": "남동향",
   "exSqm": "18.43",
   "naver": "2664352441",
-  "movein": "",
+  "movein": "27년 1월 하순",
   "jeonip": "가능",
   "fee": "월 약 20만원",
   "built": "2023.10.27",
