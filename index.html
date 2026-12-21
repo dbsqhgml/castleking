@@ -213,6 +213,12 @@
   @media (max-width: 1180px) { .philo .quote p.sub { padding-right: 64px; } }
   .menu a { white-space: nowrap; }
   .hcall .w { display: none; } .hcall .n { display: inline; }
+  .hact { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+  .hblog { display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px; border: 1px solid var(--line); border-radius: 6px; font-size: 14px; font-weight: 500; white-space: nowrap; transition: border-color .2s; }
+  .hblog b { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 4px; background: #03c75a; color: #fff; font-size: 11px; font-weight: 800; }
+  .hblog:hover { border-color: #03c75a; }
+  @media (max-width: 600px) { .hact { gap: 6px; } .hblog { height: 38px; padding: 0 9px; gap: 4px; font-size: 13px; } .hblog b { width: 16px; height: 16px; font-size: 10px; } .hcall { height: 38px; padding: 0 12px !important; font-size: 13px !important; } }
+  @media (max-width: 400px) { .hact { gap: 4px; } .hblog { height: 34px; padding: 0 7px; gap: 3px; font-size: 12px; } .hblog b { width: 14px; height: 14px; font-size: 9px; } .hcall { padding: 0 8px !important; height: 34px; font-size: 12px !important; } .brand { gap: 5px; } .brand svg { width: 20px; } .brand .bn { font-size: 13.5px; } .brand .bn small { font-size: 10px; } .burger { width: 28px; } .wrap.nav { padding-left: 10px; padding-right: 10px; gap: 4px; } }
   @media (max-width: 1200px) { .hcall .w { display: inline; } .hcall .n { display: none; } }
   .seek { text-align: center; margin-top: 26px; font-size: 15px; color: var(--ink-soft); }
   .seek a { display: inline-block; margin-left: 8px; font-weight: 700; color: var(--ink); border-bottom: 1.5px solid var(--gold); padding-bottom: 1px; }
@@ -465,12 +471,6 @@
   .callbox .x { position: absolute; top: 8px; right: 10px; background: none; border: 0; font-size: 26px; line-height: 1; color: var(--muted); cursor: pointer; padding: 6px; }
 
   /* Fields */
-  .fields { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); margin-top: 64px; }
-  .field { padding: 38px 28px 40px 0; border-bottom: 1px solid var(--line); }
-  .field + .field { padding-left: 28px; border-left: 1px solid var(--line); }
-  .field .no { font-family: "Cormorant Garamond", serif; font-size: 22px; color: var(--gold); }
-  .field h4 { font-size: 21px; font-weight: 700; letter-spacing: -.03em; margin: 10px 0 10px; }
-  .field p { font-size: 14px; color: var(--ink-soft); }
 
   /* Location */
   .info { margin-top: 30px; }
@@ -589,8 +589,6 @@
     .ltools select { flex: 1 1 calc(33% - 8px); font-size: 13.5px; padding: 10px 8px; }
     .ltools .lq { flex-basis: 100%; }
     .tabs button { font-size: 14.5px; }
-    .fields { grid-template-columns: 1fr 1fr; }
-    .field:nth-child(3) { padding-left: 0; border-left: 0; }
     .foot { grid-template-columns: 1fr 1fr; }
     .foot > div:first-child { grid-column: 1 / -1; }
     .quick { right: 14px; bottom: 16px; gap: 10px; }
@@ -603,14 +601,12 @@
     .nav .btn { padding: 8px 12px; font-size: 13px; }
     .menu { padding: 8px 20px 18px; }
     .cols { grid-template-columns: 1fr; gap: 22px; }
-    .fields { grid-template-columns: 1fr; }
     .grid { grid-template-columns: 1fr; }
     .item .ph { order: -1; }
     .item .top { padding-bottom: 0; }
     .item .body { padding-top: 10px; }
     .listings .head h2 { font-size: 29px; }
     .listings { padding-top: 30px; }
-    .field, .field + .field { padding: 28px 0; border-left: 0; }
     /* 모바일 첫 화면: 사진 한 장이 화면을 꽉 채운다 */
     .hero { padding: 0; }
     .pitch { position: absolute; top: 0; left: 0; right: 0; z-index: 4; padding: 26px 20px 60px; color: #fff; pointer-events: none;
@@ -664,13 +660,13 @@
       <a href="#listings">매물</a>
       <a href="#signature">대표 단지</a>
       <a href="#sell">내 집 내놓기</a>
-      <a href="#about">부동산 소개</a>
-      <a href="#blog">청량리 소식지</a>
-      <a href="calc/fund/">자금 계산기</a>
-      <a href="calc/tax/">양도세 계산기</a>
+      <a href="calc/">계산기</a>
       <a href="#location">오시는 길</a>
     </nav>
+    <div class="hact">
+    <a href="https://blog.naver.com/sky65_" class="hblog" target="_blank" rel="noopener" aria-label="네이버 블로그 (새 창)"><b>N</b><span>블로그</span></a>
     <a href="tel:010-2660-8120" class="btn hcall" data-call><span class="w">상담 문의</span><span class="n">상담 010-2660-8120</span></a>
+    </div>
     <button class="burger" id="burger" aria-label="메뉴 열기"><span></span><span></span><span></span></button>
   </div>
 </header>
@@ -751,20 +747,6 @@
   </section>
 
   <!-- 중개 분야 -->
-  <section class="bg-beige" id="fields">
-    <div class="wrap">
-      <div class="reveal">
-        <p class="eyebrow">SERVICE</p>
-        <h2>중개 분야</h2>
-      </div>
-      <div class="fields reveal">
-        <div class="field"><span class="no">01</span><h4>신축 아파트</h4><p>청량리역 주상복합 신축 단지의 매매 · 전세 · 월세를 동·향·층별로 안내합니다.</p></div>
-        <div class="field"><span class="no">02</span><h4>오피스텔</h4><p>실거주와 임대 수익 모두를 고려해 평면과 조건을 비교해 드립니다.</p></div>
-        <div class="field"><span class="no">03</span><h4>상가</h4><p>단지 내 상가와 일반 상가의 입지 · 동선 · 업종을 함께 살펴봅니다.</p></div>
-        <div class="field"><span class="no">04</span><h4>사무실</h4><p>청량리역 인근 중소형 사무실을 규모와 용도에 맞게 찾아 드립니다.</p></div>
-      </div>
-    </div>
-  </section>
 
   <!-- 내 집 내놓기 -->
   <section class="sell" id="sell">
@@ -1135,8 +1117,21 @@ var slides = [
     b.onclick = function () { go(n + i); auto(); }; dots.appendChild(b);
   });
   function dims() { var W = stage.clientWidth; return window.innerWidth <= 520 ? { w: W, a: W, g: 0 } : window.innerWidth <= 960 ? { w: 236, a: 280, g: 14 } : { w: 272, a: 320, g: 20 }; }
+  /* 휴대폰: 위 문구(pitch)와 사진 위 단지 이름(cap)이 겹치지 않게 사진 높이를 늘리고,
+     카드 폭을 실제 화면 폭에 맞춘다 (글자 크게 보기를 켠 휴대폰에서도) */
+  var pitchEl = document.querySelector('.pitch');
+  function fit() {
+    var mob = window.innerWidth <= 520, W = stage.clientWidth;
+    cards.forEach(function (c) { c.style.width = mob ? W + 'px' : ''; });
+    if (!mob || !pitchEl) { stage.style.minHeight = ''; return; }
+    var capH = 0;
+    cards.forEach(function (c) { var cp = c.querySelector('.cap'); if (cp) capH = Math.max(capH, cp.offsetHeight); });
+    var capBottom = parseFloat(getComputedStyle(cards[0].querySelector('.cap') || cards[0]).bottom) || 96;
+    stage.style.minHeight = Math.ceil(pitchEl.offsetHeight + capH + capBottom + 12) + 'px';
+  }
   function place(jump) {
     var d = dims();
+    if (jump) fit();
     if (jump) track.classList.add('jump');
     cards.forEach(function (c, i) { c.classList.toggle('active', i === cur); });
     [].forEach.call(dots.children, function (b, i) { var on = i === cur % n; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
@@ -1173,6 +1168,7 @@ var slides = [
   });
   window.addEventListener('resize', function () { place(true); });
   window.addEventListener('load', function () { place(true); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { place(true); });
   place(true);
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { paused = true; pb.innerHTML = '&#9654;'; pb.setAttribute('aria-pressed', true); } else auto();
 })();
