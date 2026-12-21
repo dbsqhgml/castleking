@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>양도소득세 계산기 | 청량리 캐슬킹부동산</title>
+<meta name="description" content="판 가격과 산 가격, 보유·거주 기간을 넣으면 양도소득세와 지방소득세, 세금 내고 남는 차익을 계산합니다. 청량리 캐슬킹부동산 공인중개사사무소.">
+<link rel="canonical" href="https://castleking.co.kr/calc/tax/">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&display=swap">
+<style>
+/* layout: 왼쪽에 입력, 오른쪽에 결과 요약이 붙어 따라오는 2단. 좁은 화면에서는 결과가 위로 올라가는 1단. */
+:root{
+  --green:#173328; --green-deep:#10261d; --gold:#b8892f; --gold-soft:#d8b064;
+  --bg:#f4f6f4; --surface:#ffffff; --line:#dbe2dd; --ink:#1d2421; --mute:#66716b;
+  --on-green:#ffffff; --on-green-mute:#c9d3cd;
+  --display:"Noto Serif KR","Nanum Myeongjo",serif;
+  --body:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --green:#1d4435; --green-deep:#143024; --gold:#d8b064; --gold-soft:#d8b064;
+    --bg:#0f1512; --surface:#18211c; --line:#2c3a33; --ink:#e9eeeb; --mute:#9aa8a0;
+    --on-green:#ffffff; --on-green-mute:#c3d0c8; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --green:#1d4435; --green-deep:#143024; --gold:#d8b064; --gold-soft:#d8b064;
+  --bg:#0f1512; --surface:#18211c; --line:#2c3a33; --ink:#e9eeeb; --mute:#9aa8a0;
+  --on-green:#ffffff; --on-green-mute:#c3d0c8; color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55;font-variant-numeric:tabular-nums}
+.wrap{max-width:980px;margin:0 auto;padding:28px 16px 40px;display:flex;flex-direction:column;gap:20px}
+header{display:flex;flex-direction:column;gap:6px}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:.16em;color:var(--gold)}
+h1{font-family:var(--display);font-weight:700;font-size:28px;letter-spacing:-.02em;text-wrap:balance}
+.lead{color:var(--mute);max-width:60ch}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:20px;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--green);padding:20px;display:flex;flex-direction:column;gap:18px}
+h2{font-family:var(--display);font-size:17px;font-weight:700;letter-spacing:-.02em}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label,.legend{font-size:13px;font-weight:600}
+.hint{font-size:12px;color:var(--mute)}
+.inp{display:flex;align-items:center;border:1px solid var(--line);background:var(--bg)}
+.inp:focus-within{outline:2px solid var(--gold);outline-offset:1px}
+.inp input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:inherit;font-size:16px;font-weight:600;padding:10px 12px;text-align:right}
+.inp input:focus{outline:none}
+.inp span{padding:0 12px 0 0;color:var(--mute);font-size:13px;white-space:nowrap}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.seg{display:flex;border:1px solid var(--line)}
+.seg button{flex:1;border:0;background:var(--bg);color:var(--mute);font:inherit;font-size:13px;font-weight:600;padding:9px 6px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--green);color:var(--on-green)}
+.seg button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.check{display:flex;gap:8px;align-items:center;font-size:13px}
+.check input{width:16px;height:16px;accent-color:var(--green)}
+.result{position:sticky;top:16px;background:var(--green);color:var(--on-green);padding:22px 20px;display:flex;flex-direction:column;gap:16px}
+.result .k{font-size:12px;color:var(--on-green-mute)}
+.big{font-family:var(--display);font-size:30px;font-weight:700;letter-spacing:-.02em;color:var(--gold-soft);line-height:1.25}
+.bar{display:flex;height:10px;background:var(--green-deep);overflow:hidden}
+.bar i{display:block;height:100%}
+.bar .b1{background:var(--gold-soft)}.bar .b2{background:#ffffff;opacity:.55}
+.legendrow{display:flex;gap:14px;font-size:12px;color:var(--on-green-mute);flex-wrap:wrap}
+.legendrow b{display:inline-block;width:9px;height:9px;margin-right:5px}
+.list{display:flex;flex-direction:column;border-top:1px solid rgba(255,255,255,.18)}
+.list div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.18);font-size:14px}
+.list div span:first-child{color:var(--on-green-mute)}
+.list .sum span{color:var(--on-green)!important;font-weight:700}
+.month{background:var(--green-deep);padding:14px;display:flex;flex-direction:column;gap:2px}
+.month strong{font-size:22px;font-weight:700}
+.note{font-size:12.5px;color:var(--mute);display:flex;flex-direction:column;gap:6px;max-width:75ch}
+.contact{background:var(--surface);border:1px solid var(--line);padding:16px 20px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between}
+.contact strong{font-family:var(--display);font-size:16px}
+.contact a{color:var(--gold);font-weight:700;text-decoration:none}
+.contact a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (max-width:760px){
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .result{position:static;order:-1}
+  h1{font-size:24px}
+}
+@media (max-width:420px){.row{grid-template-columns:minmax(0,1fr)}}
+</style>
+<script src="/analytics.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">CHEONGNYANGNI REAL ESTATE</div>
+    <h1>양도소득세 계산기</h1>
+    <p class="lead">판 가격과 산 가격, 보유 기간을 넣으면 양도소득세와 지방소득세, 세금을 내고 남는 차익을 바로 계산합니다.</p>
+  </header>
+
+  <div class="grid">
+    <div style="display:flex;flex-direction:column;gap:20px">
+      <section class="panel">
+        <h2>매물 정보</h2>
+        <div class="field">
+          <div class="legend">매물 종류</div>
+          <div class="seg" role="group" aria-label="매물 종류">
+            <button type="button" id="tOne" aria-pressed="true">1세대 1주택</button>
+            <button type="button" id="tMulti" aria-pressed="false">그 외 주택</button>
+            <button type="button" id="tEtc" aria-pressed="false">오피스텔 · 상가 · 토지</button>
+          </div>
+          <div class="hint" id="typeHint"></div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="sell">양도가액 (판 가격)</label>
+            <div class="inp"><input id="sell" type="text" inputmode="numeric" value="200,000"><span>만원</span></div>
+            <div class="hint" id="sellK"></div>
+          </div>
+          <div class="field">
+            <label for="buy">취득가액 (산 가격)</label>
+            <div class="inp"><input id="buy" type="text" inputmode="numeric" value="120,000"><span>만원</span></div>
+            <div class="hint" id="buyK"></div>
+          </div>
+        </div>
+        <div class="field">
+          <label for="cost">필요경비</label>
+          <div class="inp"><input id="cost" type="text" inputmode="numeric" value="3,000"><span>만원</span></div>
+          <div class="hint">취득세, 중개보수, 법무사 비용, 샷시·확장 같은 공사비 등 증빙이 있는 비용</div>
+        </div>
+        <div class="field">
+          <div class="legend">명의</div>
+          <div class="seg" role="group" aria-label="명의">
+            <button type="button" id="own1" aria-pressed="true">단독 명의</button>
+            <button type="button" id="own2" aria-pressed="false">공동 명의 (2명, 절반씩)</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>보유 · 거주 기간</h2>
+        <div class="row">
+          <div class="field">
+            <label for="d1">취득일 (산 날)</label>
+            <div class="inp"><input id="d1" type="date" value="2020-12-16" style="text-align:left"></div>
+          </div>
+          <div class="field">
+            <label for="d2">양도일 (파는 날)</label>
+            <div class="inp"><input id="d2" type="date" value="2026-12-16" style="text-align:left"></div>
+          </div>
+        </div>
+        <div class="hint" id="holdK"></div>
+        <div class="field" id="liveField">
+          <label for="live">실제 거주한 기간</label>
+          <div class="inp"><input id="live" type="text" inputmode="numeric" value="6"><span>년</span></div>
+        </div>
+        <label class="check" for="needLive" id="needLiveRow"><input id="needLive" type="checkbox" checked> 취득 당시 조정대상지역이었음 (비과세에 2년 거주 필요)</label>
+        <div class="field" id="surField" hidden>
+          <div class="legend">조정대상지역 다주택 중과</div>
+          <div class="seg" role="group" aria-label="조정대상지역 다주택 중과">
+            <button type="button" id="sur0" aria-pressed="false">해당 없음</button>
+            <button type="button" id="sur20" aria-pressed="true">2주택</button>
+            <button type="button" id="sur30" aria-pressed="false">3주택 이상</button>
+          </div>
+          <div class="hint" id="surHint"></div>
+        </div>
+      </section>
+    </div>
+
+    <aside class="result" aria-live="polite">
+      <div>
+        <div class="k">내야 할 세금 (양도소득세 + 지방소득세)</div>
+        <div class="big" id="oTotal"></div>
+        <div class="k" id="oStatus"></div>
+      </div>
+      <div class="list">
+        <div><span>양도차익</span><span id="oGain"></span></div>
+        <div id="exRow"><span>비과세 금액 (12억원 이하분)</span><span id="oEx"></span></div>
+        <div><span id="oLtdK">장기보유특별공제</span><span id="oLtd"></span></div>
+        <div><span id="oBasicK">기본공제</span><span id="oBasic"></span></div>
+        <div class="sum"><span>과세표준</span><span id="oBase"></span></div>
+        <div><span>적용 세율</span><span id="oRate"></span></div>
+        <div><span>양도소득세</span><span id="oTax"></span></div>
+        <div><span>지방소득세 (10%)</span><span id="oLocal"></span></div>
+      </div>
+      <div class="month">
+        <span class="k">세금 내고 남는 차익</span>
+        <strong id="oNet"></strong>
+        <span class="k" id="oNetSub"></span>
+      </div>
+    </aside>
+  </div>
+
+  <div class="note">
+    <p>참고용 계산입니다. 실제 세액은 세대 구성, 주택 수 판정, 감면 규정, 취득 시기에 따라 달라지니 신고 전에 세무사나 국세청 홈택스에서 꼭 확인하세요.</p>
+    <p>1세대 1주택은 2년 이상 보유(취득 당시 조정대상지역이면 2년 이상 거주 포함)하면 양도가액 12억원까지 비과세이고, 12억원을 넘는 부분만 과세합니다. 장기보유특별공제는 3년 이상 보유부터 적용하며, 1세대 1주택으로 2년 이상 거주하면 보유 연 4%와 거주 연 4%(최대 80%), 그 밖에는 연 2%(최대 30%)입니다.</p>
+    <p>조정대상지역 다주택 중과는 2026년 5월 10일 양도분부터 다시 적용됩니다(2주택 20%p, 3주택 이상 30%p 가산, 장기보유특별공제 배제). 2026년 5월 9일까지 매매계약을 맺거나 토지거래허가를 신청한 뒤 정해진 기한 안에 양도한 주택, 장기임대주택 등 시행령이 정한 예외는 계산하지 않습니다.</p>
+    <p>계산 기준은 지금 시행 중인 법령입니다. 소득세법(법률 제21221호, 2026년 7월 1일 시행) 제55조·제95조·제103조·제104조, 같은 법 시행령(대통령령 제36878호, 2026년 12월 3일 시행) 제154조·제159조의4·제160조, 지방세법 제103조의3을 2026년 12월 16일 국가법령정보센터에서 확인했습니다.</p>
+    <p>정부가 2026년 세제개편안으로 발표한 내용(2027~2028년 다주택 중과세율 한시 인하, 1세대 1주택 장기보유특별공제의 거주 중심 개편과 공제 한도, 10년 이상 거주 1세대 1주택 기본공제 확대)은 아직 시행 법령에 들어 있지 않아 계산에 넣지 않았습니다. 2027년 이후 양도분은 개정 법령이 시행되면 결과가 달라질 수 있습니다.</p>
+    <p>세율은 과세표준 구간별 6~45% 기본세율입니다. 보유 2년 미만이면 주택은 1년 미만 70%, 2년 미만 60%, 그 밖의 부동산은 1년 미만 50%, 2년 미만 40%와 기본세율 중 큰 쪽을 적용합니다. 기본공제는 한 사람당 연 250만원입니다.</p>
+    <p>일시적 2주택, 상속·증여 주택, 임대주택, 분양권·입주권, 비사업용 토지, 미등기 양도는 계산하지 않습니다.</p>
+  </div>
+
+  <div class="contact">
+    <strong>청량리 캐슬킹부동산 공인중개사사무소</strong>
+    <span>상담 전화 <a href="tel:01026608120">010-2660-8120</a> · <a href="tel:01026178120">010-2617-8120</a></span>
+  </div>
+</div>
+
+<script>
+// 금액 단위는 모두 만원
+var BR=[[1400,6,0],[5000,15,126],[8800,24,576],[15000,35,1544],[30000,38,1994],[50000,40,2594],[100000,42,3594],[Infinity,45,6594]];
+function basicTax(base, sur){
+  for(var i=0;i<BR.length;i++) if(base<=BR[i][0]) return {tax:Math.max(0,base*(BR[i][1]+sur)/100-BR[i][2]),rate:BR[i][1]+sur};
+}
+function fullYears(a,b){
+  var y=b.getFullYear()-a.getFullYear(), m=b.getMonth()-a.getMonth();
+  if(b.getDate()<a.getDate()) m--;
+  if(m<0){y--;m+=12}
+  return {y:y,m:m};
+}
+function surRate(level, d){ // 조정대상지역 다주택 중과 가산세율(%p), 양도일 기준
+  if(!level || isNaN(d) || d<new Date("2026-05-10")) return 0;
+  return level===2?20:30; // 소득세법 제104조제7항
+}
+function ltdRate(type, years, live, sur, saleYear){ // 장기보유특별공제율(%)
+  if(years<3 || sur>0) return 0;
+  if(type==="one" && live>=2){
+    return Math.min(40,4*years)+Math.min(40,4*live);
+  }
+  return Math.min(30,2*years);
+}
+function compute(o){ // o: type, sell, buy, cost, owners, years, live, needLive, sur
+  var gain=o.sell-o.buy-o.cost, r={gain:gain,exempt:0,ltdPct:0,ltd:0,basic:0,base:0,tax:0,local:0,rateLabel:"-",status:""};
+  if(gain<=0){r.status="양도차익이 없어 세금이 없어요.";return r}
+  var taxable=gain;
+  if(o.type==="one"){
+    var ok=o.years>=2 && (!o.needLive || o.live>=2);
+    if(ok){
+      taxable=o.sell<=120000?0:gain*(o.sell-120000)/o.sell;
+      r.status=taxable===0?"1세대 1주택 비과세 대상이에요.":"12억원을 넘는 부분만 세금을 내요.";
+    }else r.status=o.years<2?"보유 2년 미만이라 비과세를 받지 못해요.":"거주 2년 미만이라 비과세를 받지 못해요.";
+  }
+  r.exempt=gain-taxable;
+  if(taxable===0) return r;
+  var sur=o.type==="multi"?o.sur:0, n=o.owners, per=taxable/n;
+  r.ltdPct=ltdRate(o.type,o.years,o.live,sur,o.saleYear);
+  if(sur>0) r.status="조정대상지역 다주택 중과 +"+sur+"%p가 적용됐어요.";
+  var ltd=per*r.ltdPct/100, base=Math.max(0,per-ltd-250), b=basicTax(base,sur), tax=b.tax, label=b.rate+"%";
+  if(o.years<2){
+    var house=o.type!=="etc", sr=o.years<1?(house?70:50):(house?60:40), flat=base*sr/100;
+    if(flat>=tax){tax=flat;label=sr+"% (단기 보유)"}
+  }
+  r.ltd=ltd*n; r.basic=Math.min(250,per-ltd)*n; r.base=base*n; r.tax=tax*n; r.local=r.tax*0.1; r.rateLabel=label;
+  return r;
+}
+function won(man){
+  man=Math.floor(man); var neg=man<0; man=Math.abs(man);
+  var e=Math.floor(man/10000), m=man%10000, s="";
+  if(e) s+=e.toLocaleString("ko-KR")+"억";
+  if(m) s+=(s?" ":"")+m.toLocaleString("ko-KR")+"만";
+  if(!s) s="0";
+  return (neg?"− ":"")+s+"원";
+}
+var $=function(id){return document.getElementById(id)};
+function num(id){var v=parseFloat(String($(id).value).replace(/,/g,""));return isFinite(v)&&v>=0?v:0}
+var state={type:"one",owners:1,sur:2};
+var TYPEHINT={one:"세대 전체가 국내에 주택을 한 채만 가진 경우예요.",multi:"집이 두 채 이상이거나 비과세 요건에 해당하지 않는 주택이에요.",etc:"주택이 아닌 부동산이에요. 주거용으로 쓰는 오피스텔은 주택으로 계산해요."};
+
+function calc(){
+  var a=new Date($("d1").value), b=new Date($("d2").value), h={y:0,m:0};
+  if(!isNaN(a)&&!isNaN(b)&&b>a) h=fullYears(a,b);
+  $("holdK").textContent="보유 기간 "+h.y+"년 "+h.m+"개월";
+  var o={type:state.type,sell:num("sell"),buy:num("buy"),cost:num("cost"),owners:state.owners,years:h.y,live:Math.floor(num("live")),needLive:$("needLive").checked,sur:surRate(state.sur,b),saleYear:isNaN(b)?2026:b.getFullYear()};
+  var s2=surRate(2,b), s3=surRate(3,b);
+  $("surHint").textContent=(s2?"양도일 기준 가산세율은 2주택 +"+s2+"%p, 3주택 이상 +"+s3+"%p예요. ":"이 양도일에는 중과가 없어요. ")+"서울은 전 지역이 조정대상지역이에요. 중과가 적용되면 장기보유특별공제를 받지 못해요.";
+  var r=compute(o), total=Math.floor(r.tax)+Math.floor(r.local);
+  $("sellK").textContent=won(o.sell); $("buyK").textContent=won(o.buy);
+  $("oTotal").textContent=won(total);
+  $("oStatus").textContent=r.status;
+  $("oGain").textContent=won(r.gain);
+  $("exRow").hidden=r.exempt<=0; $("oEx").textContent="− "+won(r.exempt);
+  $("oLtdK").textContent="장기보유특별공제 ("+r.ltdPct+"%)";
+  $("oLtd").textContent=r.ltd>0?"− "+won(r.ltd):"0원";
+  $("oBasicK").textContent=o.owners>1?"기본공제 (250만원 × 2명)":"기본공제";
+  $("oBasic").textContent=r.basic>0?"− "+won(r.basic):"0원";
+  $("oBase").textContent=won(r.base);
+  $("oRate").textContent=r.rateLabel;
+  $("oTax").textContent="약 "+won(r.tax);
+  $("oLocal").textContent="약 "+won(r.local);
+  $("oNet").textContent=won(r.gain-total);
+  $("oNetSub").textContent=o.owners>1&&total>0?"1인당 세금 약 "+won(total/2):"";
+}
+function hints(){
+  $("typeHint").textContent=TYPEHINT[state.type];
+  $("liveField").hidden=state.type!=="one"; $("needLiveRow").hidden=state.type!=="one";
+  $("surField").hidden=state.type!=="multi";
+}
+function group(ids, key, vals){
+  ids.forEach(function(id,i){
+    $(id).addEventListener("click",function(){
+      state[key]=vals[i];
+      ids.forEach(function(k){$(k).setAttribute("aria-pressed",k===id?"true":"false")});
+      hints(); calc();
+    });
+  });
+}
+group(["tOne","tMulti","tEtc"],"type",["one","multi","etc"]);
+group(["own1","own2"],"owners",[1,2]);
+group(["sur0","sur20","sur30"],"sur",[0,2,3]);
+["sell","buy","cost"].forEach(function(id){
+  $(id).addEventListener("blur",function(){this.value=Math.round(num(id)).toLocaleString("ko-KR")});
+});
+["sell","buy","cost","live","d1","d2"].forEach(function(id){$(id).addEventListener("input",calc)});
+$("needLive").addEventListener("change",calc);
+hints(); calc();
+</script>
+</body>
+</html>

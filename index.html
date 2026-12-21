@@ -1177,6 +1177,10 @@ var slides = [
   var DEALS = [['all', '전체'], ['매매', '매매'], ['전세', '전세'], ['월세', '월세']];
   function esc(v) { return String(v).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   /* 오피스텔 · 상가 · 사무실은 전용면적으로 부르는 게 보통이라 제목에 전용면적을 쓴다 (아파트는 공급면적) */
+  /* 오피스텔은 계약면적이 커서 '54평'처럼 쓰면 아파트 평형으로 오해한다 → 평 없이 ㎡만 */
+  function ot(it) { return it.kind === '오피스텔'; }
+  function sup(it) { return it.sqm + '㎡' + (ot(it) ? '' : ' (' + it.py + '평)'); }
+  function exA(it) { return it.exSqm ? it.exSqm + '㎡' + (ot(it) ? '' : ' (' + it.exPy + '평)') : it.exPy + '평'; }
   function exTitle(it) { return it.areaLabel !== '공급' && !!it.exSqm; }
   function money(p) { return esc(p).replace(/억(?=\d)/, '억 '); }
   function price(it) {
@@ -1191,8 +1195,8 @@ var slides = [
       : '<div class="ph none">' + esc(it.name);
     ph += (it.urgent ? '<span class="hot">급매</span>' : '') + '</div>';
     var mv = (it.movein || '').replace(/\s*\(.*\)\s*$/, '');
-    var rows = '<div><dt>' + it.areaLabel + '면적</dt><dd>' + esc(it.sqm) + '㎡ (' + it.py + '평)</dd></div>'
-      + '<div><dt>전용면적</dt><dd>' + (it.exSqm ? it.exSqm + '㎡ (' + it.exPy + '평)' : it.exPy + '평') + '</dd></div>'
+    var sa = '<div><dt>' + it.areaLabel + '면적</dt><dd>' + esc(sup(it)) + '</dd></div>', ea = '<div><dt>전용면적</dt><dd>' + exA(it) + '</dd></div>';
+    var rows = (ot(it) ? ea + sa : sa + ea)
       + (it.rooms ? '<div><dt>방 / 욕실</dt><dd>' + it.rooms + '개 / ' + it.baths + '개</dd></div>' : '')
       + '<div><dt>층 / 방향</dt><dd>' + esc(it.floor.split(' / ')[0]) + (it.dir ? ' · ' + esc(it.dir) : '') + '</dd></div>';
     return '<a class="item' + (it.img ? '' : ' noimg') + '" href="#/item/' + it.id + '">'
@@ -1292,7 +1296,7 @@ var slides = [
   var detail = document.getElementById('detail'), lastY = 0, baseTitle = document.title;
   var MAPQ = { '롯데캐슬 SKY-L65': '청량리역 롯데캐슬 SKY-L65', '롯데캐슬 SKY-L65 오피스텔': '청량리역 롯데캐슬 SKY-L65', '한양수자인 그라시엘': '청량리역 한양수자인 그라시엘', '힐스테이트 청량리 더퍼스트': '힐스테이트 청량리 더퍼스트', '해링턴플레이스': '청량리역 해링턴플레이스', '미주아파트': '청량리 미주아파트' };
   function mapName(it) { if (it.tab === 'biz') return it.cx === '일산 덕이동' ? '고양시 일산서구 덕이동' : (MAPQ[it.cx] || '청량리역'); return MAPQ[it.name] || it.name; }
-  function titleOf(it) { return (it.dong ? '[' + it.dong + '] ' : '') + it.name + ' ' + (exTitle(it) ? '전용 ' + it.exSqm + '㎡(' + it.exPy + '평)' : it.sqm + '㎡(' + it.py + '평)'); }
+  function titleOf(it) { return (it.dong ? '[' + it.dong + '] ' : '') + it.name + ' ' + (exTitle(it) ? '전용 ' + it.exSqm + '㎡' + (ot(it) ? '' : '(' + it.exPy + '평)') : it.sqm + '㎡(' + it.py + '평)'); }
   function showDetail(it) {
     var imgs = it.photos.map(function (p) { return { src: p, plan: false }; });
     if (it.plan) imgs.push({ src: it.plan, plan: true });
@@ -1313,14 +1317,14 @@ var slides = [
       : '※ 실내 사진은 같은 단지(가능한 경우 같은 동 · 비슷한 층)의 세대를 촬영한 참고 사진으로, 해당 매물과 마감 · 조망 · 구조가 다를 수 있습니다.';
     var cls = it.deal === '전세' ? 'jeonse' : it.deal === '월세' ? 'rent' : 'sale', f = it.floor.split(' / ');
     var spec = [['매물종류', it.kind], ['단지', it.name, 1], ['해당동 / 해당층', (it.dong ? it.dong + ' / ' : '') + f[0]], ['총층', (f[1] || '-').replace('총 ', '')],
-      [it.areaLabel + '면적', it.sqm + '㎡ (' + it.py + '평)'], ['전용면적', (it.exSqm ? it.exSqm + '㎡ (' + it.exPy + '평)' : it.exPy + '평')],
+      [it.areaLabel + '면적', sup(it)], ['전용면적', exA(it)],
       ['방', it.rooms ? it.rooms + '개' : '-'], ['욕실', it.baths ? it.baths + '개' : '-'], ['방향', it.dir || '-'], ['거래', it.deal + (it.urgent ? ' (급매)' : '')],
       ['입주가능일', it.movein || '전화 문의']].concat(it.kind === '오피스텔' ? [['전입신고', it.jeonip === '가능' ? '가능' : it.jeonip === '불가' ? '불가 (사업자용)' : '전화 문의']] : []).concat([['관리비', it.fee || '전화 문의'], ['사용승인일', it.built || '-'], ['주차', it.parking || '-']]);
     var mv = (it.movein || '').replace(/\s*\(.*\)\s*$/, '');
     document.getElementById('dSum').innerHTML = '<p class="eb">' + esc(it.kind) + ' · 매물번호 ' + it.id + '</p>'
-      + '<h2>' + esc(titleOf(it)).replace(/(전용 )?[\d.]+㎡\(\d+평\)$/, '<span class="nw">$&</span>') + '</h2>'
+      + '<h2>' + esc(titleOf(it)).replace(/(전용 )?[\d.]+㎡(\(\d+평\))?$/, '<span class="nw">$&</span>') + '</h2>'
       + '<div class="row1"><span class="badge ' + cls + '">' + it.deal + '</span><div class="dprice2">' + price(it) + '</div>' + (it.urgent ? '<span class="hot">급매</span>' : '') + (it.jeonip === '가능' ? '<span class="jeon">전입가능</span>' : '') + '</div>'
-      + '<div class="facts"><span><b>전용</b>' + (it.exSqm ? it.exSqm + '㎡ (' + it.exPy + '평)' : it.exPy + '평') + '</span>'
+      + '<div class="facts"><span><b>전용</b>' + exA(it) + '</span>'
       + (it.rooms ? '<span><b>방 / 욕실</b>' + it.rooms + '개 / ' + it.baths + '개</span>' : '')
       + '<span><b>층 / 방향</b>' + esc(f[0]) + (it.dir ? ' · ' + esc(it.dir) : '') + '</span>'
       + '<span class="mv"><b>입주</b>' + (mv ? esc(mv) : '전화 문의') + '</span></div>';

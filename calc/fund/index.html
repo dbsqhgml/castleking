@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>필요 자금 계산기 | 청량리 캐슬킹부동산</title>
+<meta name="description" content="매매·전세·월세별로 취득세, 중개보수, 대출을 반영해 필요한 자금과 매달 나가는 돈을 계산합니다. 청량리 캐슬킹부동산 공인중개사사무소.">
+<link rel="canonical" href="https://castleking.co.kr/calc/fund/">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&display=swap">
+<style>
+/* layout: 왼쪽에 입력, 오른쪽에 결과 요약이 붙어 따라오는 2단. 좁은 화면에서는 결과가 위로 올라가는 1단. */
+:root{
+  --green:#173328; --green-deep:#10261d; --gold:#b8892f; --gold-soft:#d8b064;
+  --bg:#f4f6f4; --surface:#ffffff; --line:#dbe2dd; --ink:#1d2421; --mute:#66716b;
+  --on-green:#ffffff; --on-green-mute:#c9d3cd;
+  --display:"Noto Serif KR","Nanum Myeongjo",serif;
+  --body:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --green:#1d4435; --green-deep:#143024; --gold:#d8b064; --gold-soft:#d8b064;
+    --bg:#0f1512; --surface:#18211c; --line:#2c3a33; --ink:#e9eeeb; --mute:#9aa8a0;
+    --on-green:#ffffff; --on-green-mute:#c3d0c8; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --green:#1d4435; --green-deep:#143024; --gold:#d8b064; --gold-soft:#d8b064;
+  --bg:#0f1512; --surface:#18211c; --line:#2c3a33; --ink:#e9eeeb; --mute:#9aa8a0;
+  --on-green:#ffffff; --on-green-mute:#c3d0c8; color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55;font-variant-numeric:tabular-nums}
+.wrap{max-width:980px;margin:0 auto;padding:28px 16px 40px;display:flex;flex-direction:column;gap:20px}
+header{display:flex;flex-direction:column;gap:6px}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:.16em;color:var(--gold)}
+h1{font-family:var(--display);font-weight:700;font-size:28px;letter-spacing:-.02em;text-wrap:balance}
+.lead{color:var(--mute);max-width:60ch}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:20px;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--green);padding:20px;display:flex;flex-direction:column;gap:18px}
+h2{font-family:var(--display);font-size:17px;font-weight:700;letter-spacing:-.02em}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label,.legend{font-size:13px;font-weight:600}
+.hint{font-size:12px;color:var(--mute)}
+.inp{display:flex;align-items:center;border:1px solid var(--line);background:var(--bg)}
+.inp:focus-within{outline:2px solid var(--gold);outline-offset:1px}
+.inp input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:inherit;font-size:16px;font-weight:600;padding:10px 12px;text-align:right}
+.inp input:focus{outline:none}
+.inp span{padding:0 12px 0 0;color:var(--mute);font-size:13px;white-space:nowrap}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.seg{display:flex;border:1px solid var(--line)}
+.seg button{flex:1;border:0;background:var(--bg);color:var(--mute);font:inherit;font-size:13px;font-weight:600;padding:9px 6px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--green);color:var(--on-green)}
+.seg button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.check{display:flex;gap:8px;align-items:center;font-size:13px}
+.check input{width:16px;height:16px;accent-color:var(--green)}
+.result{position:sticky;top:16px;background:var(--green);color:var(--on-green);padding:22px 20px;display:flex;flex-direction:column;gap:16px}
+.result .k{font-size:12px;color:var(--on-green-mute)}
+.big{font-family:var(--display);font-size:30px;font-weight:700;letter-spacing:-.02em;color:var(--gold-soft);line-height:1.25}
+.bar{display:flex;height:10px;background:var(--green-deep);overflow:hidden}
+.bar i{display:block;height:100%}
+.bar .b1{background:var(--gold-soft)}.bar .b2{background:#ffffff;opacity:.55}
+.legendrow{display:flex;gap:14px;font-size:12px;color:var(--on-green-mute);flex-wrap:wrap}
+.legendrow b{display:inline-block;width:9px;height:9px;margin-right:5px}
+.list{display:flex;flex-direction:column;border-top:1px solid rgba(255,255,255,.18)}
+.list div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.18);font-size:14px}
+.list div span:first-child{color:var(--on-green-mute)}
+.list .sum span{color:var(--on-green)!important;font-weight:700}
+.month{background:var(--green-deep);padding:14px;display:flex;flex-direction:column;gap:2px}
+.month strong{font-size:22px;font-weight:700}
+.note{font-size:12.5px;color:var(--mute);display:flex;flex-direction:column;gap:6px;max-width:75ch}
+.contact{background:var(--surface);border:1px solid var(--line);padding:16px 20px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between}
+.contact strong{font-family:var(--display);font-size:16px}
+.contact a{color:var(--gold);font-weight:700;text-decoration:none}
+.contact a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (max-width:760px){
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .result{position:static;order:-1}
+  h1{font-size:24px}
+}
+@media (max-width:420px){.row{grid-template-columns:minmax(0,1fr)}}
+</style>
+<script src="/analytics.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">CHEONGNYANGNI REAL ESTATE</div>
+    <h1>필요 자금 계산기</h1>
+    <p class="lead">거래 종류와 매물 종류, 가격을 넣으면 세금과 중개보수를 더한 필요 자금, 직접 준비할 현금, 매달 나가는 돈을 바로 계산합니다.</p>
+  </header>
+
+  <div class="grid">
+    <div style="display:flex;flex-direction:column;gap:20px">
+      <section class="panel">
+        <h2>매물 정보</h2>
+        <div class="field">
+          <div class="legend">거래 종류</div>
+          <div class="seg" role="group" aria-label="거래 종류">
+            <button type="button" id="dealS" aria-pressed="true">매매</button>
+            <button type="button" id="dealJ" aria-pressed="false">전세</button>
+            <button type="button" id="dealW" aria-pressed="false">월세</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="price" id="priceLabel">매매가격</label>
+          <div class="inp"><input id="price" type="text" inputmode="numeric" value="200,000"><span>만원</span></div>
+          <div class="hint" id="priceK">10억 500만원</div>
+        </div>
+        <div class="field" id="rentField" hidden>
+          <label for="rent">월세</label>
+          <div class="inp"><input id="rent" type="text" inputmode="numeric" value="150"><span>만원</span></div>
+        </div>
+        <div class="field">
+          <div class="legend">매물 종류</div>
+          <div class="seg" role="group" aria-label="매물 종류">
+            <button type="button" id="typeH" aria-pressed="true">주택 (아파트)</button>
+            <button type="button" id="typeO" aria-pressed="false">오피스텔</button>
+            <button type="button" id="typeC" aria-pressed="false">상가 · 사무실</button>
+          </div>
+        </div>
+        <div class="field" id="areaField">
+          <div class="legend">전용면적</div>
+          <div class="seg" role="group" aria-label="전용면적">
+            <button type="button" id="areaS" aria-pressed="true">85㎡ 이하</button>
+            <button type="button" id="areaL" aria-pressed="false">85㎡ 초과</button>
+          </div>
+        </div>
+        <div class="row">
+          <div class="field" id="taxField">
+            <label for="taxRate">취득세율 (지방교육세 등 포함)</label>
+            <div class="inp"><input id="taxRate" type="text" inputmode="decimal" value="3.3"><span>%</span></div>
+            <div class="hint" id="taxHint"></div>
+          </div>
+          <div class="field">
+            <label for="feeRate">중개보수율</label>
+            <div class="inp"><input id="feeRate" type="text" inputmode="decimal" value="0.5"><span>%</span></div>
+            <div class="hint" id="feeHint"></div>
+          </div>
+        </div>
+        <label class="check" for="vat"><input id="vat" type="checkbox"> 중개보수에 부가세 10% 더하기</label>
+        <div class="field">
+          <label for="etc">그 밖의 비용 (등기·이사 등)</label>
+          <div class="inp"><input id="etc" type="text" inputmode="numeric" value="0"><span>만원</span></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2 id="loanTitle">대출</h2>
+        <div class="row">
+          <div class="field">
+            <label for="ltv" id="ltvLabel">담보인정비율 (LTV)</label>
+            <div class="inp"><input id="ltv" type="text" inputmode="decimal" value="40"><span>%</span></div>
+            <div class="hint" id="ltvK">최대 4억 200만원</div>
+            <div class="hint" id="ltvHint"></div>
+          </div>
+          <div class="field">
+            <label for="loan">대출 금액</label>
+            <div class="inp"><input id="loan" type="text" inputmode="numeric" value="40,200"><span>만원</span></div>
+            <div class="hint" id="loanK">4억 200만원</div>
+          </div>
+        </div>
+        <div class="field">
+          <label for="cap">대출 한도 (최대 금액)</label>
+          <div class="inp"><input id="cap" type="text" inputmode="numeric" value="60,000"><span>만원</span></div>
+          <div class="hint" id="capHint"></div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="rate">대출 금리 (연)</label>
+            <div class="inp"><input id="rate" type="text" inputmode="decimal" value="4.67"><span>%</span></div>
+          </div>
+          <div class="field" id="yearsField">
+            <label for="years">대출 기간</label>
+            <div class="inp"><input id="years" type="text" inputmode="numeric" value="30"><span>년</span></div>
+          </div>
+        </div>
+        <div class="field" id="payField">
+          <div class="legend">갚는 방식</div>
+          <div class="seg" role="group" aria-label="갚는 방식">
+            <button type="button" id="payA" aria-pressed="true">원리금 균등</button>
+            <button type="button" id="payB" aria-pressed="false">원금 균등</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <aside class="result" aria-live="polite">
+      <div>
+        <div class="k">직접 준비할 현금</div>
+        <div class="big" id="oCash">6억 4,118만원</div>
+      </div>
+      <div class="bar" aria-hidden="true"><i class="b1" id="barCash"></i><i class="b2" id="barLoan"></i></div>
+      <div class="legendrow"><span><b style="background:var(--gold-soft)"></b>내 돈 <span id="pCash">61</span>%</span><span><b style="background:#fff;opacity:.55"></b>대출 <span id="pLoan">39</span>%</span></div>
+      <div class="list">
+        <div><span id="oPriceK">매매가격</span><span id="oPrice">10억 500만원</span></div>
+        <div id="taxRow"><span>취득세</span><span id="oTax">약 3,316만원</span></div>
+        <div><span>중개보수</span><span id="oFee">약 502만원</span></div>
+        <div id="etcRow" hidden><span>그 밖의 비용</span><span id="oEtc">0</span></div>
+        <div class="sum"><span>필요 자금 합계</span><span id="oNeed">10억 4,318만원</span></div>
+        <div><span>대출 금액</span><span id="oLoan">− 4억 200만원</span></div>
+      </div>
+      <div class="month">
+        <span class="k" id="oMonthK">매달 갚을 금액 (원리금 균등, 30년, 4.67%)</span>
+        <strong id="oMonth">2,077,681원</strong>
+        <span class="k" id="oMonthSub"></span>
+      </div>
+    </aside>
+  </div>
+
+  <div class="note">
+    <p>참고용 계산입니다. 실제 세금과 대출 한도는 주택 수, 지역 규제, 소득, 금융기관 심사에 따라 달라지니 계약 전에 꼭 확인하세요.</p>
+    <p>주택 취득세율은 6억원 이하 1%, 6억 초과 9억원 이하 1~3%, 9억원 초과 3%에 지방교육세(취득세의 10%)를 더하고, 전용 85㎡ 초과면 농어촌특별세 0.2%를 더한 값입니다. 다주택자와 법인은 세율이 다릅니다.</p>
+    <p>오피스텔과 상가·사무실 취득세율은 4.6%(취득세 4%, 농어촌특별세 0.2%, 지방교육세 0.4%)입니다. 중개보수는 전용 85㎡ 이하 주거용 오피스텔 매매 0.5%, 그 밖의 오피스텔과 상가·사무실은 0.9% 이내 협의입니다. 상가는 건물분 부가세 10%가 따로 붙을 수 있습니다.</p>
+    <p>주택 매매 대출 한도는 수도권·규제지역 기준으로 15억원 이하 6억원, 15억원 초과 25억원 이하 4억원, 25억원 초과 2억원을 적용했습니다. 규제가 바뀌면 달라질 수 있습니다.</p>
+    <p>전세와 월세는 취득세가 없습니다. 중개보수는 전세는 보증금, 월세는 보증금에 월세×100을 더한 금액(5천만원 미만이면 월세×70)을 기준으로 계산합니다. 보증금 대출은 매달 이자만 내고 원금은 만기에 갚는 기준입니다.</p>
+    <p>보유세, 대출 인지세, 중도상환수수료는 포함하지 않았습니다.</p>
+  </div>
+
+  <div class="contact">
+    <strong>청량리 캐슬킹부동산 공인중개사사무소</strong>
+    <span>상담 전화 <a href="tel:01026608120">010-2660-8120</a> · <a href="tel:01026178120">010-2617-8120</a></span>
+  </div>
+</div>
+
+<script>
+// 금액 단위는 모두 만원
+function acquisitionRate(priceMan, large, type){
+  if(type!=="house") return 4.6; // 취득세 4% + 농어촌특별세 0.2% + 지방교육세 0.4%
+  var eok = priceMan/10000, base;
+  if(eok<=6) base=1;
+  else if(eok<=9) base=Math.round((eok*2/3-3)*100)/100;
+  else base=3;
+  var total = base + base*0.1 + (large?0.2:0);
+  return Math.round(total*1000)/1000;
+}
+function rentBase(dep, rent){ // 월세 환산보증금: 보증금 + 월세×100, 5천만원 미만이면 ×70
+  var b=dep+rent*100; return b<5000?dep+rent*70:b;
+}
+function brokerage(priceMan, large, type, deal){ // 상한요율(%), 한도액(만원, 없으면 null)
+  if(type==="officetel" && !large) return {rate:deal==="sale"?0.5:0.4,cap:null};
+  if(type!=="house") return {rate:0.9,cap:null};
+  if(deal!=="sale"){
+    if(priceMan<5000) return {rate:0.5,cap:20};
+    if(priceMan<10000) return {rate:0.4,cap:30};
+    if(priceMan<60000) return {rate:0.3,cap:null};
+    if(priceMan<120000) return {rate:0.4,cap:null};
+    if(priceMan<150000) return {rate:0.5,cap:null};
+    return {rate:0.6,cap:null};
+  }
+  if(priceMan<5000) return {rate:0.6,cap:25};
+  if(priceMan<20000) return {rate:0.5,cap:80};
+  if(priceMan<90000) return {rate:0.4,cap:null};
+  if(priceMan<120000) return {rate:0.5,cap:null};
+  if(priceMan<150000) return {rate:0.6,cap:null};
+  return {rate:0.7,cap:null};
+}
+function monthlyEqual(principalWon, annualPct, years){
+  var n=years*12, r=annualPct/100/12;
+  if(n<=0) return 0;
+  if(r===0) return principalWon/n;
+  return principalWon*r/(1-Math.pow(1+r,-n));
+}
+function won(man){ // 만원 → "10억 500만원"
+  man=Math.round(man); var neg=man<0; man=Math.abs(man);
+  var e=Math.floor(man/10000), m=man%10000, s="";
+  if(e) s+=e.toLocaleString("ko-KR")+"억";
+  if(m) s+=(s?" ":"")+m.toLocaleString("ko-KR")+"만";
+  if(!s) s="0";
+  return (neg?"− ":"")+s+"원";
+}
+var $=function(id){return document.getElementById(id)};
+function num(id){var v=parseFloat(String($(id).value).replace(/,/g,""));return isFinite(v)&&v>=0?v:0}
+var state={deal:"sale",type:"house",large:false,equalPrincipal:false,taxAuto:true,feeAuto:true,loanAuto:true,capAuto:true};
+
+function calc(){
+  var price=num("price"), sale=state.deal==="sale", rent=state.deal==="rent"?num("rent"):0;
+  var feeBase=sale?price:rentBase(price,rent);
+  if(state.taxAuto) $("taxRate").value=acquisitionRate(price,state.large,state.type);
+  var b=brokerage(feeBase,state.large,state.type,state.deal);
+  if(state.feeAuto) $("feeRate").value=b.rate;
+  var houseSale=sale&&state.type==="house";
+  if(state.capAuto) $("cap").value=houseSale?(price<=150000?60000:price<=250000?40000:20000).toLocaleString("ko-KR"):"";
+  $("capHint").textContent=houseSale?"수도권·규제지역 주택 기준: 15억 이하 6억, 15억 초과~25억 이하 4억, 25억 초과 2억. 직접 고칠 수 있어요.":"비워 두면 한도 없이 비율로만 계산해요.";
+  var ltv=num("ltv"), cap=num("cap"), maxLoan=Math.floor(price*ltv/100);
+  if(cap>0) maxLoan=Math.min(maxLoan,cap);
+  if(state.loanAuto) $("loan").value=maxLoan.toLocaleString("ko-KR");
+  var loan=Math.min(num("loan"),price);
+
+  var tax=sale?Math.floor(price*num("taxRate")/100):0;
+  var fee=feeBase*num("feeRate")/100;
+  if(state.feeAuto && b.cap!==null) fee=Math.min(fee,b.cap);
+  if($("vat").checked) fee*=1.1;
+  fee=Math.floor(fee);
+  var etc=num("etc");
+  var need=price+tax+fee+etc, cash=need-loan;
+
+  $("priceK").textContent=won(price);
+  $("ltvK").textContent="최대 "+won(maxLoan);
+  $("loanK").textContent=won(loan);
+  $("oPrice").textContent=won(price);
+  $("oTax").textContent="약 "+won(tax);
+  $("oFee").textContent="약 "+won(fee);
+  $("etcRow").hidden=etc===0; $("oEtc").textContent=won(etc);
+  $("oNeed").textContent=won(need);
+  $("oLoan").textContent=loan?"− "+won(loan):"0원";
+  $("oCash").textContent=won(cash);
+  var pc=need>0?Math.round(cash/need*100):0;
+  $("pCash").textContent=pc; $("pLoan").textContent=100-pc;
+  $("barCash").style.width=pc+"%"; $("barLoan").style.width=(100-pc)+"%";
+
+  var rate=num("rate"), years=num("years"), P=loan*10000, label=years+"년, "+rate+"%";
+  if(!sale){
+    var interest=Math.round(P*rate/100/12), rw=rent*10000, f=function(n){return n.toLocaleString("ko-KR")+"원"};
+    if(state.deal==="rent"){
+      $("oMonthK").textContent=loan?"매달 내는 돈 (월세 + 대출 이자)":"매달 내는 돈 (월세)";
+      $("oMonth").textContent=f(rw+interest);
+      $("oMonthSub").textContent=loan?"월세 "+f(rw)+" + 이자 "+f(interest)+" ("+rate+"%)":"";
+    }else if(!loan){
+      $("oMonthK").textContent="매달 대출 이자"; $("oMonth").textContent="대출 없음"; $("oMonthSub").textContent="";
+    }else{
+      $("oMonthK").textContent="매달 대출 이자 (만기 일시상환, "+rate+"%)";
+      $("oMonth").textContent=f(interest); $("oMonthSub").textContent="원금은 만기에 한 번에 갚는 기준";
+    }
+    return;
+  }
+  if(!loan||!years){ $("oMonthK").textContent="매달 갚을 금액"; $("oMonth").textContent="대출 없음"; $("oMonthSub").textContent=""; return; }
+  if(state.equalPrincipal){
+    var n=years*12, first=P/n+P*rate/100/12, last=P/n+(P/n)*rate/100/12;
+    $("oMonthK").textContent="첫 달 갚을 금액 (원금 균등, "+label+")";
+    $("oMonth").textContent=Math.round(first).toLocaleString("ko-KR")+"원";
+    $("oMonthSub").textContent="매달 줄어들어 마지막 달은 "+Math.round(last).toLocaleString("ko-KR")+"원";
+  }else{
+    $("oMonthK").textContent="매달 갚을 금액 (원리금 균등, "+label+")";
+    $("oMonth").textContent=Math.round(monthlyEqual(P,rate,years)).toLocaleString("ko-KR")+"원";
+    $("oMonthSub").textContent="";
+  }
+}
+function commaOnBlur(id){ $(id).addEventListener("blur",function(){ this.value=Math.round(num(id)).toLocaleString("ko-KR"); }); }
+["price","loan","etc","rent"].forEach(commaOnBlur);
+$("price").addEventListener("input",function(){state.capAuto=true;calc()});
+$("taxRate").addEventListener("input",function(){state.taxAuto=false;calc()});
+$("feeRate").addEventListener("input",function(){state.feeAuto=false;calc()});
+$("ltv").addEventListener("input",function(){state.loanAuto=true;calc()});
+$("loan").addEventListener("input",function(){state.loanAuto=false;calc()});
+$("cap").addEventListener("input",function(){state.capAuto=false;state.loanAuto=true;calc()});
+["etc","rate","years","rent"].forEach(function(id){$(id).addEventListener("input",calc)});
+$("vat").addEventListener("change",calc);
+function seg(a,b,key){
+  $(a).addEventListener("click",function(){state[key]=false;$(a).setAttribute("aria-pressed","true");$(b).setAttribute("aria-pressed","false");if(key==="large"){state.taxAuto=state.feeAuto=true;hints()}calc()});
+  $(b).addEventListener("click",function(){state[key]=true;$(b).setAttribute("aria-pressed","true");$(a).setAttribute("aria-pressed","false");if(key==="large"){state.taxAuto=state.feeAuto=true;hints()}calc()});
+}
+var HINTS={
+  house:{tax:"무주택·1주택 기준으로 자동 계산. 직접 고칠 수 있어요.",fee:"주택 매매 상한요율로 자동 계산. 협의에 따라 낮아질 수 있어요.",ltv:"규제지역 기준 예시. 지역과 주택 수에 따라 달라요.",ltvV:40},
+  officetel:{tax:"오피스텔은 면적과 가격에 상관없이 4.6%예요.",fee:"",ltv:"예시 값이에요. 금융기관마다 달라요.",ltvV:70},
+  commercial:{tax:"상가·사무실은 가격에 상관없이 4.6%예요.",fee:"상한 0.9% 안에서 협의해요. 실제 요율로 고쳐 주세요.",ltv:"예시 값이에요. 금융기관과 임대 수익에 따라 달라요.",ltvV:60}
+};
+function hints(){
+  var t=HINTS[state.type];
+  $("taxHint").textContent=t.tax; $("ltvHint").textContent=t.ltv;
+  $("feeHint").textContent=state.type==="officetel"?(state.large?"85㎡ 초과는 상한 0.9% 안에서 협의해요. 실제 요율로 고쳐 주세요.":"85㎡ 이하 주거용 오피스텔 매매는 0.5%예요."):t.fee;
+  $("areaField").hidden=state.type==="commercial";
+  var sale=state.deal==="sale", lab=sale?"매매가격":"보증금";
+  $("priceLabel").textContent=lab; $("oPriceK").textContent=lab;
+  $("rentField").hidden=state.deal!=="rent";
+  $("taxField").hidden=!sale; $("taxRow").hidden=!sale;
+  $("yearsField").hidden=!sale; $("payField").hidden=!sale;
+  $("loanTitle").textContent=sale?"대출":"보증금 대출";
+  $("ltvLabel").textContent=sale?"담보인정비율 (LTV)":"보증금 대비 대출 비율";
+  if(!sale){
+    $("ltvHint").textContent="예시 값이에요. 보증 기관과 소득에 따라 달라요.";
+    var w=state.deal==="rent"?" 월세는 보증금 + 월세×100으로 환산해요.":"";
+    if(state.type==="house") $("feeHint").textContent="주택 임대차 상한요율로 자동 계산."+w;
+    else if(state.type==="officetel"&&!state.large) $("feeHint").textContent="85㎡ 이하 주거용 오피스텔 임대차는 0.4%예요."+w;
+    else $("feeHint").textContent="상한 0.9% 안에서 협의해요. 실제 요율로 고쳐 주세요."+w;
+  }
+}
+var DEALS={dealS:{deal:"sale",price:200000},dealJ:{deal:"jeonse",price:50000,ltv:80},dealW:{deal:"rent",price:5000,ltv:0}};
+Object.keys(DEALS).forEach(function(id){
+  $(id).addEventListener("click",function(){
+    var d=DEALS[id]; state.deal=d.deal; state.taxAuto=state.feeAuto=state.loanAuto=state.capAuto=true;
+    Object.keys(DEALS).forEach(function(k){$(k).setAttribute("aria-pressed",k===id?"true":"false")});
+    $("price").value=d.price.toLocaleString("ko-KR");
+    $("ltv").value=d.deal==="sale"?HINTS[state.type].ltvV:d.ltv;
+    hints(); calc();
+  });
+});
+[["typeH","house"],["typeO","officetel"],["typeC","commercial"]].forEach(function(p){
+  $(p[0]).addEventListener("click",function(){
+    state.type=p[1]; state.taxAuto=state.feeAuto=state.loanAuto=state.capAuto=true;
+    ["typeH","typeO","typeC"].forEach(function(id){$(id).setAttribute("aria-pressed",id===p[0]?"true":"false")});
+    if(state.deal==="sale")$("ltv").value=HINTS[p[1]].ltvV; hints(); calc();
+  });
+});
+seg("areaS","areaL","large"); seg("payA","payB","equalPrincipal");
+hints(); calc();
+</script>
+</body>
+</html>
