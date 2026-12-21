@@ -377,6 +377,12 @@
   .dmain.empty::after { content: "사진 준비 중"; position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font-size: 14px; letter-spacing: .1em; }
   .dthumbs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
   .dthumbs button { padding: 0; border: 2px solid transparent; background: #f3f1ed; aspect-ratio: 4 / 3; cursor: pointer; position: relative; overflow: hidden; }
+  .dplan { margin-top: 18px; }
+  .dplan[hidden] { display: none; }
+  .dplan h4 { font-size: 13px; letter-spacing: .08em; margin: 0 0 8px; color: var(--ink); }
+  .dplan a { display: block; border: 1px solid var(--line); background: #fff; padding: 14px; }
+  .dplan img { display: block; width: 100%; max-height: 520px; object-fit: contain; }
+  .dthumbs.many { grid-template-columns: repeat(4, 1fr); gap: 8px; }
   .dthumbs button.on { border-color: var(--gold); }
   .dthumbs img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .dthumbs button.plan img { object-fit: contain; padding: 8px; background: #fff; }
@@ -576,6 +582,7 @@
     .detail.nophoto .dpanel { margin-top: -60px; }
     .dgrid { grid-template-columns: 1fr; gap: 28px; }
     .dthumbs { grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .dthumbs.many { grid-template-columns: repeat(5, 1fr); gap: 6px; }
     .dinfo h3 { font-size: 24px; }
     .dinfo .dprice { font-size: 32px; }
     .dspec { grid-template-columns: 1fr 1fr; }
@@ -919,6 +926,7 @@
             <div class="dmain" id="dMainBox"><img id="dMain" alt=""></div>
             <div class="dthumbs" id="dThumbs"></div>
             <p class="dnote" id="dNote"></p>
+            <div class="dplan" id="dPlan" hidden><h4>평면도</h4><a id="dPlanLink" target="_blank" rel="noopener"><img id="dPlanImg" loading="lazy" alt=""></a></div>
             <div class="dmap">
               <div id="dMapBox" class="nmap dmapbox" hidden></div>
               <svg class="bg" viewBox="0 0 400 110" preserveAspectRatio="none" aria-hidden="true"><path d="M-10 78 L410 52" stroke="#fff" stroke-width="16"/><path d="M120 -10 L150 120" stroke="#fff" stroke-width="11"/><path d="M290 -10 L270 120" stroke="#fff" stroke-width="7"/></svg>
@@ -1305,7 +1313,10 @@ var slides = [
   function titleOf(it) { return (it.dong ? '[' + it.dong + '] ' : '') + it.name + ' ' + (exTitle(it) ? '전용 ' + it.exSqm + '㎡' + (ot(it) ? '' : '(' + it.exPy + '평)') : it.sqm + '㎡(' + it.py + '평)'); }
   function showDetail(it) {
     var imgs = it.photos.map(function (p) { return { src: p, plan: false }; });
-    if (it.plan) imgs.push({ src: it.plan, plan: true });
+    if (it.plan && !imgs.length) imgs.push({ src: it.plan, plan: true });   // 사진이 없을 때만 평면도를 큰 그림으로
+    var dp = document.getElementById('dPlan'), sepPlan = !!(it.plan && it.photos.length);
+    dp.hidden = !sepPlan;
+    if (sepPlan) { var pi = document.getElementById('dPlanImg'); pi.src = it.plan; pi.alt = titleOf(it) + ' 평면도'; document.getElementById('dPlanLink').href = it.plan; }
     var main = document.getElementById('dMain'), box = document.getElementById('dMainBox'), th = document.getElementById('dThumbs');
     function pick(i) {
       main.src = imgs[i].src; main.alt = titleOf(it) + (imgs[i].plan ? ' 평면도' : ' 실내 사진');
@@ -1315,6 +1326,7 @@ var slides = [
     box.style.display = ''; main.style.display = imgs.length ? '' : 'none';
     if (!imgs.length) { box.className = 'dmain empty'; main.removeAttribute('src'); }
     th.innerHTML = imgs.length > 1 ? imgs.map(function (g, i) { return '<button class="' + (g.plan ? 'plan' : '') + '" data-i="' + i + '" aria-label="사진 ' + (i + 1) + '"><img loading="lazy" src="' + g.src + '" alt=""></button>'; }).join('') : '';
+    th.classList.toggle('many', imgs.length > 6);
     th.onclick = function (e) { var b = e.target.closest('button'); if (b) pick(+b.dataset.i); };
     if (imgs.length) pick(0);
     document.getElementById('dHero').style.backgroundImage = it.photos.length ? 'url("' + it.photos[0] + '")' : '';
