@@ -1246,7 +1246,7 @@ var slides = [
   function area(v, pre) { var n = Math.floor(parseFloat(v)); return n ? [pre + n + '㎡', n + '㎡', v + '㎡'].join(' ') : ''; }
   // 방향은 기준(주거: 거실, 상가 · 사무실: 주된 출입구)과 함께 표시 (표시·광고 명시사항 세부기준 제6조제12호)
   function dirTxt(x) { return x.dir + ' (' + (x.dirBase || (x.tab === 'biz' ? '주된 출입구 기준' : '거실 기준')) + ')'; }
-  function hay(x) { return norm([x.id, '매물번호' + x.id, area(x.exSqm, '전용'), area(x.sqm, x.areaLabel), x.py ? x.py + '평' : '', x.exPy ? '전용' + x.exPy + '평' : '', x.name, x.dong, x.kind, x.deal, x.dir, x.movein, x.floor, x.urgent ? '급매' : '', x.jeonip === '가능' ? '전입가능 전입' : '', x.rooms ? '방' + x.rooms : '', x.rooms === 1 ? '원룸' : x.rooms === 2 ? '투룸' : x.rooms === 3 ? '쓰리룸' : ''].join(' ')); }
+  function hay(x) { return norm([x.id, '매물번호' + x.id, area(x.exSqm, '전용'), area(x.sqm, x.areaLabel), x.py ? x.py + '평 ' + Math.floor(x.py) + '평 ' + Math.round(x.py) + '평' : '', x.exPy ? '전용' + x.exPy + '평 전용' + Math.floor(x.exPy) + '평 전용' + Math.round(x.exPy) + '평' : '', x.name, x.dong, x.kind, x.deal, x.dir, x.movein, x.floor, x.urgent ? '급매' : '', x.jeonip === '가능' ? '전입가능 전입' : '', x.rooms ? '방' + x.rooms : '', x.rooms === 1 ? '원룸' : x.rooms === 2 ? '투룸' : x.rooms === 3 ? '쓰리룸' : ''].join(' ')); }
   function extra(x, dl) {
     var q = norm(Q.value);
     if (q && norm(Q.value).length && Q.value.trim().split(/\s+/).some(function (w) { return hay(x).indexOf(norm(w)) < 0; })) return false;
