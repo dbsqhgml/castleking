@@ -966,56 +966,15 @@
     <div class="wrap"><div class="rq">
       <h2 id="rqTitle">매물의뢰 / 접수</h2>
       <p class="intro">성함 · 연락처 · 단지만 남겨 주시면 저희가 전화드려 나머지를 여쭙겠습니다.<br>내놓으실 분도, 찾으시는 분도 같은 양식으로 접수하시면 됩니다.</p>
-      <form id="rqForm" novalidate>
-        <div class="row"><span class="lb">의뢰인 유형<i>*</i></span><div>
-          <label class="opt"><input type="radio" name="who" value="소유자 (매물을 내놓습니다)" checked> 소유자 (매물을 내놓습니다)</label>
-          <label class="opt"><input type="radio" name="who" value="임차인 (매물을 내놓습니다)"> 임차인 (매물을 내놓습니다)</label>
-          <label class="opt"><input type="radio" name="who" value="매수 문의 (매물을 찾습니다)"> 매수 문의 (매물을 찾습니다)</label>
-          <label class="opt"><input type="radio" name="who" value="임차 문의 (매물을 찾습니다)"> 임차 문의 (매물을 찾습니다)</label>
-        </div></div>
-        <div class="row"><label for="rqName">성함<i>*</i></label><div><input type="text" id="rqName" name="name" autocomplete="name" required></div></div>
-        <div class="row"><label for="rqTel">연락처<i>*</i></label><div><input type="tel" id="rqTel" name="tel" autocomplete="tel" placeholder="010-0000-0000" required></div></div>
-        <div class="row"><label for="rqAddr">부동산 소재지 / 희망 단지<i>*</i></label><div><input type="text" id="rqAddr" name="addr" placeholder="예) 롯데캐슬 SKY-L65 C동, 한양수자인 그라시엘 36평" required></div></div>
-        <details>
-        <summary>더 자세히 적기 <span>(선택 · 적어 주시면 상담이 빨라집니다)</span></summary>
-        <div class="row"><span class="lb">소유 매물 현황</span><div>
-          <label class="opt"><input type="radio" name="state" value="실거주 중"> 실거주 중</label>
-          <label class="opt"><input type="radio" name="state" value="임대 중"> 임대 중</label>
-          <label class="opt"><input type="radio" name="state" value="공실"> 공실</label>
-          <label class="opt"><input type="radio" name="state" value=""> 해당 없음</label>
-        </div></div>
-        <div class="row"><span class="lb">부동산 유형</span><div>
-          <label class="opt"><input type="radio" name="type" value="아파트"> 아파트</label>
-          <label class="opt"><input type="radio" name="type" value="오피스텔"> 오피스텔</label>
-          <label class="opt"><input type="radio" name="type" value="상가"> 상가</label>
-          <label class="opt"><input type="radio" name="type" value="사무실"> 사무실</label>
-          <label class="opt"><input type="radio" name="type" value="기타"> 기타</label>
-        </div></div>
-        <div class="row"><span class="lb">거래 유형</span><div>
-          <label class="opt"><input type="radio" name="deal" value="매매"> 매매</label>
-          <label class="opt"><input type="radio" name="deal" value="전세"> 전세</label>
-          <label class="opt"><input type="radio" name="deal" value="월세"> 월세 (보증금 / 월세)</label>
-        </div></div>
-        <div class="row"><label for="rqPrice">거래 조건 (가격)</label><div><input type="text" id="rqPrice" name="price" placeholder="예) 매매 20억 / 보증금 1억 월 300"></div></div>
-        <div class="row"><label for="rqMemo">기타 특이사항</label><div><textarea id="rqMemo" name="memo" placeholder="입주 가능일, 희망 층 · 향 등 기타 사항을 적어 주세요."></textarea></div></div>
-        </details>
-        <div class="row"><span class="lb">개인정보 수집 동의<i>*</i></span><div>
-          <label class="opt"><input type="checkbox" name="agree" id="rqAgree"> 상담을 위해 성함 · 연락처 · 적어 주신 매물 정보를 수집 · 이용하는 데 동의합니다. (상담 종료 후 파기)</label>
-          <p class="agree-note">동의하지 않으실 수 있으며, 그 경우 온라인 접수 대신 전화로 문의해 주세요. <a href="privacy.html" target="_blank">개인정보 처리방침 보기</a></p>
-        </div></div>
-        <div class="submit"><button type="submit" id="rqBtn">접수하기</button></div>
+      <form id="rqForm" action="https://docs.google.com/forms/d/e/1FAIpQLScYJB-rvOGCG6pKBr6lHG49xiWn6VrbgsZFviFqf8UmXMRabg/viewform" method="get" target="_blank" rel="noopener noreferrer">
+        <input type="hidden" name="entry.325094246" id="rqRole">
+        <input type="hidden" name="entry.127348638" id="rqComplex" disabled>
+        <input type="hidden" name="entry.410490983" id="rqDeal" disabled>
+        <p class="privacy"><label><input type="checkbox" required> 상담을 위해 성함·연락처·매물 정보를 수집하고 이용하는 데 동의합니다. 상담 종료 후 파기합니다.</label> <a href="privacy.html" target="_blank" rel="noopener">개인정보 처리방침 보기</a></p>
+        <div class="submit"><button type="submit" id="rqBtn">구글 접수 양식 열기 ↗</button></div>
       </form>
-      <p class="privacy">「접수하기」를 누르면 작성 내용이 캐슬킹부동산으로 바로 전달됩니다. 확인 후 적어 주신 연락처로 연락드리겠습니다.</p>
-      <div class="done" id="rqDone" hidden>
-        <b id="rqDoneTitle"></b>
-        <p id="rqDoneMsg"></p>
-        <pre id="rqText"></pre>
-        <div class="cta-row" id="rqFallback" hidden>
-          <a class="btn kakao" id="rqSms" href="https://open.kakao.com/o/s6TVeKWi" target="_blank" rel="noopener">카카오톡으로 보내기</a>
-          <button type="button" class="btn ghost" id="rqCopy">내용 복사</button>
-          <a class="btn ghost" href="tel:010-2660-8120" data-call>전화로 접수하기</a>
-        </div>
-      </div>
+      <p class="privacy">새 탭에서 성함과 연락처를 입력하고 제출해 주세요. 구글 양식의 제출 완료 화면에서 접수 결과를 확인하세요.</p>
+      <a href="tel:010-2660-8120" data-call>전화로 접수하기</a>
     </div></div>
   </section>
 </main>
@@ -1393,7 +1352,7 @@ var slides = [
     if (el && !document.body.classList.contains('detail-on')) lastY = window.scrollY;
     document.body.classList.toggle('detail-on', !!el);
   }
-  var prefillApt = '', prefillDeal = false;
+
   function route() {
     var m = location.hash.match(/^#\/item\/(\d+)/), it = m && L.filter(function (x) { return x.id === +m[1]; })[0];
     var was = document.body.classList.contains('detail-on');
@@ -1402,22 +1361,15 @@ var slides = [
       var buy = /type=buy/.test(location.hash);
       setView(request); document.title = (buy ? '찾는 집 조건 남기기' : '매물의뢰 / 접수') + ' | 캐슬킹부동산'; window.scrollTo(0, 0);
       document.getElementById('rqTitle').textContent = buy ? '찾는 집 조건 남기기' : '매물의뢰 / 접수';
-      if (buy) {
-        var qs = {}; (location.hash.split('?')[1] || '').split('&').forEach(function (kv) { var p = kv.split('='); if (p[0]) qs[p[0]] = decodeURIComponent(p[1] || ''); });
-        var rent = qs.deal === '전세' || qs.deal === '월세';
-        var r = document.querySelector('#rqForm input[name="who"][value^="' + (rent ? '임차 문의' : '매수 문의') + '"]'); if (r) r.checked = true;
-        var dr = qs.deal && document.querySelector('#rqForm input[name="deal"][value="' + qs.deal + '"]');
-        if (dr) dr.checked = true; else if (prefillDeal) [].forEach.call(document.querySelectorAll('#rqForm input[name="deal"]'), function (x) { x.checked = false; });
-        prefillDeal = !!dr;
-        var ad = document.getElementById('rqAddr');
-        if (!ad.value || ad.value === prefillApt) ad.value = qs.apt || '';
-        prefillApt = qs.apt || '';
-        if (window.track && (qs.deal || qs.apt)) window.track('seek_prefill', { deal: qs.deal || '', apt: qs.apt || '' });
-        var d = document.querySelector('#rqForm details'); if (d) d.open = true;
-        document.getElementById('rqAddr').placeholder = '예) 롯데캐슬 SKY-L65 또는 청량리역 근처 30평대';
-        document.getElementById('rqPrice').placeholder = '예) 매매 15억 이하 / 전세 8억 / 보증금 1억 월 200 이하';
-        document.getElementById('rqMemo').placeholder = '희망 입주 시기, 방 개수, 층 · 향, 전입 필요 여부 등을 적어 주세요.';
-      }
+      var query = new URLSearchParams(location.hash.split('?')[1] || '');
+      var deal = buy && ['매매', '전세', '월세'].includes(query.get('deal')) ? query.get('deal') : '';
+      var aptCode = buy && Object.keys(APT).find(function (key) { return APT[key] === query.get('apt'); });
+      document.getElementById('rqRole').value = !buy ? '소유자 (매물을 내놓습니다)' :
+        (deal === '전세' || deal === '월세' ? '임차 문의 (매물을 찾습니다)' : '매수 문의 (매물을 찾습니다)');
+      var aptField = document.getElementById('rqComplex'), dealField = document.getElementById('rqDeal');
+      aptField.disabled = !aptCode; aptField.value = aptCode ? APT[aptCode] : '';
+      dealField.disabled = !deal; dealField.value = deal;
+      if (window.track && (deal || aptCode)) window.track('seek_prefill', { deal: deal, apt: aptCode || '' });
     }
     else if (was) {
       setView(null); document.title = baseTitle;
@@ -1426,44 +1378,6 @@ var slides = [
       if (t) { t.scrollIntoView(); setTimeout(function () { t.scrollIntoView(); }, 80); } else window.scrollTo(0, lastY);
     }
   }
-  /* 매물의뢰/접수: 구글 폼(캐슬킹부동산 매물의뢰 접수)으로 전송한다. 실패하면 문자 · 전화 안내를 보여 준다. */
-  var GFORM = 'https://docs.google.com/forms/d/e/1FAIpQLScYJB-rvOGCG6pKBr6lHG49xiWn6VrbgsZFviFqf8UmXMRabg/formResponse';
-  var GENTRY = { who: 325094246, name: 1734641516, tel: 127348638, addr: 254586662, state: 784850633, type: 410490983, deal: 2050488867, price: 1512133174, memo: 393930592 };
-  document.getElementById('rqForm').addEventListener('submit', function (e) {
-    e.preventDefault();
-    var f = e.target, bad = [f.name, f.tel, f.addr].filter(function (x) { return !x.value.trim(); })[0];
-    if (bad) { bad.focus(); bad.style.borderColor = '#c8102e'; return; }
-    if (!f.agree.checked) { f.agree.focus(); f.agree.parentNode.style.color = '#c8102e'; return; }
-    var v = function (n) { return (f.querySelector('[name=' + n + ']:checked') || {}).value || ''; };
-    var val = { who: v('who'), name: f.name.value.trim(), tel: f.tel.value.trim(), addr: f.addr.value.trim(), state: v('state'), type: v('type'), deal: v('deal'), price: f.price.value.trim(), memo: f.memo.value.trim() };
-    var lines = ['[캐슬킹부동산 매물의뢰]', '의뢰인: ' + val.who, '성함: ' + val.name, '연락처: ' + val.tel, '소재지/희망단지: ' + val.addr];
-    if (val.state) lines.push('매물 현황: ' + val.state);
-    if (val.type) lines.push('부동산 유형: ' + val.type);
-    if (val.deal) lines.push('거래 유형: ' + val.deal);
-    if (val.price) lines.push('거래 조건: ' + val.price);
-    if (val.memo) lines.push('특이사항: ' + val.memo);
-    var text = lines.join('\n'), body = new URLSearchParams();
-    Object.keys(GENTRY).forEach(function (k) { if (val[k]) body.append('entry.' + GENTRY[k], val[k]); });
-    var btn = document.getElementById('rqBtn'), done = document.getElementById('rqDone');
-    function show(ok) {
-      btn.disabled = false; btn.textContent = '접수하기';
-      document.getElementById('rqDoneTitle').textContent = ok ? '접수되었습니다.' : '접수가 전송되지 않았습니다.';
-      document.getElementById('rqDoneMsg').textContent = ok ? '확인 후 적어 주신 연락처로 연락드리겠습니다. 급하신 경우 010-2660-8120으로 전화 주세요.' : '인터넷 연결을 확인하고 다시 시도하시거나, 「내용 복사」 후 카카오톡 오픈채팅에 붙여 넣어 보내시거나 전화 주세요.';
-      document.getElementById('rqText').textContent = text;
-      document.getElementById('rqFallback').hidden = ok;
-      done.hidden = false; done.scrollIntoView({ block: 'center' });
-      if (ok) { if (window.track) window.track('request_submit', { who: val.who, type: val.type || '', deal: val.deal || '' }); f.reset(); }
-    }
-    btn.disabled = true; btn.textContent = '접수 중…';
-    fetch(GFORM, { method: 'POST', mode: 'no-cors', body: body }).then(function () { show(true); }, function () { show(false); });
-  });
-  document.getElementById('rqForm').addEventListener('input', function (e) { e.target.style.borderColor = ''; if (e.target.name === 'agree') e.target.parentNode.style.color = ''; });
-  document.getElementById('rqCopy').onclick = function () {
-    var b = this, t = document.getElementById('rqText').textContent;
-    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { b.textContent = '복사했습니다'; }, function () {
-      var r = document.createRange(); r.selectNodeContents(document.getElementById('rqText')); var g = getSelection(); g.removeAllRanges(); g.addRange(r); b.textContent = '내용을 선택했습니다 (Ctrl+C)';
-    });
-  };
   window.addEventListener('hashchange', route);
   route();
 })();

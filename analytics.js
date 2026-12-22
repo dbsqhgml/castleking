@@ -20,6 +20,7 @@ window.ANALYTICS = { ga4: 'G-5EW87GWSX7', naver: '' };
   function gtag() { window.dataLayer.push(arguments); }
   if (on && A.ga4) {
     load('https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(A.ga4));
+    gtag('set', { page_location: location.origin + path(), page_referrer: '' });
     gtag('js', new Date());
     gtag('config', A.ga4, { send_page_view: false });
   }
@@ -32,7 +33,12 @@ window.ANALYTICS = { ga4: 'G-5EW87GWSX7', naver: '' };
   }
   if (on && A.naver) load('https://wcs.naver.net/wcslog.js').onload = naverView;
 
-  function path() { var v = location.hash.indexOf('#/') === 0 ? location.hash.slice(1) : ''; return v ? location.pathname.replace(/\/(index\.html)?$/, '') + v : location.pathname; }
+  function path() {
+    if (/^#\/request(?:[?]|$)/.test(location.hash)) return '/request';
+    var item = location.hash.match(/^#\/item\/(\d+)(?:[?]|$)/);
+    if (item) return '/item/' + item[1];
+    return /^\/(?:item\/\d+|index|privacy|lotte-castle-sky-l65|hanyang-sujain-graciel|hillstate-cheongnyangni-thefirst|harrington-place|sangga-office)\.html$/.test(location.pathname) ? location.pathname : '/';
+  }
   function pageview() {
     window.__trackLog.push(['page_view', path()]);
     if (on && A.ga4) gtag('event', 'page_view', { page_location: location.origin + path(), page_path: path(), page_title: document.title });
@@ -41,13 +47,15 @@ window.ANALYTICS = { ga4: 'G-5EW87GWSX7', naver: '' };
   window.track = function (name, params) {
     window.__trackLog.push([name, params || {}]);
     if (debug) console.log('[track]', name, params || {});
-    if (on && A.ga4) gtag('event', name, params || {});
+    if (on && A.ga4) gtag('event', name, Object.assign({}, params, { page_location: location.origin + path(), page_referrer: '' }));
   };
 
   // ---- 화면 이동 (메인은 주소 뒤 #/item/번호 로 화면이 바뀐다)
   var last = null;
   function route() {
-    var p = path(); if (p === last) return; last = p;
+    var p = path();
+    if (on && A.ga4) gtag('set', { page_location: location.origin + p, page_referrer: '' });
+    if (p === last) return; last = p;
     setTimeout(function () {
       pageview();
       var m = location.hash.match(/^#\/item\/(\d+)/);
