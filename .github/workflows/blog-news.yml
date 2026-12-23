@@ -1,0 +1,73 @@
+# 네이버 블로그 새 글 → 홈페이지 '청량리 소식지' 정리 글 (3시간마다, 또는 Actions 화면에서 직접 실행)
+name: 블로그 소식지 자동 정리
+
+on:
+  schedule:
+    - cron: "17 */3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: blog-news
+  cancel-in-progress: false
+
+jobs:
+  news:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      NOTIFY_EMAIL: ${{ secrets.NOTIFY_EMAIL }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 준비
+        run: pip install --quiet anthropic
+
+      - name: 새 글 정리
+        id: news
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          NEWS_MAIL: ${{ runner.temp }}/news_mail.txt
+        run: python .github/scripts/blog_news.py --site .
+
+      - name: 올리기
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add news blog.js
+          if git diff --cached --quiet; then
+            echo "바뀐 내용 없음"
+            exit 0
+          fi
+          git -c user.name="NaverLand User" -c user.email="noreply@users.noreply.github.com" \
+            commit -q -m "청량리 소식지 갱신 (새 글 ${{ steps.news.outputs.made }}개)"
+          for i in 1 2 3; do
+            if git pull -q --rebase origin main && git push -q origin HEAD:main; then
+              # 자동화가 올린 커밋은 홈페이지(GitHub Pages)를 저절로 다시 만들지 않으므로 직접 요청한다
+              gh api -X POST "repos/${{ github.repository }}/pages/builds"
+              exit 0
+            fi
+            sleep 10
+          done
+          exit 1
+
+      - name: 새 글 알림 메일
+        if: steps.news.outputs.made != '0' && env.NOTIFY_EMAIL != ''
+        uses: dawidd6/action-send-mail@v3
+        with:
+          server_address: smtp.gmail.com
+          server_port: 465
+          secure: true
+          username: ${{ secrets.NOTIFY_EMAIL }}
+          password: ${{ secrets.NOTIFY_EMAIL_PASSWORD }}
+          subject: "홈페이지 청량리 소식지에 새 글 ${{ steps.news.outputs.made }}개가 올라갔습니다"
+          to: ${{ secrets.NOTIFY_EMAIL }}
+          from: ${{ secrets.NOTIFY_EMAIL }}
+          body: file://${{ runner.temp }}/news_mail.txt
