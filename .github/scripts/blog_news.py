@@ -197,7 +197,7 @@ def check(d, src, post):
 
 
 # ---------------------------------------------------------------- 페이지
-CSS = """.news-meta{color:#6b6b6b;font-size:14px;margin:-6px 0 18px}
+CSS = """.news-meta{color:#6b6b6b;font-size:14px;margin:10px 0 18px}
 .news-sum{background:#f6f3ee;border-radius:12px;padding:16px 20px;margin:0 0 24px}
 .news-sum ul{margin:0;padding-left:18px}.news-sum li{margin:4px 0}
 .news-body table{border-collapse:collapse;width:100%;margin:12px 0 18px;font-size:14px}
