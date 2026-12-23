@@ -3,7 +3,8 @@
    - ga4  : 구글 애널리틱스 측정 ID  (예: 'G-XXXXXXXXXX')  → 방문자 수 + 버튼 클릭 기록
    - naver: 네이버 애널리틱스 사이트 ID (예: 's_1234abcd5678')  → 방문자 수 · 유입 검색어
    기록하는 클릭: 전화(call_click), 전화번호 창 열기(call_open), 카카오톡(kakao_click), 블로그(blog_click),
-                 네이버 지도(map_click), 매물 보기(view_item), 매물의뢰 접수(request_submit) */
+                 네이버 지도(map_click), 매물 보기(view_item), 매물의뢰 접수(request_submit),
+                 계산기 사용(calc_use: /calc/ 하위 페이지에서 값을 처음 바꿀 때 1회, 어느 계산기인지만) */
 window.ANALYTICS = { ga4: 'G-5EW87GWSX7', naver: '' };
 
 (function () {
@@ -83,4 +84,14 @@ window.ANALYTICS = { ga4: 'G-5EW87GWSX7', naver: '' };
     else if (h.indexOf('blog.naver.com') > -1) window.track('blog_click', p);
     else if (h.indexOf('map.naver.com') > -1) window.track('map_click', p);
   }, true);
+
+  // ---- 계산기 사용 기록: 값을 처음 바꾸면 calc_use 1회 (입력값은 보내지 않는다)
+  if (/^\/calc\/.+/.test(location.pathname)) {
+    var calcUsed = false;
+    document.addEventListener('input', function () {
+      if (calcUsed) return;
+      calcUsed = true;
+      if (window.track) window.track('calc_use', { calc_page: location.pathname });
+    }, true);
+  }
 })();
