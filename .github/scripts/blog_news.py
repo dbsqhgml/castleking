@@ -205,6 +205,7 @@ CSS = """.news-meta{color:#6b6b6b;font-size:14px;margin:10px 0 18px}
 .news-body th{background:#f6f3ee}.news-tbl{overflow-x:auto}
 .news-faq dt{font-weight:700;margin-top:14px}.news-faq dd{margin:4px 0 0}
 .news-src{font-size:14px;color:#6b6b6b;border-top:1px solid #eee;padding-top:14px;margin-top:28px}
+.news-more{margin:32px 0 24px;text-align:center}
 .news-list{list-style:none;padding:0}.news-list li{border-bottom:1px solid #eee;padding:14px 0}
 .news-list a{font-weight:700}.news-list small{display:block;color:#6b6b6b;margin-top:4px}"""
 
@@ -276,13 +277,13 @@ def render(post, d):
     if d["faq"]:
         b.append('<h2>자주 묻는 질문</h2><dl class="news-faq">%s</dl>' % "".join(
             "<dt>%s</dt><dd>%s</dd>" % (E(f["q"]), E(f["a"])) for f in d["faq"]))
+    b.append('<p class="news-more"><a class="btn naver" href="%s" target="_blank" rel="noopener">블로그에서 자세한 정보 보기 ↗</a></p>' % E(post["u"]))
     cx = [c for c in d["complexes"] if c in COMPLEX]
     if cx:
         b.append('<p class="deal-jumps">%s</p>' % "".join(
             '<a href="../%s.html">%s 매물 보기</a>' % (COMPLEX[c][0], E(COMPLEX[c][1])) for c in cx))
     b.append('<div class="cta"><a class="btn" href="tel:%s">전화 상담 %s</a><a class="btn kakao" href="%s" target="_blank" rel="noopener">카카오톡 상담</a></div>' % (TEL, TEL, KAKAO))
-    b.append('<p class="news-src">이 글은 %s 대표가 네이버 블로그에 쓴 글을 홈페이지용으로 정리한 것입니다. '
-             '<a href="%s" target="_blank" rel="noopener">블로그 원문 보기 ↗</a></p>' % (E(OFFICE), E(post["u"])))
+    b.append('<p class="news-src">이 글은 %s 대표가 네이버 블로그에 쓴 글을 홈페이지용으로 정리한 것입니다.</p>' % E(OFFICE))
     ld = [{"@context": "https://schema.org", "@type": "Article", "headline": d["title"], "description": d["description"],
            "datePublished": post["date"], "dateModified": post["date"], "inLanguage": "ko",
            "mainEntityOfPage": SITE_URL + path, "isBasedOn": post["u"],
