@@ -21,7 +21,7 @@ UA = "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chr
 
 # 홈페이지 글로 만들 블로그 분류 (매물 광고 · 방문예약 · 사무소 소개는 넣지 않는다)
 ALLOW = {"청량리 아파트 정보", "단지별 시세", "평면도 분석", "부동산 뉴스", "세금 정보", "시세 정보"}
-MIN_DATE = os.environ.get("NEWS_MIN_DATE", "2025-10-01")      # 이보다 오래된 글은 자동으로 만들지 않는다
+MIN_DATE = os.environ.get("NEWS_MIN_DATE", "2026-01-01")      # 이보다 오래된 글은 자동으로 만들지 않는다
 MAX_NEW = int(os.environ.get("NEWS_MAX_NEW", "3"))            # 한 번 실행에 새로 만드는 글 수 (비용 상한)
 
 TEL, TEL2 = "010-2660-8120", "010-2617-8120"
