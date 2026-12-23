@@ -3020,10 +3020,19 @@ window.LISTINGS = [
    "버스 환승센터 약 60개 노선"
   ],
   "plan": "images/listings/plan-5becd2baf2.jpg",
-  "photos": [],
-  "exact": false,
-  "img": "images/listings/plan-5becd2baf2.jpg",
-  "imgKind": "plan"
+  "photos": [
+   "images/listings/photo-w3-c3e0e6c8b2.jpg",
+   "images/listings/photo-w3-b3a414816b.jpg",
+   "images/listings/photo-w3-76d72b7e07.jpg",
+   "images/listings/photo-w3-aa97cb72c0.jpg",
+   "images/listings/photo-w3-b27e1f1961.jpg",
+   "images/listings/photo-w3-b5038a0c29.jpg",
+   "images/listings/photo-w3-3a14a1d0b9.jpg",
+   "images/listings/photo-w3-3710515321.jpg"
+  ],
+  "exact": true,
+  "img": "images/listings/photo-w3-c3e0e6c8b2.jpg",
+  "imgKind": "photo"
  },
  {
   "deal": "매매",
