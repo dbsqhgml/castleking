@@ -851,7 +851,7 @@
       </div>
       <div class="head reveal">
         <div><p class="eyebrow">NEWS</p><h2>청량리 소식지</h2></div>
-        <a href="https://blog.naver.com/sky65_" target="_blank" rel="noopener">소식 전체 보기 &rarr;</a>
+        <a href="news/">소식 전체 보기 &rarr;</a>
       </div>
       <div class="fast reveal">
         <p><b>청량리 소식, 가장 빠르게 받아보세요.</b><br>
@@ -1402,13 +1402,15 @@ menu.addEventListener('click', function () { menu.classList.remove('open'); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
 })();
 
-/* 최근 블로그 글 (make_blog.py 가 만든 blog.js) */
+/* 최근 블로그 글 (깃허브 '블로그 소식지 자동 정리'가 만든 blog.js)
+   홈페이지 정리 글(h)이 있으면 그 글로, 없으면 블로그 원문으로 연결한다. */
 (function () {
   var B = window.BLOG || [], box = document.getElementById('posts');
   if (!B.length) return;
   function e(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   box.innerHTML = B.map(function (p) {
-    return '<a class="post" href="' + e(p.u) + '" target="_blank" rel="noopener"><small>' + e(p.c || 'BLOG') + '</small><strong>' + e(p.t) + '</strong><time>' + e(p.d) + '</time></a>';
+    var link = p.h ? 'href="' + e(p.h) + '"' : 'href="' + e(p.u) + '" target="_blank" rel="noopener"';
+    return '<a class="post" ' + link + '><small>' + e(p.c || 'BLOG') + '</small><strong>' + e(p.t) + '</strong><time>' + e(p.d) + '</time></a>';
   }).join('');
   document.getElementById('blog').hidden = false;
 })();

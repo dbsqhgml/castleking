@@ -9,7 +9,7 @@ GitHub Actions(.github/workflows/blog-news.yml)가 몇 시간마다 실행한다
 
 로컬 시험:  python blog_news.py --site <사이트 폴더> --fake <정리결과.json>  (API 를 부르지 않는다)
 """
-import argparse, datetime, html, io, json, os, re, sys, time, urllib.request
+import argparse, concurrent.futures, html, io, json, os, re, sys, time, urllib.request
 from email.utils import parsedate_to_datetime
 
 BLOG_ID = "sky65_"
@@ -90,11 +90,14 @@ SYSTEM = """당신은 청량리 캐슬킹부동산 홈페이지의 편집자입�
 3. 원문 문장을 그대로 베끼지 않습니다. 같은 사실을 표, 짧은 목록, 새 문장으로 다시 정리합니다.
 4. 이모지, 해시태그, 인사말, '이웃추가'·'댓글'·'클릭'·링크 안내, 홍보 문구(급매 추천, 꼭 잡으세요 등)는 뺍니다.
 5. 호수(예: 1203호), 집주인·세입자 이름, 전화번호, 카카오톡 주소는 쓰지 않습니다. 사무소 연락처는 페이지 아래에 따로 붙습니다.
-6. 가격·시세·세금·제도는 원문 작성일 기준 정보입니다. '현재', '지금', '최근' 대신 '원문 작성일 기준' 맥락을 유지하고, 투자 권유나 단정적인 전망 표현은 쓰지 않습니다.
+6. 가격·시세·세금·제도는 글 작성일 기준 정보입니다. '현재', '지금' 대신 '작성일 기준' 또는 '2026년 12월 기준'처럼 시점을 밝히고, 투자 권유나 단정적인 전망 표현은 쓰지 않습니다.
 7. 정리할 사실이 거의 없는 글(짧은 공지, 행사 안내, 사진 위주 글)이면 skip 을 true 로 하고 skip_reason 에 이유를 적습니다. 이 경우 나머지 칸은 빈 값으로 둡니다.
 8. complexes 에는 글이 주로 다루는 단지만 고릅니다: l65(청량리역 롯데캐슬 SKY-L65), suzain(한양수자인 그라시엘), thefirst(힐스테이트 청량리 더퍼스트), harrington(해링턴플레이스), biz(상가·사무실). 해당 없으면 빈 목록입니다.
 9. 표가 어울리는 내용(타입별 비교, 동별 구성, 시세 비교)은 table 에 넣고, 표가 필요 없는 섹션은 columns 와 rows 를 빈 목록으로 둡니다.
-10. faq 에는 원문만으로 답할 수 있는 질문을 0~4개 만듭니다. 사람들이 검색창이나 AI 에게 물을 법한 말투로 씁니다."""
+10. faq 에는 원문만으로 답할 수 있는 질문을 0~4개 만듭니다. 사람들이 검색창이나 AI 에게 물을 법한 말투로 씁니다.
+11. 이 글은 대표 자신의 홈페이지에 실립니다. '원문은 ~라고 설명합니다', '중개사의 설명입니다'처럼 남의 글을 소개하는 말투를 쓰지 말고 사실을 바로 씁니다. 출력에 '원문'이라는 낱말을 쓰지 않습니다. 표에서 값이 없는 칸은 '-' 로 둡니다.
+12. 오피스텔(SKY-L65 오피스텔, 힐스테이트 청량리 더퍼스트 등)의 면적은 전용 ㎡ 와 타입명으로만 쓰고 '평'은 쓰지 않습니다. 아파트는 평형을 함께 써도 됩니다.
+13. 본문 안에서 서로 맞지 않는 값이 있으면 그 값은 빼고, 맞지 않는다는 말도 쓰지 않습니다."""
 
 TABLE = {"type": "object", "additionalProperties": False, "required": ["columns", "rows"],
          "properties": {"columns": {"type": "array", "items": {"type": "string"}},
@@ -123,13 +126,13 @@ SCHEMA = {
 }
 
 
-def ask_claude(post, body, feedback=None):
+def ask_claude(post, body, log, feedback=None):
     import anthropic
     client = anthropic.Anthropic()
     user = "원문 제목: %s\n분류: %s\n원문 작성일: %s\n\n[원문 본문]\n%s" % (post["t"], post["c"], post["d"], body)
     msgs = [{"role": "user", "content": user}]
     if feedback:
-        msgs[0]["content"] += "\n\n[이전 정리에서 고칠 점]\n" + feedback
+        msgs[0]["content"] += "\n\n[이전 정리에서 고칠 점]\n" + "\n".join(feedback)
     r = client.beta.messages.create(
         model=MODEL, max_tokens=16000, system=SYSTEM, messages=msgs,
         output_config={"effort": "medium", "format": {"type": "json_schema", "schema": SCHEMA}},
@@ -139,7 +142,7 @@ def ask_claude(post, body, feedback=None):
         raise RuntimeError("정리 결과를 받지 못했습니다: %s" % r.stop_reason)
     text = next(b.text for b in reversed(r.content) if b.type == "text")
     u = r.usage
-    print("    토큰: 입력 %s · 출력 %s" % (u.input_tokens, u.output_tokens))
+    log.append("    토큰: 입력 %s · 출력 %s" % (u.input_tokens, u.output_tokens))
     return json.loads(text)
 
 
@@ -155,16 +158,23 @@ def all_text(d):
     return out
 
 
-def check(d, src, src_title):
+def check(d, src, post):
     """원문에 없는 숫자, 호수, 전화번호, 원문을 길게 베낀 문장이 있으면 문제 목록을 돌려준다."""
     probs = []
-    base = (src + " " + src_title).replace(",", "")
+    y, m, day = post["date"].split("-")
+    # 글 작성일은 어떤 모양으로 써도 된다 (2026.12.17 / 2026년 12월 17일)
+    base = (src + " " + post["t"]).replace(",", "") + " %s.%s.%s %s.%s %s %s %d %d" % (y, m, day, y, m, m, day, int(m), int(day))
+    no_py = "오피스텔" in post["t"]
     flat = re.sub(r"\s+", "", src)
     for t in all_text(d):
         if re.search(r"\d{3,4}\s*호(?!선|점|기)", t):
             probs.append("호수로 보이는 표기: %s" % t[:60])
         if re.search(r"01[016789]-?\d{3,4}-?\d{4}|open\.kakao|pf\.kakao", t):
             probs.append("연락처가 들어 있음: %s" % t[:60])
+        if "원문" in t:
+            probs.append("'원문'이라는 말을 씀 (사실을 바로 쓸 것): %s" % t[:60])
+        if no_py and re.search(r"\d\s*평", t):
+            probs.append("오피스텔 면적을 평으로 씀 (㎡ 로만 쓸 것): %s" % t[:60])
         for n in re.findall(r"\d[\d,]*(?:\.\d+)?", t):
             n2 = n.replace(",", "")
             if len(n2) == 1 or re.search(r"(?<![\d.])%s(?![\d])" % re.escape(n2), base):
@@ -174,6 +184,8 @@ def check(d, src, src_title):
     for s in d["sections"]:
         long_ += s["paragraphs"] + s["bullets"]
     for t in long_:
+        if len(re.findall(r"→|·|,|/", t)) >= 5:      # 역 이름 · 시설 이름을 늘어놓은 줄은 원문과 같을 수밖에 없다
+            continue
         z = re.sub(r"\s+", "", t)
         for i in range(0, max(0, len(z) - 40) + 1, 5):
             if len(z) >= 40 and z[i:i + 40] in flat:
@@ -246,7 +258,7 @@ def render(post, d):
     path = "news/%s.html" % post["no"]
     b = ['<p class="crumb"><a href="../index.html">홈</a> &rsaquo; <a href="./">청량리 소식지</a></p>',
          "<h1>%s</h1>" % E(d["title"]),
-         '<p class="news-meta">블로그 원문 작성일 %s · %s · 가격과 제도는 원문 작성일 기준입니다.</p>' % (E(post["d"]), E(post["c"]))]
+         '<p class="news-meta">작성일 %s · %s · 가격과 제도는 작성일 기준입니다.</p>' % (E(post["d"]), E(post["c"]))]
     if d["summary"]:
         b.append('<div class="news-sum"><b>핵심 요약</b><ul>%s</ul></div>' % "".join("<li>%s</li>" % E(x) for x in d["summary"]))
     b.append('<div class="news-body">')
@@ -307,6 +319,34 @@ def write(site, rel, text):
     io.open(full, "w", encoding="utf-8", newline="\n").write(text)
 
 
+def work(p, fake=None):
+    """글 하나를 정리한다 → (index.json 항목, (경로, HTML), 기록)"""
+    log = ["- %s %s" % (p["d"], p["t"])]
+    fail = lambda status, reason: dict(no=p["no"], status=status, reason=reason, t=p["t"], date=p["date"])
+    try:
+        body = read_post(p["no"])
+    except Exception as e:
+        return None, None, log + ["  본문을 읽지 못해 다음에 다시 시도합니다: %s" % e]
+    if len(body) < 300:
+        return fail("skipped", "본문 %d자" % len(body)), None, log + ["  본문이 너무 짧아 건너뜁니다 (%d자)" % len(body)]
+    probs = []
+    for attempt in range(1 if fake else 2):
+        try:
+            d = json.load(io.open(fake, encoding="utf-8")) if fake else ask_claude(p, body, log, probs)
+        except Exception as e:
+            return None, None, log + ["  정리하지 못해 다음에 다시 시도합니다: %s: %s" % (type(e).__name__, str(e)[:200])]
+        if d["skip"]:
+            return fail("skipped", d["skip_reason"]), None, log + ["  정리하지 않음: %s" % d["skip_reason"]]
+        probs = check(d, body, p)
+        if not probs:
+            path, doc = render(p, d)
+            entry = dict(no=p["no"], status="ok", title=d["title"], description=d["description"], c=p["c"],
+                         d=p["d"], date=p["date"], u=p["u"], complexes=d["complexes"])
+            return entry, (path, doc), log + ["  만들었습니다: %s" % path]
+        log += ["  검사에서 걸린 곳 %d개" % len(probs)] + ["    · " + x for x in probs[:8]]
+    return fail("rejected", probs[:5]), None, log + ["  검사를 통과하지 못해 올리지 않습니다. (index.json 에서 이 글을 지우면 다시 시도)"]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--site", default=".")
@@ -327,44 +367,14 @@ def main():
         print("ANTHROPIC_API_KEY 가 없어 새 글 정리는 건너뜁니다. (소식지 목록만 갱신)")
         todo = []
     made = []
-    for p in todo[:MAX_NEW]:
-        print("\n- %s %s" % (p["d"], p["t"]))
-        try:
-            body = read_post(p["no"])
-        except Exception as e:
-            print("  본문을 읽지 못해 다음에 다시 시도합니다: %s" % e)
-            continue
-        if len(body) < 300:
-            print("  본문이 너무 짧아 건너뜁니다 (%d자)" % len(body))
-            entries.append(dict(no=p["no"], status="skipped", reason="본문 %d자" % len(body), t=p["t"], date=p["date"]))
-            continue
-        d, probs = None, []
-        for attempt in range(2):
-            d = json.load(io.open(a.fake, encoding="utf-8")) if a.fake else ask_claude(p, body, "\n".join(probs) if probs else None)
-            if d["skip"]:
-                break
-            probs = check(d, body, p["t"])
-            if not probs:
-                break
-            print("  검사에서 걸린 곳 %d개%s" % (len(probs), " → 다시 정리" if attempt == 0 and not a.fake else ""))
-            for x in probs[:8]:
-                print("    · " + x)
-            if a.fake:
-                break
-        if d["skip"]:
-            print("  정리하지 않음: %s" % d["skip_reason"])
-            entries.append(dict(no=p["no"], status="skipped", reason=d["skip_reason"], t=p["t"], date=p["date"]))
-            continue
-        if probs:
-            print("  두 번 다 검사를 통과하지 못해 올리지 않습니다. (index.json 에서 이 글을 지우면 다시 시도)")
-            entries.append(dict(no=p["no"], status="rejected", reason=probs[:5], t=p["t"], date=p["date"]))
-            continue
-        path, doc = render(p, d)
-        write(site, path, doc)
-        entries.append(dict(no=p["no"], status="ok", title=d["title"], description=d["description"], c=p["c"],
-                            d=p["d"], date=p["date"], u=p["u"], complexes=d["complexes"]))
-        made.append((d["title"], SITE_URL + path, p["u"]))
-        print("  만들었습니다: %s" % path)
+    with concurrent.futures.ThreadPoolExecutor(max_workers=3) as ex:
+        for entry, page, log in ex.map(lambda p: work(p, a.fake), todo[:MAX_NEW]):
+            print("\n" + "\n".join(log))
+            if entry:
+                entries.append(entry)
+            if page:
+                write(site, page[0], page[1])
+                made.append((entry["title"], SITE_URL + page[0], entry["u"]))
 
     entries.sort(key=lambda e: e["date"], reverse=True)
     write(site, "news/index.json", json.dumps(entries, ensure_ascii=False, indent=1) + "\n")
