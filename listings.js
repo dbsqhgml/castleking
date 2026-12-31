@@ -4883,7 +4883,7 @@ window.LISTINGS = [
   "rooms": null,
   "baths": null,
   "floor": "저층 / 총 20층",
-  "dir": "",
+  "dir": "남향",
   "exSqm": "18.44",
   "naver": "",
   "movein": "",
