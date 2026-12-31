@@ -1107,7 +1107,7 @@ window.LISTINGS = [
   "rooms": null,
   "baths": null,
   "floor": "고층 / 총 42층",
-  "dir": "",
+  "dir": "남동향",
   "exSqm": "24.06",
   "naver": "2669663558",
   "movein": "2027년 1월 하순",
