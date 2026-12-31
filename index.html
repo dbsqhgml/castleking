@@ -1355,7 +1355,9 @@ var slides = [
   }
 
   function route() {
-    var m = location.hash.match(/^#\/item\/(\d+)/), it = m && L.filter(function (x) { return x.id === +m[1]; })[0];
+    var m = location.hash.match(/^#\/item\/(\d+)/), mv = m && (window.LISTINGS_MOVED || {})[m[1]];
+    if (mv) { location.replace('#/item/' + mv); return; }   // 예전 매물번호로 들어오면 지금 매물로
+    var it = m && L.filter(function (x) { return x.id === +m[1]; })[0];
     var was = document.body.classList.contains('detail-on');
     if (it) { setView(detail); showDetail(it); window.scrollTo(0, 0); }
     else if (/^#\/request/.test(location.hash)) {
